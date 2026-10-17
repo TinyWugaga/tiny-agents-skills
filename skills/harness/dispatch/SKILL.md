@@ -150,6 +150,6 @@ subagent 的回報只准包含:
   允許的驗證方式 / 環境限制。少任一項,verifier 規則要求回報 UNVERIFIABLE
 - 需要跑會寫入的驗證(測試、build cache)時:在主對話實跑,或用 `isolation: worktree`
   的隔離 agent。**不得把可寫的通用 agent 當成唯讀用**
-- **不要宣稱驗收者必然與主對話同級**:內建探索 agent 已預設繼承主對話模型
-  (且可能有上限),再指定 `inherit` 是 no-op,不構成高風險驗收的加強手段
+- **不要宣稱驗收者必然與主對話同級**:內建探索 agent 繼承的模型可能有上限,
+  再指定 `inherit` 是 no-op,不構成高風險驗收的加強手段
 - 驗收 prompt **不含執行者的推理過程**——這是 fresh-context 驗證的前提,不是遺漏
