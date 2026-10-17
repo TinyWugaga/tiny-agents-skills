@@ -6,7 +6,7 @@
 先想清楚再派**。所有模板共用的規則:subagent 看不到主對話,一切上下文要寫進 prompt;
 回報遵守 `SKILL.md` 的「回報合約」章節(結論 + `檔案:行號`,長產物落檔傳路徑,上限約 40 行)。
 
-> **成本提醒**:內建唯讀探索 agent 現在**預設繼承主對話模型**,不再固定跑低成本 model。
+> **成本提醒**:內建唯讀探索 agent **預設繼承主對話模型**。
 > 要省額度必須 per-invocation 明寫 `model`(`Agent` tool 的 `model` 參數)。
 > 細節見 [`claude-code-capabilities.md`](claude-code-capabilities.md)。
 
