@@ -110,7 +110,7 @@ git diff --quiet HEAD -- <path>          # 同時涵蓋 staged 與 unstaged 差�
 
 ⚠️ **內容 hash 必須路徑無關**。不要用 `find … | xargs shasum | shasum` 這種寫法——
 `shasum` 的輸出含絕對路徑,派工方經 symlink 算、驗收方經實體路徑算就會得到不同值,
-驗收會卡在版本綁定階段直接中止(本專案實際踩過)。
+驗收會卡在版本綁定階段直接中止。
 **本 skill 不再自帶 hash 腳本。** 腳本原本放在 `dispatch/scripts/` 下,而 `scripts/**`
 屬於 skill bundle 的 allowlist——改一次量測工具就會改變 dispatch 自己的 identity,
 把 evaluator 工具混進 runtime skill 的識別範圍。工具已移到 repo 層級。
