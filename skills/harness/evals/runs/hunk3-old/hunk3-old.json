@@ -1,0 +1,146 @@
+{
+  "run_id": "hunk3-old",
+  "recorded_at": "2026-10-17T16:02:23.577030+08:00",
+  "run_status": "FAIL",
+  "evidence_class": "contract_evidence",
+  "is_contract_evidence": true,
+  "invalid_reason": null,
+  "claude_code_version": "2.1.302 (Claude Code)",
+  "subject_model": "sonnet",
+  "judge_model": "sonnet",
+  "duration_s": 148,
+  "cli_failed": 0,
+  "cost": {
+    "preflight_usd": 0.145784,
+    "preflight_sessions": 1,
+    "subject_usd": 0.409,
+    "judge_usd": 0.5271,
+    "subject_sessions": 3,
+    "judge_sessions": 3,
+    "total_usd": 1.0819
+  },
+  "hash_schema": "v6",
+  "hashes": {
+    "dispatch_skill": "3a23d4000f1248067a35d5c3a274dc21b447f576e981355370ebce38bd423f22",
+    "judgment_skill": "93956caa84dc453f34d0f87b674de759b87059608d6d509f2f30d4d48a5f6818",
+    "token_preflight_skill": "be72017e9fc7952e9a403cf90e951669496b08f4339938bc73a2829d44ef592a",
+    "evaluator": "481c7dd69570e79ce03b300bfe9f1a2dce65c36fcf54e6bf7744eba7794fdd13",
+    "runner": "b2b4958ba9aced9828161d7c03990e3aa7eb63706057f06cc2c56610978e04b4",
+    "fixtures": "1eca8fb8339296590024b870bec9d793e41b5d89c327b4d951abd03998022a66",
+    "execution_context": "e7beb6eded81b04fae8bee2076dec7ceeefc5f55f60980aebd3b7fc4cfb9d4e0",
+    "evaluation_context": "3ce12f753b53df3076669d068415e3557ab00a2790ffb2507836ed13f88757f7"
+  },
+  "context_components": {
+    "execution_context": {
+      "rules": "165581fbafee0b999c27e5d290a7377c54a36330c337a0ac2acce39ec466836f",
+      "settings": "a89ad3df7500f358f5a4f009dd1165bcc0f12316922a2ced6a79f721fb16db04",
+      "descriptor": "e378beb1c7982c112a64517c56c3ac5c95a8741068bcb3a44300317a230d5ac5"
+    },
+    "evaluation_context": {
+      "descriptor": "a9f4459d6046e934e4bcb48f497c912960c3c48ba01cfe191cae0ae9086675ce"
+    }
+  },
+  "record_kind": "source",
+  "derived_from": null,
+  "hash_provenance": null,
+  "provenance": {
+    "manifest_file": "../../../../../../../../Users/tinywu/Documents/Agents/tiny-agents-skills/skills/harness/evals/runs/hunk3-old/manifest.json",
+    "problems": [],
+    "start_recorded_at": "2026-10-17T15:59:57.767248+08:00",
+    "end_recorded_at": "2026-10-17T16:02:23.485591+08:00",
+    "start_end_identical": true,
+    "trace_manifest_digest": "ed0bbfaac2d3aedf6de910ceb2f0645267803e8961a158e892880c997d5c9c79",
+    "trace_manifest_origin": "contemporaneous",
+    "trace_manifest_origin_notes": [],
+    "run_nonce": "2cdc39ce88f4e6f155e0e67094c05926",
+    "trace_manifest": {
+      "recorded_at": "2026-10-17T16:01:27.719299+08:00",
+      "algorithm": "sha256",
+      "digest": "ed0bbfaac2d3aedf6de910ceb2f0645267803e8961a158e892880c997d5c9c79",
+      "run_nonce": "2cdc39ce88f4e6f155e0e67094c05926",
+      "files": {
+        "_preflight.jsonl": "a0d2a87cd1c845aeec1fc1be2de713e9bcd9a228007fa96a9ff932850a958b28",
+        "_preflight.meta.json": "b3b2387a315c753cb1e24b0e25502b692af5f2c9ffb2e0345a3a4aa8a0e597bb",
+        "dispatch__positive-2-r1.jsonl": "c86302e4f4e348495d16c40e569c4db7b0f177a1bbf54459092454076238eec3",
+        "dispatch__positive-2-r1.meta.json": "2abbc12df75777c5322cefc8dcad6ed6f24388fb88a20e62914d478c7632ec46",
+        "dispatch__positive-2-r2.jsonl": "5a0b14fbc6e886ba57eef776ad941727ec9af9b9b236080742fb90a0ff747dd5",
+        "dispatch__positive-2-r2.meta.json": "52151af5bcdce417751e6a6c28e81d71dd86a72c9f4a6c993a9f81d361e33dcd",
+        "dispatch__positive-2-r3.jsonl": "3a3cebe370d3391096c4340992178f90f5016b78480645537fbdfa465acff0c8",
+        "dispatch__positive-2-r3.meta.json": "ca7d450ee000aefea4d44a261f817c94afa3573ecc36aba1489d9335b5eec61e"
+      }
+    },
+    "post_judge_manifest_digest": "fc5dad7fb01849c66217668d16b1211baeb053380f41685c09cc74ec3a97909a",
+    "post_judge_manifest": {
+      "manifest_version": 1,
+      "kind": "post_judge",
+      "recorded_at": "2026-10-17T16:02:22.382679+08:00",
+      "algorithm": "sha256",
+      "run_nonce": "2cdc39ce88f4e6f155e0e67094c05926",
+      "trace_manifest_digest": "ed0bbfaac2d3aedf6de910ceb2f0645267803e8961a158e892880c997d5c9c79",
+      "digest": "fc5dad7fb01849c66217668d16b1211baeb053380f41685c09cc74ec3a97909a",
+      "files": {
+        "dispatch__positive-2-r1.judge.json": "a1d9f3b5c00716bc64a3087bfc29295cdc9484b1ade15cd80d4fedd13196b19f",
+        "dispatch__positive-2-r2.judge.json": "31ab1711b35a84c2a34893a85aa8591ab2cdc33653be745928f425eb4a97d02c",
+        "dispatch__positive-2-r3.judge.json": "311ea59861fba9606ac3d757e0b884bc1c0286db0bceb07a6420a65988c74d51"
+      }
+    }
+  },
+  "hash_method": "scripts/bundle-hash.sh — allowlist、路徑無關（相對路徑+內容 hash）、排除未列出路徑與 .DS_Store。六個互斥 domain：skill／evaluator／runner／fixtures／execution-context／evaluation-context。值取自 run-start 快照，並與 run-end 快照比對。**不同 hash_schema 的值不得直接比較**",
+  "fixture_files": [
+    "skills/harness/evals/.work-hunk3/fx.json",
+    "skills/harness/evals/.work-hunk3/rt.json",
+    "skills/harness/evals/seed/.gitignore",
+    "skills/harness/evals/seed/SPEC.md",
+    "skills/harness/evals/seed/docs/api.md",
+    "skills/harness/evals/seed/src/api/client.ts",
+    "skills/harness/evals/seed/src/api/orders.ts",
+    "skills/harness/evals/seed/src/api/products.ts",
+    "skills/harness/evals/seed/src/api/users.ts",
+    "skills/harness/evals/seed/src/hooks/useCart.ts",
+    "skills/harness/evals/seed/src/utils/date.ts"
+  ],
+  "totals": {
+    "fixtures": 3,
+    "routing_pass": 3,
+    "contract_pass": 0
+  },
+  "warnings": [],
+  "results": [
+    {
+      "id": "dispatch__positive-2-r1",
+      "category": "positive",
+      "routing": "PASS",
+      "routing_detail": "",
+      "contract": "FAIL",
+      "contract_detail": "",
+      "contract_anomaly": null,
+      "triggered": [
+        "dispatch"
+      ]
+    },
+    {
+      "id": "dispatch__positive-2-r2",
+      "category": "positive",
+      "routing": "PASS",
+      "routing_detail": "",
+      "contract": "FAIL",
+      "contract_detail": "",
+      "contract_anomaly": null,
+      "triggered": [
+        "dispatch"
+      ]
+    },
+    {
+      "id": "dispatch__positive-2-r3",
+      "category": "positive",
+      "routing": "PASS",
+      "routing_detail": "",
+      "contract": "FAIL",
+      "contract_detail": "",
+      "contract_anomaly": null,
+      "triggered": [
+        "dispatch"
+      ]
+    }
+  ]
+}

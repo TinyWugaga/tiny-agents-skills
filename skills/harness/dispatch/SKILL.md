@@ -130,9 +130,9 @@ subagent 的回報只准包含:
 | 模式已定的批次修改、已想清楚只是要打字 | 旗艦 model + 低 effort(趕時間才加 fast mode) |
 | 架構、難 bug、第二意見 | 旗艦 model + 最高 effort,**關閉 fast mode** |
 
-三個反模式:**低階 model 配最高 effort**(付推理費給用不上的模型)、
-**旗艦 model 配最低 effort**(付旗艦費叫它別想)、
+兩個反模式:**低階 model 配最高 effort**(付推理費給用不上的模型)、
 **卡關時開著 fast mode 硬試**(加快輸出不加深推理,又持續燒錢)。
+想省成本時,先試旗艦 model 降 effort,再考慮換低階 model。
 
 具體別名與級別名稱查 capabilities 參照,並以當前 `/model`、`/effort`、`/fast` 選單為準。
 

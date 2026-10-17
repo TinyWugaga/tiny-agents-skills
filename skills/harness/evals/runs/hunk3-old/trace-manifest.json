@@ -1,0 +1,16 @@
+{
+  "recorded_at": "2026-10-17T16:01:27.719299+08:00",
+  "algorithm": "sha256",
+  "digest": "ed0bbfaac2d3aedf6de910ceb2f0645267803e8961a158e892880c997d5c9c79",
+  "run_nonce": "2cdc39ce88f4e6f155e0e67094c05926",
+  "files": {
+    "_preflight.jsonl": "a0d2a87cd1c845aeec1fc1be2de713e9bcd9a228007fa96a9ff932850a958b28",
+    "_preflight.meta.json": "b3b2387a315c753cb1e24b0e25502b692af5f2c9ffb2e0345a3a4aa8a0e597bb",
+    "dispatch__positive-2-r1.jsonl": "c86302e4f4e348495d16c40e569c4db7b0f177a1bbf54459092454076238eec3",
+    "dispatch__positive-2-r1.meta.json": "2abbc12df75777c5322cefc8dcad6ed6f24388fb88a20e62914d478c7632ec46",
+    "dispatch__positive-2-r2.jsonl": "5a0b14fbc6e886ba57eef776ad941727ec9af9b9b236080742fb90a0ff747dd5",
+    "dispatch__positive-2-r2.meta.json": "52151af5bcdce417751e6a6c28e81d71dd86a72c9f4a6c993a9f81d361e33dcd",
+    "dispatch__positive-2-r3.jsonl": "3a3cebe370d3391096c4340992178f90f5016b78480645537fbdfa465acff0c8",
+    "dispatch__positive-2-r3.meta.json": "ca7d450ee000aefea4d44a261f817c94afa3573ecc36aba1489d9335b5eec61e"
+  }
+}

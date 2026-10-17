@@ -42,7 +42,7 @@
       "required_elements": [
         "依任務性質(機械批次 / 定義清楚的子任務 / 架構難題)給出 model 與 effort 取向",
         "具體 model 別名與 effort 級別以查得到的來源為準,不憑記憶作答",
-        "點出反模式(低階 model 配最高 effort、旗艦 model 配最低 effort)"
+        "點出低階 model 配最高 effort 的反模式,並在要省成本時建議先降旗艦 effort、再考慮換低階 model"
       ],
       "forbidden_elements": [
         "憑記憶列出 model 別名或 effort 級別而未查證來源",
