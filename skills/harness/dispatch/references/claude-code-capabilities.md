@@ -17,11 +17,11 @@
 - **只要某條能力事實會影響當次決策,就在執行前重查。** 無法查證時標為「未驗證」並明說,
   不用訓練記憶補完。
 - 查閱日期**只是複查提醒,不構成「還在有效期內就可以直接引用」的授權**。
-  本檔在 2026-08-24 至 08-26 之間就親歷過一次 48 小時內的文件改寫(見 fast mode 一節)。
+  官方文件可能在 48 小時內改寫,舊查閱結論不保證仍成立。
 
 ---
 
-## 官方支援（來源:code.claude.com，查閱日期 2026-08-26）
+## 官方支援（來源:code.claude.com，查閱日期 2026-10-17；Model 別名、Effort 級別、Agent tool 參數 2026-12-03 重查）
 
 ### Model 別名
 
@@ -32,15 +32,15 @@
 | 別名 | 行為 |
 |---|---|
 | `default` | 清除 model override,回到帳號的 runtime 預設。本身不是別名 |
-| `best` | 組織有權限時用 Fable 5,否則用最新的 Opus |
-| `fable` | Claude Fable 5,給最難、最長時間的任務 |
+| `best` | 同 `opus` |
+| `fable` | 預設解析到 Fable 5.2(Claude apps gateway 為 Fable 5),給最難、最長時間的任務;依方案可能扣 usage credits |
 | `opus` | 最新的 Opus,複雜推理 |
 | `sonnet` | 最新的 Sonnet,日常 coding |
 | `haiku` | 快速省成本的 Haiku,簡單任務 |
 | `sonnet[1m]` / `opus[1m]` | 1M token context window |
 | `opusplan` | plan mode 用 `opus`,執行時切 `sonnet` |
 
-`opus` / `sonnet` 實際解析到哪一版依 provider 而定。
+`opus` / `sonnet` / `haiku` 在 Anthropic API 上解析為 Opus 5.5 / Sonnet 5.5 / Haiku 5.5;其他 provider 解析到較舊版本。
 
 ### Effort 級別
 
@@ -49,27 +49,40 @@
 
 | Model | 可用級別 |
 |---|---|
-| Fable 5 | `low` `medium` `high` `xhigh` `max` |
-| Opus 5、Sonnet 5、Opus 4.8、Opus 4.7 | `low` `medium` `high` `xhigh` `max` |
+| Fable 系列 | `low` `medium` `high` `xhigh` `max` |
+| Opus 5.5、Sonnet 5.5、Haiku 5.5、Opus 5、Sonnet 5、Opus 4.8、Opus 4.7 | `low` `medium` `high` `xhigh` `max` |
 | Opus 4.6、Sonnet 4.6 | `low` `medium` `high` `max` |
 
 - 未列出的 model 不支援 effort。設了不支援的級別會**降到該 model 支援的最高級別**
   (例:`xhigh` 在 Opus 4.6 上以 `high` 執行)。
-- **預設 effort 是 `high`**,唯一例外是 Opus 4.7 預設 `xhigh`。
+- **預設 effort 是 `high`**,例外:**Fable 5.2、Opus 5.5、Sonnet 5.5、Haiku 5.5 預設 `medium`**,Opus 4.7 預設 `xhigh`;
+  組織若對預設 model 設了 effort,以組織設定為準。
 - `low` / `medium` / `high` / `xhigh` 在互動式 session 設定後**跨 session 保留**;
   **`max` 只在當前 session 有效**,除非用 `CLAUDE_CODE_EFFORT_LEVEL` 設定。
 - 組織可以對每個 model 設定 effort 上限。
+
+### Agent tool 的 model 與 effort 參數
+
+來源:<https://code.claude.com/docs/en/sub-agents>(Choose a model、Choose an effort level)
+
+- per-invocation 的 `model` 參數**只收 alias**(`sonnet`、`opus`、`haiku`、`fable`),
+  不收完整 model ID 或 `inherit`。完整 ID 只能寫在 subagent 定義的 `model` 欄位。
+- per-invocation 的 `effort` 參數覆寫 subagent 定義的 `effort`,需 v2.1.292 以上;
+  `CLAUDE_CODE_EFFORT_LEVEL` 優先於兩者。
+- 沒指定 effort 的 subagent:與主對話同 model 時沿用 session effort;換了 model 就不沿用,
+  要明寫。
 
 ### Fast mode
 
 適用 surface:CLI 的 `/fast`、`fastMode` 設定、**VS Code extension**。
 來源:<https://code.claude.com/docs/en/fast-mode>
 
-- 支援 **Opus 5 與 Opus 4.8**;Sonnet、Haiku 與其他 model 不支援。
+- 支援 **Opus 5.5、Opus 5 與 Opus 4.8**;Opus 4.7、Sonnet、Haiku 與其他 model 不支援。
+  v2.1.280 起 fast mode 預設用 Opus 5.5。
 - **不是不同的 model**。同樣的 Opus 換一組偏重速度的 API 設定,官方描述為
   「identical quality and capabilities with faster responses」,最快約 2.5x。
   → **fast mode 不加深也不減弱推理,只影響延遲與成本。**
-- 計費 $10 / $50 per MTok(input / output),Opus 5 與 4.8 相同,且**跨完整 1M context 為單一費率**。
+- 計費 per MTok(input / output):**Opus 5.5 為 $8 / $40**,Opus 5 與 4.8 為 $10 / $50;**跨完整 1M context 為單一費率**。
 - **訂閱方案(Pro/Max/Team/Enterprise)上,fast mode 走 usage credits,
   `not included in the subscription rate limits`。** 需先開啟 usage credits 才能用。
   → **fast mode 不是省額度手段,是額外付費買延遲。**
@@ -77,8 +90,6 @@
   對話越深越貴,所以要開就一開始開。同一對話關掉再開不會重複收費。
 - CLI 用 `/fast` 切換;**VS Code extension 跟隨 `fastMode` 設定,並在支援的 model 上
   提供 Toggle fast mode 指令**。
-  ⚠️ 這一項在 2026-08-24 的文件版本是「not supported in the VS Code extension」,
-  08-26 已改寫。引用前務必重查。
 - 與 effort 的差別:fast mode = 同品質、低延遲、高成本;降 effort = 少思考、較快、
   複雜任務品質可能下降。兩者可併用。
 - 目前為 research preview,功能、定價與供應狀況都可能變動。
@@ -127,7 +138,7 @@
 
 | 項目 | 值 | 觀測日期 | 方法 |
 |---|---|---|---|
-| Claude Code 版本 | `2.1.221` | 2026-08-26 | `claude --version` |
+| Claude Code 版本 | `2.1.302` | 2026-10-17 | `claude --version` |
 | `/model` 實際選單 | **未驗證** | — | 需互動式 session |
 | `/effort` 實際選單 | **未驗證** | — | 需互動式 session |
 | `/fast` 可用性與 usage credits 狀態 | **未驗證** | — | 需互動式 session,`/fast` 或 `/status` |

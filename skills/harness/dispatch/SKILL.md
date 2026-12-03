@@ -115,24 +115,35 @@ subagent 的回報只准包含:
   平行 sub-agent,方向與這裡的「預設自己做、預設依序」相反;Claude Code 與 Cowork 的
   消耗速率又都明顯高於一般 chat。在 Cowork 跑大任務時額度要另外盯。
 - 向下派工(機械掃描交給低成本 model)是真正的省額度手段,而且必須**per-invocation 明寫
-  model**——內建唯讀 agent 現在預設繼承主對話模型,不寫就等於用主對話的價格跑掃描。
+  model**——內建唯讀 agent 預設繼承主對話模型,不寫就等於用主對話的價格跑掃描。
 - **fast mode 不是省額度手段**。它加快輸出、不改變模型品質,而且在訂閱方案上另計費用
   (計費方式見 capabilities 參照)。卡關時關掉 fast mode 的理由是成本,不是品質——
   長時間卡關就是長時間燒錢。
 
 ## 選 model 與 effort
 
-| 任務 | 取向 |
-|---|---|
-| 大範圍機械掃描 / 批次套用(subagent) | 最低成本 model + 低 effort |
-| 定義清楚的獨立子任務(subagent) | 中階 model + 中高 effort |
-| 主對話日常(實作、重構、review) | 旗艦 model + 預設 effort |
-| 模式已定的批次修改、已想清楚只是要打字 | 旗艦 model + 低 effort(趕時間才加 fast mode) |
-| 架構、難 bug、第二意見 | 旗艦 model + 最高 effort,**關閉 fast mode** |
+**先用使用者的配置** `~/.claude/rules/ai-dev-models.md`(由 `/setup-ai-dev` 產出)。
+它是常駐規則,通常已在 context;不在 context 時讀該檔。依下表找到情境的 key,
+取檔內的 alias 與 effort:派 subagent 時分別填入 `Agent` tool 的 `model` 與 `effort` 參數,
+主對話用 `/model`、`/effort`。
 
-三個反模式:**低階 model 配最高 effort**(付推理費給用不上的模型)、
-**旗艦 model 配最低 effort**(付旗艦費叫它別想)、
+| 任務 | ai-dev-models key | 沒有配置時的取向 |
+|---|---|---|
+| 大範圍機械掃描 / 批次套用(subagent) | `scan` | 最低成本 model + 低 effort |
+| 定義清楚的獨立子任務(subagent) | `scoped` | 中階 model + 中高 effort |
+| 主對話日常(實作、重構、review) | `daily` | 旗艦 model + 預設 effort |
+| 模式已定的批次修改、已想清楚只是要打字 | `patterned` | 旗艦 model + 低 effort(趕時間才加 fast mode) |
+| 架構、難 bug、第二意見 | `hard` | 旗艦 model + 最高 effort,**關閉 fast mode** |
+
+- 檔案不存在或缺該 key:用右欄取向,並在回應中說明尚未配置、建議執行 `/setup-ai-dev`。
+  不自行建立或修改該檔。
+- 配置的 alias 或 effort 目前不可用(例如被組織限制):說明落差,改用右欄取向,
+  並建議重跑 `/setup-ai-dev`。
+- 使用者在當次對話明確指定 model 或 effort 時,以使用者指定為準。
+
+兩個反模式:**低階 model 配最高 effort**(付推理費給用不上的模型)、
 **卡關時開著 fast mode 硬試**(加快輸出不加深推理,又持續燒錢)。
+想省成本時,先試旗艦 model 降 effort,再考慮換低階 model。
 
 具體別名與級別名稱查 capabilities 參照,並以當前 `/model`、`/effort`、`/fast` 選單為準。
 
@@ -150,6 +161,6 @@ subagent 的回報只准包含:
   允許的驗證方式 / 環境限制。少任一項,verifier 規則要求回報 UNVERIFIABLE
 - 需要跑會寫入的驗證(測試、build cache)時:在主對話實跑,或用 `isolation: worktree`
   的隔離 agent。**不得把可寫的通用 agent 當成唯讀用**
-- **不要宣稱驗收者必然與主對話同級**:內建探索 agent 已預設繼承主對話模型
-  (且可能有上限),再指定 `inherit` 是 no-op,不構成高風險驗收的加強手段
+- **不要宣稱驗收者必然與主對話同級**:內建探索 agent 繼承的模型可能有上限,
+  再指定 `inherit` 是 no-op,不構成高風險驗收的加強手段
 - 驗收 prompt **不含執行者的推理過程**——這是 fresh-context 驗證的前提,不是遺漏
