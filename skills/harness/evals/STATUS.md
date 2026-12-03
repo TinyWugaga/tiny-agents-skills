@@ -2352,3 +2352,12 @@ Owner 於 2026-09-11 接受工作單 r3 所列的預算與證據限制，授權�
   它在 `C0` 的基線就回傳 FAIL，原因是它硬編了 r2 當時的 `record.py` SHA-256、工作區 34 筆變更、PATH 上的 python3 3.7.9。
   它綁定歷史環境，不列為本批的搬移 gate，本批也不修改、不重跑。
 - **既有歷史失配：** `record_selftest.py` 在搬移前就與 round8 契約第 141 行的 SHA-256 不符，不是搬移造成的，`C0` 也無法消除。
+
+## Batch 23b 結束（2026-12-04，Owner 決定）
+
+**Owner 決定正式結束 Batch 23b，不恢復。** 原因是 `judgment` 將進入重構；重構會改變受測 identity，對舊版補跑行為重跑沒有實際價值。
+
+- **不執行剩餘的付費行為重跑。** 「Batch 23b 暫停」段列出的恢復條件全部作廢，舊授權與工作單不延用。
+- **舊證據原樣保留為歷史，不改標 PASS。** 範圍同暫停段：`runs/b23b-J-r1/`、repo 外的 `harness-baselines/` 與 `harness-proposals/`，以及兩份 Batch 23b 驗收契約。
+- **不改 disposition、action status 或 gate。** KI-02／14／15／21 維持 `FIX_SKILL`／`NOT_DONE`：Batch 23b 的文字修正已在 `judgment_skill 93956caa…`，但沒有行為重跑證據。這四筆由 `judgment` 重構的新工作包承接，以重構後的 identity 重新驗證；發布 gate 維持關閉。
+- **解除凍結。** `judgment` 的 `SKILL.md`、`references/`、`evals/fixtures.json` 不再受 Batch 23b 綁定，可由新工作包修改。仍被歷史契約引用的證據檔不搬動、不改名。
