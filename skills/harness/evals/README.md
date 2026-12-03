@@ -12,7 +12,7 @@
 
 ## 目前狀態
 
-- **Batch 23b 已暫停**（2026-09-13，Owner 決定）。恢復前必須完成的條件，寫在 [`STATUS.md`](STATUS.md) 最末段「Batch 23b 暫停」。
+- **Batch 23b 已結束**（2026-12-04，Owner 決定，不恢復）。KI-02／14／15／21 由 `judgment` 重構的新工作包承接，見 [`STATUS.md`](STATUS.md) 最末段「Batch 23b 結束」。
 - KI、disposition 與發布 gate 以兩處為準，本檔不複製：
   - [`KNOWN-ISSUES.md`](KNOWN-ISSUES.md)
   - [`STATUS.md`](STATUS.md) 內的 `<!-- BEGIN status:current-summary -->` 區塊
@@ -20,7 +20,7 @@
 
 ## 接手先讀
 
-1. [`STATUS.md`](STATUS.md)：開頭「基礎設施狀態」、current-summary 區塊、最末「Batch 23b 暫停」。這份檔是追加式帳本，歷史段落不改寫。
+1. [`STATUS.md`](STATUS.md)：開頭「基礎設施狀態」、current-summary 區塊、最末「Batch 23b 結束」。這份檔是追加式帳本，歷史段落不改寫。
 2. [`KNOWN-ISSUES.md`](KNOWN-ISSUES.md)：known-issue ledger（active ledger）。
 3. [`../../../AGENTS.md`](../../../AGENTS.md)：本 repo 的開發、驗證與停止規範。
 4. [`VERIFICATION-LOG.md`](VERIFICATION-LOG.md)：驗收導覽索引。判定以對應的原始驗收紀錄為準，見下方「歷史證據索引」的驗收結果表。
