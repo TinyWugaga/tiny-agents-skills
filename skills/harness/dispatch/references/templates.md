@@ -6,7 +6,7 @@
 先想清楚再派**。所有模板共用的規則:subagent 看不到主對話,一切上下文要寫進 prompt;
 回報遵守 `SKILL.md` 的「回報合約」章節(結論 + `檔案:行號`,長產物落檔傳路徑,上限約 40 行)。
 
-> **成本提醒**:內建唯讀探索 agent 現在**預設繼承主對話模型**,不再固定跑低成本 model。
+> **成本提醒**:內建唯讀探索 agent **預設繼承主對話模型**。
 > 要省額度必須 per-invocation 明寫 `model`(`Agent` tool 的 `model` 參數)。
 > 細節見 [`claude-code-capabilities.md`](claude-code-capabilities.md)。
 
@@ -110,7 +110,7 @@ git diff --quiet HEAD -- <path>          # 同時涵蓋 staged 與 unstaged 差�
 
 ⚠️ **內容 hash 必須路徑無關**。不要用 `find … | xargs shasum | shasum` 這種寫法——
 `shasum` 的輸出含絕對路徑,派工方經 symlink 算、驗收方經實體路徑算就會得到不同值,
-驗收會卡在版本綁定階段直接中止(本專案實際踩過)。
+驗收會卡在版本綁定階段直接中止。
 **本 skill 不再自帶 hash 腳本。** 腳本原本放在 `dispatch/scripts/` 下,而 `scripts/**`
 屬於 skill bundle 的 allowlist——改一次量測工具就會改變 dispatch 自己的 identity,
 把 evaluator 工具混進 runtime skill 的識別範圍。工具已移到 repo 層級。
