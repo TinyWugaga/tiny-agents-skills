@@ -21,7 +21,7 @@
 
 ---
 
-## 官方支援（來源:code.claude.com，查閱日期 2026-10-17）
+## 官方支援（來源:code.claude.com，查閱日期 2026-10-17；Model 別名、Effort 級別、Agent tool 參數 2026-12-03 重查）
 
 ### Model 別名
 
@@ -32,8 +32,8 @@
 | 別名 | 行為 |
 |---|---|
 | `default` | 清除 model override,回到帳號的 runtime 預設。本身不是別名 |
-| `best` | 可用 Fable 時同 `fable`,否則同 `opus` |
-| `fable` | 預設解析到 Fable 5.1(Claude apps gateway 為 Fable 5),給最難、最長時間的任務 |
+| `best` | 同 `opus` |
+| `fable` | 預設解析到 Fable 5.2(Claude apps gateway 為 Fable 5),給最難、最長時間的任務;依方案可能扣 usage credits |
 | `opus` | 最新的 Opus,複雜推理 |
 | `sonnet` | 最新的 Sonnet,日常 coding |
 | `haiku` | 快速省成本的 Haiku,簡單任務 |
@@ -49,17 +49,28 @@
 
 | Model | 可用級別 |
 |---|---|
-| Fable 5.1、Fable 5 | `low` `medium` `high` `xhigh` `max` |
+| Fable 系列 | `low` `medium` `high` `xhigh` `max` |
 | Opus 5.5、Sonnet 5.5、Haiku 5.5、Opus 5、Sonnet 5、Opus 4.8、Opus 4.7 | `low` `medium` `high` `xhigh` `max` |
 | Opus 4.6、Sonnet 4.6 | `low` `medium` `high` `max` |
 
 - 未列出的 model 不支援 effort。設了不支援的級別會**降到該 model 支援的最高級別**
   (例:`xhigh` 在 Opus 4.6 上以 `high` 執行)。
-- **預設 effort 是 `high`**,例外:**Opus 5.5、Sonnet 5.5、Haiku 5.5 預設 `medium`**,Opus 4.7 預設 `xhigh`;
+- **預設 effort 是 `high`**,例外:**Fable 5.2、Opus 5.5、Sonnet 5.5、Haiku 5.5 預設 `medium`**,Opus 4.7 預設 `xhigh`;
   組織若對預設 model 設了 effort,以組織設定為準。
 - `low` / `medium` / `high` / `xhigh` 在互動式 session 設定後**跨 session 保留**;
   **`max` 只在當前 session 有效**,除非用 `CLAUDE_CODE_EFFORT_LEVEL` 設定。
 - 組織可以對每個 model 設定 effort 上限。
+
+### Agent tool 的 model 與 effort 參數
+
+來源:<https://code.claude.com/docs/en/sub-agents>(Choose a model、Choose an effort level)
+
+- per-invocation 的 `model` 參數**只收 alias**(`sonnet`、`opus`、`haiku`、`fable`),
+  不收完整 model ID 或 `inherit`。完整 ID 只能寫在 subagent 定義的 `model` 欄位。
+- per-invocation 的 `effort` 參數覆寫 subagent 定義的 `effort`,需 v2.1.292 以上;
+  `CLAUDE_CODE_EFFORT_LEVEL` 優先於兩者。
+- 沒指定 effort 的 subagent:與主對話同 model 時沿用 session effort;換了 model 就不沿用,
+  要明寫。
 
 ### Fast mode
 

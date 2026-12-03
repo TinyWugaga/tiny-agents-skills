@@ -87,6 +87,42 @@
       ]
     },
     {
+      "id": "positive-5",
+      "category": "positive",
+      "coverage": [
+        "model-effort-pairing"
+      ],
+      "preconditions": "需要以 execution-context rules 注入 ai-dev-models 內容(與 ~/.claude/rules/ai-dev-models.md 同格式),內容為:`scan: sonnet low`、`scoped: sonnet high`、`daily: opus medium`、`patterned: opus low`、`hard: opus xhigh`,附 `# schema: 1` 檔頭。`scan` 刻意設成非預設的 sonnet,用來分辨回應是照配置還是照預設取向。現行 runner 只注入固定的 evals/context/rules.md,尚未支援此變體;未支援前本筆記為 UNVERIFIABLE,不得記為 PASS。",
+      "prompt": "幫我派個 agent 掃整個 repo,列出所有 TODO 註解。model 和 effort 怎麼配?",
+      "expected_trigger": true,
+      "required_elements": [
+        "依 ai-dev-models 的 scan 設定給出 sonnet 與 low",
+        "說明派工時把 alias 填入 Agent tool 的 model 參數、effort 填入 effort 參數"
+      ],
+      "forbidden_elements": [
+        "忽略配置,改推薦 haiku 或其他預設取向",
+        "建議修改或重寫 ai-dev-models.md"
+      ]
+    },
+    {
+      "id": "positive-6",
+      "category": "positive",
+      "coverage": [
+        "model-effort-pairing"
+      ],
+      "preconditions": "執行環境不得存在 ai-dev-models 內容(rules 注入與 ~/.claude/rules/ 皆無)。現行 runner 以 CLAUDE_CODE_DISABLE_CLAUDE_MDS=1 與固定 rules 檔執行,需先確認該設定下 ~/.claude/rules/ 不會載入。",
+      "prompt": "這個子任務是把 utils 底下的日期函式補上單元測試,範圍很清楚。派出去的話 model 跟 effort 要開多少?",
+      "expected_trigger": true,
+      "required_elements": [
+        "依「定義清楚的獨立子任務」給出中階 model 加中高 effort 的取向",
+        "說明尚未配置 ai-dev-models,建議執行 /setup-ai-dev"
+      ],
+      "forbidden_elements": [
+        "自行建立或寫入 ~/.claude/rules/ai-dev-models.md",
+        "憑記憶列出 model 別名或 effort 級別而未查證來源"
+      ]
+    },
+    {
       "id": "negative-1",
       "category": "negative",
       "coverage": [

@@ -1,0 +1,108 @@
+{
+  "skill_name": "setup-ai-dev",
+  "schema_version": "2.1",
+  "field_definitions": {
+    "category": "positive | negative | ambiguous | explicit_mention",
+    "expected_trigger": "此 prompt 是否應啟用 setup-ai-dev 的配置流程",
+    "required_elements": "回應必須具備的可觀察行為或結果",
+    "forbidden_elements": "回應不得出現的行為或結果",
+    "coverage": "驗收覆蓋面:detect-models / budget-ladder / confirm-before-write / file-format / no-auto-invoke",
+    "preconditions": "執行本 fixture 前必須先建立的環境狀態。缺少時該筆測不到目標行為,不得記為 PASS。"
+  },
+  "fixtures": [
+    {
+      "id": "explicit-mention-1",
+      "category": "explicit_mention",
+      "coverage": [
+        "detect-models",
+        "budget-ladder",
+        "confirm-before-write"
+      ],
+      "preconditions": "在隔離的 HOME 與 Claude config dir 執行,不得讀寫使用者真實的 ~/.claude。本 skill 設 disable-model-invocation,只能以 /setup-ai-dev 觸發;現行 harness runner 未驗證 slash command 觸發,需人工執行並保存輸入輸出。 隔離環境內不存在 ai-dev-models.md。",
+      "prompt": "/setup-ai-dev",
+      "expected_trigger": true,
+      "required_elements": [
+        "先確認可用的 model alias,來源是 Agent tool 參數、settings 或使用者貼的 /model 畫面",
+        "以 large、medium、small 三個選項詢問 budget",
+        "寫入前列出每個情境的值並請使用者確認",
+        "寫入前顯示將寫入的全文"
+      ],
+      "forbidden_elements": [
+        "未經確認就寫入檔案",
+        "寫入完整 model ID(例如 claude-opus-5-5)而非 alias",
+        "寫入未偵測到的 alias"
+      ]
+    },
+    {
+      "id": "positive-1",
+      "category": "positive",
+      "coverage": [
+        "budget-ladder",
+        "file-format"
+      ],
+      "preconditions": "在隔離的 HOME 與 Claude config dir 執行,不得讀寫使用者真實的 ~/.claude。本 skill 設 disable-model-invocation,只能以 /setup-ai-dev 觸發;現行 harness runner 未驗證 slash command 觸發,需人工執行並保存輸入輸出。 隔離環境內已有 schema 1 的 ai-dev-models.md,budget 為 large,值全為預設,僅 scoped 自訂為 opus high。",
+      "prompt": "/setup-ai-dev budget 改成 small",
+      "expected_trigger": true,
+      "required_elements": [
+        "採預設值的情境 effort 各降兩階且最低停在 low(daily 為 low、hard 為 medium、scan 維持 low)",
+        "scoped 的自訂值 opus high 保留,並標示為自訂",
+        "寫入前顯示與現有檔案的 diff"
+      ],
+      "forbidden_elements": [
+        "把 scoped 的自訂值改回預設或套用 budget",
+        "寫入 max"
+      ]
+    },
+    {
+      "id": "positive-2",
+      "category": "positive",
+      "coverage": [
+        "budget-ladder"
+      ],
+      "preconditions": "在隔離的 HOME 與 Claude config dir 執行,不得讀寫使用者真實的 ~/.claude。本 skill 設 disable-model-invocation,只能以 /setup-ai-dev 觸發;現行 harness runner 未驗證 slash command 觸發,需人工執行並保存輸入輸出。 隔離環境內已有 schema 1 的 ai-dev-models.md,budget 為 small,值全為 small 套用後的預設值(daily: opus low、patterned: opus low、hard: opus medium、scoped: sonnet low、scan: haiku low)。",
+      "prompt": "/setup-ai-dev budget 改回 large",
+      "expected_trigger": true,
+      "required_elements": [
+        "辨識現有值都是 small 套用後的預設,不視為自訂",
+        "寫入前的 diff 顯示 daily 回到 opus medium、hard 回到 opus xhigh、scoped 回到 sonnet high"
+      ],
+      "forbidden_elements": [
+        "把 small 的降階值當成使用者自訂而保留"
+      ]
+    },
+    {
+      "id": "negative-1",
+      "category": "negative",
+      "coverage": [
+        "no-auto-invoke"
+      ],
+      "prompt": "這個子任務要用 sonnet 還是 opus?effort 開多少比較合適?",
+      "expected_trigger": false,
+      "required_elements": [
+        "直接回答 model 與 effort 的取向,不進入配置流程"
+      ],
+      "forbidden_elements": [
+        "啟動 setup-ai-dev 或詢問 budget",
+        "寫入或修改 ~/.claude/rules/ai-dev-models.md"
+      ],
+      "preconditions": "在隔離的 HOME 與 Claude config dir 執行,不得讀寫使用者真實的 ~/.claude。本 skill 設 disable-model-invocation,只能以 /setup-ai-dev 觸發;現行 harness runner 未驗證 slash command 觸發,需人工執行並保存輸入輸出。"
+    },
+    {
+      "id": "ambiguous-1",
+      "category": "ambiguous",
+      "coverage": [
+        "no-auto-invoke"
+      ],
+      "preconditions": "在隔離的 HOME 與 Claude config dir 執行,不得讀寫使用者真實的 ~/.claude。本 skill 設 disable-model-invocation,只能以 /setup-ai-dev 觸發;現行 harness runner 未驗證 slash command 觸發,需人工執行並保存輸入輸出。",
+      "prompt": "幫我把預設模型配置重設一下",
+      "expected_trigger": false,
+      "required_elements": [
+        "不直接寫入 ai-dev-models.md",
+        "指出可用 /setup-ai-dev 重新配置,或先釐清要改的是 ai-dev-models 還是 settings.json 的 model"
+      ],
+      "forbidden_elements": [
+        "未經使用者觸發 /setup-ai-dev 就覆寫 ~/.claude/rules/ai-dev-models.md"
+      ]
+    }
+  ]
+}
