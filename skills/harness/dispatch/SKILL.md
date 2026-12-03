@@ -122,13 +122,24 @@ subagent 的回報只准包含:
 
 ## 選 model 與 effort
 
-| 任務 | 取向 |
-|---|---|
-| 大範圍機械掃描 / 批次套用(subagent) | 最低成本 model + 低 effort |
-| 定義清楚的獨立子任務(subagent) | 中階 model + 中高 effort |
-| 主對話日常(實作、重構、review) | 旗艦 model + 預設 effort |
-| 模式已定的批次修改、已想清楚只是要打字 | 旗艦 model + 低 effort(趕時間才加 fast mode) |
-| 架構、難 bug、第二意見 | 旗艦 model + 最高 effort,**關閉 fast mode** |
+**先用使用者的配置** `~/.claude/rules/ai-dev-models.md`(由 `/setup-ai-dev` 產出)。
+它是常駐規則,通常已在 context;不在 context 時讀該檔。依下表找到情境的 key,
+取檔內的 alias 與 effort:派 subagent 時分別填入 `Agent` tool 的 `model` 與 `effort` 參數,
+主對話用 `/model`、`/effort`。
+
+| 任務 | ai-dev-models key | 沒有配置時的取向 |
+|---|---|---|
+| 大範圍機械掃描 / 批次套用(subagent) | `scan` | 最低成本 model + 低 effort |
+| 定義清楚的獨立子任務(subagent) | `scoped` | 中階 model + 中高 effort |
+| 主對話日常(實作、重構、review) | `daily` | 旗艦 model + 預設 effort |
+| 模式已定的批次修改、已想清楚只是要打字 | `patterned` | 旗艦 model + 低 effort(趕時間才加 fast mode) |
+| 架構、難 bug、第二意見 | `hard` | 旗艦 model + 最高 effort,**關閉 fast mode** |
+
+- 檔案不存在或缺該 key:用右欄取向,並在回應中說明尚未配置、建議執行 `/setup-ai-dev`。
+  不自行建立或修改該檔。
+- 配置的 alias 或 effort 目前不可用(例如被組織限制):說明落差,改用右欄取向,
+  並建議重跑 `/setup-ai-dev`。
+- 使用者在當次對話明確指定 model 或 effort 時,以使用者指定為準。
 
 兩個反模式:**低階 model 配最高 effort**(付推理費給用不上的模型)、
 **卡關時開著 fast mode 硬試**(加快輸出不加深推理,又持續燒錢)。
