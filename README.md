@@ -65,8 +65,6 @@ skills/
       SKILL.md
       references/verifier.md      僅 judgment fresh-context 驗收段落載入,非獨立 skill
       references/bounded-review.md
-    token-preflight/
-      SKILL.md
   harness/                        平台專屬:僅 Claude Code(見下)
     README.md
     dispatch/
@@ -96,10 +94,9 @@ namespace 前綴。安裝與更新方式由各 collection 的 README 維護；�
 
 | Skill                                                  | 職責                                       | 觸發                                               |
 | ------------------------------------------------------ | ------------------------------------------ | -------------------------------------------------- |
-| [`token-preflight`](skills/discipline/token-preflight) | 動手前評估成本量級,只因 token 成本攔截     | 大型任務(未指明範圍的讀取、多檔變更、10+ 工具呼叫) |
 | [`judgment`](skills/discipline/judgment)               | 升級 / 完成 / 停損 / 換路 / 品質底線的判準 | 宣告完成前、同一問題重試失敗後                     |
 
-兩者都是獨立 standalone skill,canonical name 固定為裸名稱 `token-preflight` / `judgment`。
+`judgment` 是獨立 standalone skill,canonical name 固定為裸名稱 `judgment`。`token-preflight` 已退役(2026-12-05,ai-dev-tools 決策 #5),改由全域規則「大型任務先給分階段計畫」取代,`main` 不再提供。
 `judgment/references/verifier.md` 是 judgment fresh-context 驗收段落的內部規則參照,只在
 該分支被載入,不是獨立 skill 或 agent,不對外部署。細節見
 [`skills/discipline/README.md`](skills/discipline/README.md),包含安裝與更新方法。
