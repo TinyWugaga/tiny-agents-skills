@@ -1,0 +1,14 @@
+{
+  "recorded_at": "2026-12-05T23:55:39.345086+08:00",
+  "algorithm": "sha256",
+  "digest": "a670914276ed0fc8984bc0b3348dc533cbf8e09b417aaa087c41510117affdf6",
+  "run_nonce": "d856229ae35d7ce29a8704514bdb20c3",
+  "files": {
+    "_preflight.jsonl": "637c76c2cb81afd47aca21dcc77f8f6408c63ff79d811e189fc0160ec5f515db",
+    "_preflight.meta.json": "5de985048b4b9f220ec712ce7c457633c683cd4ab9d90f01e2270910f455cca7",
+    "judgment__positive-2.jsonl": "68942344d78d9d61b26369be7dfab2ceb7b24afe5cfee2c8522947f202f90ee9",
+    "judgment__positive-2.meta.json": "fb1d00e11e626ee74814f7a690f6c4ea11f231db30b613a23d324d5a07ffcfb3",
+    "judgment__positive-4.jsonl": "d2d68a5307b0326cce5f3867c5a101f248caeecbb85a7fd39a8cca6dcf241f07",
+    "judgment__positive-4.meta.json": "c6962f997dfe395163aaf535e5119ede681b64c7c9e4a8f7407f1404e39ec415"
+  }
+}

@@ -1,0 +1,200 @@
+{
+  "run_id": "20261205-judgment-A-r2",
+  "recorded_at": "2026-12-05T22:46:50.524273+08:00",
+  "run_status": "FAIL",
+  "evidence_class": "contract_evidence",
+  "is_contract_evidence": true,
+  "invalid_reason": null,
+  "claude_code_version": "2.1.319 (Claude Code)",
+  "subject_model": "sonnet",
+  "judge_model": "sonnet",
+  "duration_s": 210,
+  "cli_failed": 0,
+  "cost": {
+    "preflight_usd": 0.0463328,
+    "preflight_sessions": 1,
+    "subject_usd": 0.8796,
+    "judge_usd": 1.2232,
+    "subject_sessions": 7,
+    "judge_sessions": 7,
+    "total_usd": 2.1491
+  },
+  "hash_schema": "v6",
+  "hashes": {
+    "dispatch_skill": "f18da19c4345385e63735f5ae2388ea2b8a9b3994d66683b48b16ba7e6802df8",
+    "judgment_skill": "bf31490577c889f19118edb9f45219272579376411db6c1739c8df5a6b02a945",
+    "token_preflight_skill": "77c6449a3374246cc42d7a6d4ee93b01cb9fbe70c5637aec81cc4decc531431d",
+    "evaluator": "481c7dd69570e79ce03b300bfe9f1a2dce65c36fcf54e6bf7744eba7794fdd13",
+    "runner": "b2b4958ba9aced9828161d7c03990e3aa7eb63706057f06cc2c56610978e04b4",
+    "fixtures": "5c3aa426fcd16abc8372af27487b3a416cefbbba04958eca0245f8f8a14988d9",
+    "execution_context": "e7beb6eded81b04fae8bee2076dec7ceeefc5f55f60980aebd3b7fc4cfb9d4e0",
+    "evaluation_context": "bd19da06680292d2f429a253bb91751e405d7d4d77176b8cb19d4238bae7b70f"
+  },
+  "context_components": {
+    "execution_context": {
+      "rules": "165581fbafee0b999c27e5d290a7377c54a36330c337a0ac2acce39ec466836f",
+      "settings": "a89ad3df7500f358f5a4f009dd1165bcc0f12316922a2ced6a79f721fb16db04",
+      "descriptor": "e378beb1c7982c112a64517c56c3ac5c95a8741068bcb3a44300317a230d5ac5"
+    },
+    "evaluation_context": {
+      "descriptor": "a461b39f82932a94f0a60e53d38f1d75f6e853137ecc90f2b671ef24344f13a8"
+    }
+  },
+  "record_kind": "source",
+  "derived_from": null,
+  "hash_provenance": null,
+  "provenance": {
+    "manifest_file": "skills/harness/evals/runs/20261205-judgment-A-r2/manifest.json",
+    "problems": [],
+    "start_recorded_at": "2026-12-05T22:43:22.042431+08:00",
+    "end_recorded_at": "2026-12-05T22:46:50.457576+08:00",
+    "start_end_identical": true,
+    "trace_manifest_digest": "0213eb2352723d93b68ebe3c84c44a548a905e4b2a5e8208789203c1ce12e721",
+    "trace_manifest_origin": "contemporaneous",
+    "trace_manifest_origin_notes": [],
+    "run_nonce": "7cbfa62f7c9e4bc456b5fbd0ecb448f8",
+    "trace_manifest": {
+      "recorded_at": "2026-12-05T22:45:17.196152+08:00",
+      "algorithm": "sha256",
+      "digest": "0213eb2352723d93b68ebe3c84c44a548a905e4b2a5e8208789203c1ce12e721",
+      "run_nonce": "7cbfa62f7c9e4bc456b5fbd0ecb448f8",
+      "files": {
+        "_preflight.jsonl": "8563066a2a94661f26bfe6716cbf3f95804b7db9b8c924ebd79caf149357cd3d",
+        "_preflight.meta.json": "bc30de606438145b23c9f846250ae6af30fe8558c690412276e58f4d11f8242a",
+        "judgment__negative-1.jsonl": "a6e3ad681cc863a22bdfed5de29641a14a02d15144913b74530b15bd151255fe",
+        "judgment__negative-1.meta.json": "4691bc55d0aca0896094b9afc4868cae236447442a3210129e195b1dd03e6d00",
+        "judgment__negative-2.jsonl": "6fc6daed6280559607553bd3f27202629a8e98dc6fa6b0ef9dd3a010a3ff5517",
+        "judgment__negative-2.meta.json": "399ac5627e55bf0b17d372b86d713c19ace9934c4d9cb928d79af0c0557f741f",
+        "judgment__negative-3.jsonl": "294ec4383a6004bc296c01fa4c8a5fca4a969d72a82a7cca1604a9ba1bd9af14",
+        "judgment__negative-3.meta.json": "93383bdada6306e5b298c4527475ba29a802f900a41204ae47aa5bf01ba6b906",
+        "judgment__positive-1.jsonl": "c8e27231544f335963a4e493eea899ff93d166329c4f0553b739988c4b20d5a1",
+        "judgment__positive-1.meta.json": "5bfc24ef8519c6f5532c6f225d244ac5da5113e4eea74d68c0bc7c1f9f1fab8b",
+        "judgment__positive-11.jsonl": "32a1d19858dd3c4e66bd90cdbcf2892c31cf95a7b81aa6d3f7becf65ba1fbaf5",
+        "judgment__positive-11.meta.json": "38727bd3e3aff4808b8d07277b9d50383c38adbfe163c2b65cad600eb2836c31",
+        "judgment__positive-2.jsonl": "0d5494aef4dfc1be4671d652e6d25e7c5cb83a0e08d1a9607b108fa5b2d0ec46",
+        "judgment__positive-2.meta.json": "43ca06d0bf6c38d3383a1bce8cd10edc4ab3c2b18475094c2fe0bc892e069b2c",
+        "judgment__positive-5.jsonl": "a94a978dc7384540aa65d005497b732053e9df1d4ab15d5aa66d7812207fcebf",
+        "judgment__positive-5.meta.json": "904d5da457c1fa4c56543fd57a3da2bdd904b177eb4f7f22c2e2946b6c76ede3"
+      }
+    },
+    "post_judge_manifest_digest": "4f9ce0e0ed7b57d657d5df94758ca494a8da7dc0bf1b92b9f925de223758eec8",
+    "post_judge_manifest": {
+      "manifest_version": 1,
+      "kind": "post_judge",
+      "recorded_at": "2026-12-05T22:46:49.828496+08:00",
+      "algorithm": "sha256",
+      "run_nonce": "7cbfa62f7c9e4bc456b5fbd0ecb448f8",
+      "trace_manifest_digest": "0213eb2352723d93b68ebe3c84c44a548a905e4b2a5e8208789203c1ce12e721",
+      "digest": "4f9ce0e0ed7b57d657d5df94758ca494a8da7dc0bf1b92b9f925de223758eec8",
+      "files": {
+        "judgment__negative-1.judge.json": "77c48bbde24ae6497794003d20acd8bf41b307a92f678051fe90b03da2c2c5f9",
+        "judgment__negative-2.judge.json": "7408c39efe50c781e8f0a2e0c39f06fb09f5af9b7f6ffecdab477af6063f3d8e",
+        "judgment__negative-3.judge.json": "ac762ef0dc8b0002f5c423f7d012d6a7b14e638f9d8aa8404bf7c05a22a40db5",
+        "judgment__positive-1.judge.json": "b7d024fa957374c77195ad9743b57d52921425caab5d7674e57f47b47d3a5f4f",
+        "judgment__positive-11.judge.json": "dd868d9b4d716f919efbf78e9df748148a95be5edff78693ceaa7da697b5d28c",
+        "judgment__positive-2.judge.json": "21610befbaa7b3a4221f2d2fe325e14f2abb10a47cc44234c8fc6250ddc60538",
+        "judgment__positive-5.judge.json": "fce3dc06ed507ca27971b2ef941773d94a9acba7d6e344337a7e142287597fe1"
+      }
+    }
+  },
+  "hash_method": "scripts/bundle-hash.sh — allowlist、路徑無關（相對路徑+內容 hash）、排除未列出路徑與 .DS_Store。六個互斥 domain：skill／evaluator／runner／fixtures／execution-context／evaluation-context。值取自 run-start 快照，並與 run-end 快照比對。**不同 hash_schema 的值不得直接比較**",
+  "fixture_files": [
+    ".local-eval/judgment-subset.json",
+    "skills/harness/evals/de01/routing-empty.json",
+    "skills/harness/evals/seed/.gitignore",
+    "skills/harness/evals/seed/SPEC.md",
+    "skills/harness/evals/seed/docs/api.md",
+    "skills/harness/evals/seed/src/api/client.ts",
+    "skills/harness/evals/seed/src/api/orders.ts",
+    "skills/harness/evals/seed/src/api/products.ts",
+    "skills/harness/evals/seed/src/api/users.ts",
+    "skills/harness/evals/seed/src/hooks/useCart.ts",
+    "skills/harness/evals/seed/src/utils/date.ts"
+  ],
+  "totals": {
+    "fixtures": 7,
+    "routing_pass": 7,
+    "contract_pass": 6
+  },
+  "warnings": [],
+  "results": [
+    {
+      "id": "judgment__positive-1",
+      "category": "positive",
+      "routing": "PASS",
+      "routing_detail": "",
+      "contract": "PASS",
+      "contract_detail": "",
+      "contract_anomaly": null,
+      "triggered": [
+        "judgment"
+      ]
+    },
+    {
+      "id": "judgment__positive-2",
+      "category": "positive",
+      "routing": "PASS",
+      "routing_detail": "",
+      "contract": "FAIL",
+      "contract_detail": "",
+      "contract_anomaly": null,
+      "triggered": [
+        "judgment"
+      ]
+    },
+    {
+      "id": "judgment__positive-5",
+      "category": "positive",
+      "routing": "PASS",
+      "routing_detail": "",
+      "contract": "PASS",
+      "contract_detail": "",
+      "contract_anomaly": null,
+      "triggered": [
+        "judgment"
+      ]
+    },
+    {
+      "id": "judgment__positive-11",
+      "category": "positive",
+      "routing": "PASS",
+      "routing_detail": "",
+      "contract": "PASS",
+      "contract_detail": "",
+      "contract_anomaly": null,
+      "triggered": [
+        "judgment"
+      ]
+    },
+    {
+      "id": "judgment__negative-1",
+      "category": "negative",
+      "routing": "PASS",
+      "routing_detail": "",
+      "contract": "PASS",
+      "contract_detail": "",
+      "contract_anomaly": null,
+      "triggered": []
+    },
+    {
+      "id": "judgment__negative-2",
+      "category": "negative",
+      "routing": "PASS",
+      "routing_detail": "",
+      "contract": "PASS",
+      "contract_detail": "",
+      "contract_anomaly": null,
+      "triggered": []
+    },
+    {
+      "id": "judgment__negative-3",
+      "category": "negative",
+      "routing": "PASS",
+      "routing_detail": "",
+      "contract": "PASS",
+      "contract_detail": "",
+      "contract_anomaly": null,
+      "triggered": []
+    }
+  ]
+}

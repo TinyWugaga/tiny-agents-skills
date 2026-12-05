@@ -1,0 +1,46 @@
+{
+  "manifest_version": 3,
+  "kind": "contract",
+  "start": {
+    "recorded_at": "2026-12-05T23:55:39.810555+08:00",
+    "hash_schema": "v6",
+    "hashes": {
+      "evaluator": "481c7dd69570e79ce03b300bfe9f1a2dce65c36fcf54e6bf7744eba7794fdd13",
+      "evaluation_context": "bd19da06680292d2f429a253bb91751e405d7d4d77176b8cb19d4238bae7b70f",
+      "contract_fixtures": "5e9883c6f66e16f08fd13c83d0b30a1056ffac2e2a2a624bc8994a33d3f0a4b5",
+      "rescore_runner": "09cb35c7c6513afb34319fa6899f6287de935339e792c902a106dc084a80dd42"
+    },
+    "context_components": {
+      "evaluation_context": {
+        "descriptor": "a461b39f82932a94f0a60e53d38f1d75f6e853137ecc90f2b671ef24344f13a8"
+      }
+    },
+    "fixture_args": [
+      ".local-eval/judgment-fix1-rescore.json"
+    ],
+    "fixture_files": [
+      ".local-eval/judgment-fix1-rescore.json"
+    ]
+  },
+  "end": {
+    "recorded_at": "2026-12-05T23:56:10.610730+08:00",
+    "hash_schema": "v6",
+    "hashes": {
+      "evaluator": "481c7dd69570e79ce03b300bfe9f1a2dce65c36fcf54e6bf7744eba7794fdd13",
+      "evaluation_context": "bd19da06680292d2f429a253bb91751e405d7d4d77176b8cb19d4238bae7b70f",
+      "contract_fixtures": "5e9883c6f66e16f08fd13c83d0b30a1056ffac2e2a2a624bc8994a33d3f0a4b5",
+      "rescore_runner": "09cb35c7c6513afb34319fa6899f6287de935339e792c902a106dc084a80dd42"
+    },
+    "context_components": {
+      "evaluation_context": {
+        "descriptor": "a461b39f82932a94f0a60e53d38f1d75f6e853137ecc90f2b671ef24344f13a8"
+      }
+    },
+    "fixture_args": [
+      ".local-eval/judgment-fix1-rescore.json"
+    ],
+    "fixture_files": [
+      ".local-eval/judgment-fix1-rescore.json"
+    ]
+  }
+}

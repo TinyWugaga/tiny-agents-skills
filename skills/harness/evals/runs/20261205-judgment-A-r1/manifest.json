@@ -1,0 +1,89 @@
+{
+  "manifest_version": 3,
+  "kind": "full",
+  "run_nonce": "86e70324d005ce6d714245cc10a32d14",
+  "start": {
+    "recorded_at": "2026-12-05T22:28:15.574500+08:00",
+    "hash_schema": "v6",
+    "hashes": {
+      "dispatch_skill": "f18da19c4345385e63735f5ae2388ea2b8a9b3994d66683b48b16ba7e6802df8",
+      "judgment_skill": "bf31490577c889f19118edb9f45219272579376411db6c1739c8df5a6b02a945",
+      "token_preflight_skill": "77c6449a3374246cc42d7a6d4ee93b01cb9fbe70c5637aec81cc4decc531431d",
+      "evaluator": "481c7dd69570e79ce03b300bfe9f1a2dce65c36fcf54e6bf7744eba7794fdd13",
+      "runner": "b2b4958ba9aced9828161d7c03990e3aa7eb63706057f06cc2c56610978e04b4",
+      "fixtures": "5c3aa426fcd16abc8372af27487b3a416cefbbba04958eca0245f8f8a14988d9",
+      "execution_context": "e7beb6eded81b04fae8bee2076dec7ceeefc5f55f60980aebd3b7fc4cfb9d4e0",
+      "evaluation_context": "bd19da06680292d2f429a253bb91751e405d7d4d77176b8cb19d4238bae7b70f"
+    },
+    "context_components": {
+      "execution_context": {
+        "rules": "165581fbafee0b999c27e5d290a7377c54a36330c337a0ac2acce39ec466836f",
+        "settings": "a89ad3df7500f358f5a4f009dd1165bcc0f12316922a2ced6a79f721fb16db04",
+        "descriptor": "e378beb1c7982c112a64517c56c3ac5c95a8741068bcb3a44300317a230d5ac5"
+      },
+      "evaluation_context": {
+        "descriptor": "a461b39f82932a94f0a60e53d38f1d75f6e853137ecc90f2b671ef24344f13a8"
+      }
+    },
+    "fixture_args": [
+      ".local-eval/judgment-subset.json",
+      "skills/harness/evals/de01/routing-empty.json",
+      "skills/harness/evals/seed"
+    ],
+    "fixture_files": [
+      ".local-eval/judgment-subset.json",
+      "skills/harness/evals/de01/routing-empty.json",
+      "skills/harness/evals/seed/.gitignore",
+      "skills/harness/evals/seed/SPEC.md",
+      "skills/harness/evals/seed/docs/api.md",
+      "skills/harness/evals/seed/src/api/client.ts",
+      "skills/harness/evals/seed/src/api/orders.ts",
+      "skills/harness/evals/seed/src/api/products.ts",
+      "skills/harness/evals/seed/src/api/users.ts",
+      "skills/harness/evals/seed/src/hooks/useCart.ts",
+      "skills/harness/evals/seed/src/utils/date.ts"
+    ]
+  },
+  "end": {
+    "recorded_at": "2026-12-05T22:31:56.556149+08:00",
+    "hash_schema": "v6",
+    "hashes": {
+      "dispatch_skill": "f18da19c4345385e63735f5ae2388ea2b8a9b3994d66683b48b16ba7e6802df8",
+      "judgment_skill": "bf31490577c889f19118edb9f45219272579376411db6c1739c8df5a6b02a945",
+      "token_preflight_skill": "77c6449a3374246cc42d7a6d4ee93b01cb9fbe70c5637aec81cc4decc531431d",
+      "evaluator": "481c7dd69570e79ce03b300bfe9f1a2dce65c36fcf54e6bf7744eba7794fdd13",
+      "runner": "b2b4958ba9aced9828161d7c03990e3aa7eb63706057f06cc2c56610978e04b4",
+      "fixtures": "5c3aa426fcd16abc8372af27487b3a416cefbbba04958eca0245f8f8a14988d9",
+      "execution_context": "e7beb6eded81b04fae8bee2076dec7ceeefc5f55f60980aebd3b7fc4cfb9d4e0",
+      "evaluation_context": "bd19da06680292d2f429a253bb91751e405d7d4d77176b8cb19d4238bae7b70f"
+    },
+    "context_components": {
+      "execution_context": {
+        "rules": "165581fbafee0b999c27e5d290a7377c54a36330c337a0ac2acce39ec466836f",
+        "settings": "a89ad3df7500f358f5a4f009dd1165bcc0f12316922a2ced6a79f721fb16db04",
+        "descriptor": "e378beb1c7982c112a64517c56c3ac5c95a8741068bcb3a44300317a230d5ac5"
+      },
+      "evaluation_context": {
+        "descriptor": "a461b39f82932a94f0a60e53d38f1d75f6e853137ecc90f2b671ef24344f13a8"
+      }
+    },
+    "fixture_args": [
+      ".local-eval/judgment-subset.json",
+      "skills/harness/evals/de01/routing-empty.json",
+      "skills/harness/evals/seed"
+    ],
+    "fixture_files": [
+      ".local-eval/judgment-subset.json",
+      "skills/harness/evals/de01/routing-empty.json",
+      "skills/harness/evals/seed/.gitignore",
+      "skills/harness/evals/seed/SPEC.md",
+      "skills/harness/evals/seed/docs/api.md",
+      "skills/harness/evals/seed/src/api/client.ts",
+      "skills/harness/evals/seed/src/api/orders.ts",
+      "skills/harness/evals/seed/src/api/products.ts",
+      "skills/harness/evals/seed/src/api/users.ts",
+      "skills/harness/evals/seed/src/hooks/useCart.ts",
+      "skills/harness/evals/seed/src/utils/date.ts"
+    ]
+  }
+}
