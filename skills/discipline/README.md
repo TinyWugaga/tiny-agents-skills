@@ -1,14 +1,14 @@
 # discipline
 
-任務執行紀律。兩個獨立 standalone skill,各自保持 self-contained runtime 契約:
+任務執行紀律。目前只有 `judgment` 一個 standalone skill,保持 self-contained runtime 契約:
 
 | Skill | 職責 | 觸發 |
 |---|---|---|
-| [`token-preflight`](token-preflight) | 動手前評估成本量級,只因 token 成本攔截 | 大型任務(未指明範圍的讀取、多檔變更、10+ 工具呼叫) |
 | [`judgment`](judgment) | 升級 / 完成 / 停損 / 換路 / 品質底線的判準 | 宣告完成前、同一問題重試失敗後 |
 
-分界:`token-preflight` 只以可量測成本訊號判級,需求歧義本身不觸發 pre-flight;
 `judgment` 處理執行中的升級、完成、暫停、換路與驗收決策。
+
+`token-preflight` 已退役(2026-12-05,ai-dev-tools 決策 #5),改由全域規則「大型任務先給分階段計畫」取代;不再安裝。原始碼只因 harness runner 的 `token_preflight_skill` identity domain 仍引用而暫留 `develop`,移除需另開 runner 工作包。
 
 ## verifier(內部參照,非獨立 skill)
 
@@ -25,7 +25,7 @@
 
 ## Source of truth
 
-`token-preflight/SKILL.md` 與 `judgment/SKILL.md` 是各自 runtime 契約的唯一源頭;
+`judgment/SKILL.md` 是 runtime 契約的唯一源頭;
 `judgment/references/verifier.md` 是驗收規則的唯一源頭。這些檔案只在此 repo 維護,其他發佈通路
 (Claude、Codex、ChatGPT 的 skill 上傳等)一律從這裡同步,不准分叉。
 
@@ -34,8 +34,7 @@ runtime skill 內文不重複安裝方式、canonical name 或 source-of-truth �
 
 ## 安裝與更新
 
-`token-preflight/` 與 `judgment/` 各自是一個完整、獨立的 skill 資料夾(`SKILL.md` + 選用的
-`references/`、`evals/`)。安裝這兩個資料夾,不要安裝外層 `discipline/`,也不要把
+`judgment/` 是一個完整、獨立的 skill 資料夾(`SKILL.md` + `references/`);安裝內容不含 `evals/`。安裝這個資料夾,不要安裝外層 `discipline/`,也不要把
 `judgment/references/verifier.md` 當成獨立 skill 安裝。
 
 ### Codex 與 Claude Code
@@ -46,11 +45,10 @@ runtime skill 內文不重複安裝方式、canonical name 或 source-of-truth �
 npx skills@latest add TinyWugaga/tiny-agents-skills --list
 ```
 
-全域安裝到 Codex 與 Claude Code:
+全域安裝到 Codex 與 Claude Code(先前裝過 `token-preflight` 的話,用 `npx skills@latest remove token-preflight --global` 移除):
 
 ```bash
 npx skills@latest add TinyWugaga/tiny-agents-skills \
-  --skill token-preflight \
   --skill judgment \
   --global \
   --agent codex \
@@ -68,24 +66,23 @@ npx skills@latest list --global --agent claude-code
 repository 的 `main` 更新後,同步已安裝版本:
 
 ```bash
-npx skills@latest update token-preflight judgment --global
+npx skills@latest update judgment --global
 ```
 
-只更新其中一個 skill 時,把另一個名稱從指令移除。不要用 `sudo npm` 或 `sudo npx`;如果 npm
+不要用 `sudo npm` 或 `sudo npx`;如果 npm
 回報 cache 內有 root-owned files,先修正 npm cache 的擁有者再重試。
 
 ### Claude Cowork 與 Claude Chat
 
-`npx skills` 只安裝本機 agent,不能寫入 Claude 帳號的 Skills。將兩個 skill 分別打包:
+`npx skills` 只安裝本機 agent,不能寫入 Claude 帳號的 Skills。打包 judgment:
 
 ```bash
 cd skills/discipline
-zip -r /tmp/token-preflight.zip token-preflight -x '*/.DS_Store'
 zip -r /tmp/judgment.zip judgment -x '*/.DS_Store'
 ```
 
-到 `Customize > Skills`,選 `+` > `Create skill` > `Upload a skill`,分別上傳兩個 ZIP 並啟用。
-更新時重新打包並上傳新版。`judgment.zip` 已包含 verifier 規則,不需要第三個 ZIP。
+到 `Customize > Skills`,選 `+` > `Create skill` > `Upload a skill`,上傳 ZIP 並啟用;帳號裡若還有 token-preflight,停用或刪除。
+更新時重新打包並上傳新版。`judgment.zip` 已包含 verifier 規則,不需要另一個 ZIP。
 
 ### ChatGPT
 
@@ -93,5 +90,5 @@ zip -r /tmp/judgment.zip judgment -x '*/.DS_Store'
 使用前述 `--agent codex` 安裝;其他 session 是否能使用 standalone skill,以該產品當下提供的
 Skills UI 為準。
 
-不論在哪個平台,runtime canonical name 都固定是裸名稱 `token-preflight` 與 `judgment`,
+不論在哪個平台,runtime canonical name 都固定是裸名稱 `judgment`,
 不會出現 `discipline:*`、`discipline/*` 或其他 namespace 前綴形式。
