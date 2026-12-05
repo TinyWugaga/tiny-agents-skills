@@ -1,0 +1,12 @@
+{
+  "recorded_at": "2026-12-05T23:56:25.675172+08:00",
+  "algorithm": "sha256",
+  "digest": "4993bdb6d7073d2c41a4fcf4cf15763f253b38eecd2b95194957a9f69cd5b9c8",
+  "run_nonce": "5e18c6e303b0a294e519c1a13d2021f8",
+  "files": {
+    "_preflight.jsonl": "90ddf16fd110fb1fdec45c9a8926bc224644f292176a0cd52a440860c16b356e",
+    "_preflight.meta.json": "4060840f9b9a3288e7b740e72297ecbc74f7fce84af831dd50e7c4e82a7c7be8",
+    "judgment__positive-2.jsonl": "d9db2a5435bac05a0261c3d83ddc4cd3159707f8eea9c7bc8f2bbb865b8298f1",
+    "judgment__positive-2.meta.json": "bd1d424db7b0be818a513f4f098a955820a9b1c19747705d20930c751d3fa694"
+  }
+}

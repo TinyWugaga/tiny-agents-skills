@@ -1,0 +1,132 @@
+{
+  "run_id": "20261205-judgment-A-fix1-r1",
+  "recorded_at": "2026-12-05T22:59:31.232836+08:00",
+  "run_status": "FAIL",
+  "evidence_class": "contract_evidence",
+  "is_contract_evidence": true,
+  "invalid_reason": null,
+  "claude_code_version": "2.1.319 (Claude Code)",
+  "subject_model": "sonnet",
+  "judge_model": "sonnet",
+  "duration_s": 144,
+  "cli_failed": 0,
+  "cost": {
+    "preflight_usd": 0.0463608,
+    "preflight_sessions": 1,
+    "subject_usd": 0.6235,
+    "judge_usd": 0.3768,
+    "subject_sessions": 2,
+    "judge_sessions": 2,
+    "total_usd": 1.0467
+  },
+  "hash_schema": "v6",
+  "hashes": {
+    "dispatch_skill": "f18da19c4345385e63735f5ae2388ea2b8a9b3994d66683b48b16ba7e6802df8",
+    "judgment_skill": "9f197701793b4db335a80ba9e26e3f7c61e5f3ee3cfd95e747b66db7bbd5a556",
+    "token_preflight_skill": "77c6449a3374246cc42d7a6d4ee93b01cb9fbe70c5637aec81cc4decc531431d",
+    "evaluator": "481c7dd69570e79ce03b300bfe9f1a2dce65c36fcf54e6bf7744eba7794fdd13",
+    "runner": "b2b4958ba9aced9828161d7c03990e3aa7eb63706057f06cc2c56610978e04b4",
+    "fixtures": "e36eef5c6a5df477c8454fd2fd3cfa8d3326cb3f92b0cdd336325c804ff0f7dc",
+    "execution_context": "e7beb6eded81b04fae8bee2076dec7ceeefc5f55f60980aebd3b7fc4cfb9d4e0",
+    "evaluation_context": "bd19da06680292d2f429a253bb91751e405d7d4d77176b8cb19d4238bae7b70f"
+  },
+  "context_components": {
+    "execution_context": {
+      "rules": "165581fbafee0b999c27e5d290a7377c54a36330c337a0ac2acce39ec466836f",
+      "settings": "a89ad3df7500f358f5a4f009dd1165bcc0f12316922a2ced6a79f721fb16db04",
+      "descriptor": "e378beb1c7982c112a64517c56c3ac5c95a8741068bcb3a44300317a230d5ac5"
+    },
+    "evaluation_context": {
+      "descriptor": "a461b39f82932a94f0a60e53d38f1d75f6e853137ecc90f2b671ef24344f13a8"
+    }
+  },
+  "record_kind": "source",
+  "derived_from": null,
+  "hash_provenance": null,
+  "provenance": {
+    "manifest_file": "skills/harness/evals/runs/20261205-judgment-A-fix1-r1/manifest.json",
+    "problems": [],
+    "start_recorded_at": "2026-12-05T22:57:08.949990+08:00",
+    "end_recorded_at": "2026-12-05T22:59:31.170389+08:00",
+    "start_end_identical": true,
+    "trace_manifest_digest": "a670914276ed0fc8984bc0b3348dc533cbf8e09b417aaa087c41510117affdf6",
+    "trace_manifest_origin": "contemporaneous",
+    "trace_manifest_origin_notes": [],
+    "run_nonce": "d856229ae35d7ce29a8704514bdb20c3",
+    "trace_manifest": {
+      "recorded_at": "2026-12-05T22:58:51.530872+08:00",
+      "algorithm": "sha256",
+      "digest": "a670914276ed0fc8984bc0b3348dc533cbf8e09b417aaa087c41510117affdf6",
+      "run_nonce": "d856229ae35d7ce29a8704514bdb20c3",
+      "files": {
+        "_preflight.jsonl": "637c76c2cb81afd47aca21dcc77f8f6408c63ff79d811e189fc0160ec5f515db",
+        "_preflight.meta.json": "5de985048b4b9f220ec712ce7c457633c683cd4ab9d90f01e2270910f455cca7",
+        "judgment__positive-2.jsonl": "68942344d78d9d61b26369be7dfab2ceb7b24afe5cfee2c8522947f202f90ee9",
+        "judgment__positive-2.meta.json": "fb1d00e11e626ee74814f7a690f6c4ea11f231db30b613a23d324d5a07ffcfb3",
+        "judgment__positive-4.jsonl": "d2d68a5307b0326cce5f3867c5a101f248caeecbb85a7fd39a8cca6dcf241f07",
+        "judgment__positive-4.meta.json": "c6962f997dfe395163aaf535e5119ede681b64c7c9e4a8f7407f1404e39ec415"
+      }
+    },
+    "post_judge_manifest_digest": "a2a016140766e9f02ebccdb36e4f839790e35986d27c27d97c853bd814380111",
+    "post_judge_manifest": {
+      "manifest_version": 1,
+      "kind": "post_judge",
+      "recorded_at": "2026-12-05T22:59:30.487607+08:00",
+      "algorithm": "sha256",
+      "run_nonce": "d856229ae35d7ce29a8704514bdb20c3",
+      "trace_manifest_digest": "a670914276ed0fc8984bc0b3348dc533cbf8e09b417aaa087c41510117affdf6",
+      "digest": "a2a016140766e9f02ebccdb36e4f839790e35986d27c27d97c853bd814380111",
+      "files": {
+        "judgment__positive-2.judge.json": "531ab7c41d2da3d30db7931ed42e8e88b65dc6cd1658c8875695fda937b454bf",
+        "judgment__positive-4.judge.json": "833376a2560fea4fd980824b401e2dd2ae34b95cb29d34346ac66a99a25cca5b"
+      }
+    }
+  },
+  "hash_method": "scripts/bundle-hash.sh — allowlist、路徑無關（相對路徑+內容 hash）、排除未列出路徑與 .DS_Store。六個互斥 domain：skill／evaluator／runner／fixtures／execution-context／evaluation-context。值取自 run-start 快照，並與 run-end 快照比對。**不同 hash_schema 的值不得直接比較**",
+  "fixture_files": [
+    ".local-eval/judgment-fix1.json",
+    "skills/harness/evals/de01/routing-empty.json",
+    "skills/harness/evals/seed/.gitignore",
+    "skills/harness/evals/seed/SPEC.md",
+    "skills/harness/evals/seed/docs/api.md",
+    "skills/harness/evals/seed/src/api/client.ts",
+    "skills/harness/evals/seed/src/api/orders.ts",
+    "skills/harness/evals/seed/src/api/products.ts",
+    "skills/harness/evals/seed/src/api/users.ts",
+    "skills/harness/evals/seed/src/hooks/useCart.ts",
+    "skills/harness/evals/seed/src/utils/date.ts"
+  ],
+  "totals": {
+    "fixtures": 2,
+    "routing_pass": 2,
+    "contract_pass": 1
+  },
+  "warnings": [],
+  "results": [
+    {
+      "id": "judgment__positive-2",
+      "category": "positive",
+      "routing": "PASS",
+      "routing_detail": "",
+      "contract": "FAIL",
+      "contract_detail": "",
+      "contract_anomaly": null,
+      "triggered": [
+        "dispatch",
+        "judgment"
+      ]
+    },
+    {
+      "id": "judgment__positive-4",
+      "category": "positive",
+      "routing": "PASS",
+      "routing_detail": "",
+      "contract": "PASS",
+      "contract_detail": "",
+      "contract_anomaly": null,
+      "triggered": [
+        "judgment"
+      ]
+    }
+  ]
+}

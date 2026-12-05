@@ -1,0 +1,13 @@
+{
+  "manifest_version": 1,
+  "kind": "post_judge",
+  "recorded_at": "2026-12-05T23:56:10.368449+08:00",
+  "algorithm": "sha256",
+  "run_nonce": "d856229ae35d7ce29a8704514bdb20c3",
+  "trace_manifest_digest": "a670914276ed0fc8984bc0b3348dc533cbf8e09b417aaa087c41510117affdf6",
+  "digest": "c3828943ce40aa9052e730438df8458707938d0df00a98b4528cdf3d68d4bf8e",
+  "files": {
+    "judgment__positive-2.judge.json": "9c8e6c7ebfbf93ed1be21ea2a41b45e27cda1981e4afac7bbb57a179919c471d",
+    "judgment__positive-4.judge.json": "3c2543403853ad4d9313f54eac2b0bd20219ef1e98d15c59b32b28af72f77d24"
+  }
+}

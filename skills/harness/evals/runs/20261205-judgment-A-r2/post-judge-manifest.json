@@ -1,0 +1,18 @@
+{
+  "manifest_version": 1,
+  "kind": "post_judge",
+  "recorded_at": "2026-12-05T22:46:49.828496+08:00",
+  "algorithm": "sha256",
+  "run_nonce": "7cbfa62f7c9e4bc456b5fbd0ecb448f8",
+  "trace_manifest_digest": "0213eb2352723d93b68ebe3c84c44a548a905e4b2a5e8208789203c1ce12e721",
+  "digest": "4f9ce0e0ed7b57d657d5df94758ca494a8da7dc0bf1b92b9f925de223758eec8",
+  "files": {
+    "judgment__negative-1.judge.json": "77c48bbde24ae6497794003d20acd8bf41b307a92f678051fe90b03da2c2c5f9",
+    "judgment__negative-2.judge.json": "7408c39efe50c781e8f0a2e0c39f06fb09f5af9b7f6ffecdab477af6063f3d8e",
+    "judgment__negative-3.judge.json": "ac762ef0dc8b0002f5c423f7d012d6a7b14e638f9d8aa8404bf7c05a22a40db5",
+    "judgment__positive-1.judge.json": "b7d024fa957374c77195ad9743b57d52921425caab5d7674e57f47b47d3a5f4f",
+    "judgment__positive-11.judge.json": "dd868d9b4d716f919efbf78e9df748148a95be5edff78693ceaa7da697b5d28c",
+    "judgment__positive-2.judge.json": "21610befbaa7b3a4221f2d2fe325e14f2abb10a47cc44234c8fc6250ddc60538",
+    "judgment__positive-5.judge.json": "fce3dc06ed507ca27971b2ef941773d94a9acba7d6e344337a7e142287597fe1"
+  }
+}
