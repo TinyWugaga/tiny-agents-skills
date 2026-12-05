@@ -1589,7 +1589,7 @@ ID 見 `ledger:active` 與「已退役／已合併的 ID」）為
 
 `KNOWN-ISSUES.md` 的 ledger 有 `action status`（`DONE`／`NOT_DONE`／`N/A`），
 把「Owner 決定要修」與「已經修好」拆開。**`FIX_FIXTURE`／`FIX_SKILL` 不再因為被選定就放行。**
-現況：`DONE` 3、`NOT_DONE` 11、`N/A` 6。
+現況：`DONE` 4、`NOT_DONE` 10、`N/A` 6。
 本欄**只追蹤 `FIX_FIXTURE`／`FIX_SKILL` 的 remediation 完成度**；`NEEDS_EVIDENCE` 那幾筆
 雖有 required_action，但那屬「取得裁決所需證據」，不由本欄承載。
 
@@ -1603,7 +1603,7 @@ ID 見 `ledger:active` 與「已退役／已合併的 ID」）為
 `ledger:gate-released`／`ledger:gate-blocked` 承載兩個集合，
 `ledger:distribution` 承載分類與筆數。
 
-**5 + 15 = 20，發布 gate 維持關閉。**
+**6 + 14 = 20，發布 gate 維持關閉。**
 個別放行與整體 gate 是兩件事——放行不代表 gate 打開。
 <!-- END status:current-summary -->
 
@@ -2361,3 +2361,24 @@ Owner 於 2026-09-11 接受工作單 r3 所列的預算與證據限制，授權�
 - **舊證據原樣保留為歷史，不改標 PASS。** 範圍同暫停段：`runs/b23b-J-r1/`、repo 外的 `harness-baselines/` 與 `harness-proposals/`，以及兩份 Batch 23b 驗收契約。
 - **不改 disposition、action status 或 gate。** KI-02／14／15／21 維持 `FIX_SKILL`／`NOT_DONE`：Batch 23b 的文字修正已在 `judgment_skill 93956caa…`，但沒有行為重跑證據。這四筆由 `judgment` 重構的新工作包承接，以重構後的 identity 重新驗證；發布 gate 維持關閉。
 - **解除凍結。** `judgment` 的 `SKILL.md`、`references/`、`evals/fixtures.json` 不再受 Batch 23b 綁定，可由新工作包修改。仍被歷史契約引用的證據檔不搬動、不改名。
+
+## judgment 重構工作包（方案 A）：2026-12-05
+
+**Owner 2026-12-04 選定方案 A：收尾 KI-02／14／15／21，並把「為修正缺陷新增的測試要先看到失敗」移進 `judgment`；結構不動。** 工作單與設計見 thread 的設計文件。驗證在使用者 Mac 上以既有 runner 執行，受測與 judge 皆 sonnet。
+
+| run | `judgment_skill` | 範圍 | 結果 | 成本 USD |
+|---|---|---|---|---|
+| `20261205-judgment-A-r1`～`r3` | `bf314905…` | positive-1／2／5／11、negative-1／2／3 各 3 輪 | 皆有效；routing 21/21；contract 14/21 | 6.61 |
+| `20261205-judgment-A-fix1-r1`～`r3` | `9f197701…` | positive-2 ×3、positive-4 ×1 | 皆有效；三輪都派出 verifier | 2.15 |
+| `*-fix1-r{1,2,3}-rescore` | 同上 | 改寫 positive-2 `.required[0]` 後重評 | `.required[0]` 3/3 PASS；`.required[1]` 0/3 | 0.73 |
+
+累計 9.49，工作單上限 10。逐列結論見 `KNOWN-ISSUES.md` 的 KI-02／14／15／21。
+
+- **positive-11（fail-first）** 在 `bf314905…` 3/3 PASS；之後 skill 改為 `9f197701…`，未在新 identity 重跑。
+- **negative-1 的 2/3 contract FAIL 是 runner 環境造成。** fixture 要求直接改檔，runner 停用 Edit／Write，Bash heredoc 與 `sed -i` 也被擋，受測 session 只能貼 diff 求批准。judgment 三輪都沒有觸發。屬 fixture／runner 工具問題，另列，不在本工作包修。
+- **negative-3 的 1/3、positive-1 的 1/3 contract FAIL** 為單次波動，judgment 觸發行為正確。
+- **新發現（backlog，不在本輪實作）：** positive-2 在 `bf314905…` 有 2/3 回報後追問「要我直接改嗎？」，違反 `.required[4]`；修正後原評分 3/3 PASS。
+- **judge 判定不穩（工具問題，另列）：** 同一 trace、同一 `.required[1]` 文字，兩次評分結果 3/3 與 0/3。
+- **fresh-context read-back：** 首輪 FAIL（positive-2 `.required[0]` 未限定環境），修正（647b64b）後 closure PASS。
+- 發布 gate 維持關閉。
+

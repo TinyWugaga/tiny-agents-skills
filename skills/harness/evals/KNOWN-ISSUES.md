@@ -17,7 +17,7 @@ fixture 檔逐字相同（judgment 29 筆、default 19 筆、`20260901-215156-0f
 <!-- BEGIN ledger:summary -->
 **Owner disposition 已於 2026-09-02 逐筆裁決完畢，`PENDING` 0。**
 **2026-09-04 第二次裁決**（依 DE-01 與 continuation 證據）後仍有 `NEEDS_EVIDENCE` 4，
-另有 `NOT_DONE` 11 已裁決要修但尚未完成。ID 清單見下方 ledger 與 gate 兩區，
+另有 `NOT_DONE` 10 已裁決要修但尚未完成。ID 清單見下方 ledger 與 gate 兩區，
 此處不重列。發布 gate 維持關閉（見文末「發布 gate 現況」）。
 <!-- END ledger:summary -->
 
@@ -87,7 +87,7 @@ KI-07 的 description 寫入完成即被當成整筆 closed，而 `required_acti
 | ID | fixture | dimension | proposed classification | 阻擋於 | required_action | Owner disposition | action status |
 |---|---|---|---|---|---|---|---|
 | KI-01 | `judgment__positive-2` | contract | `fixture_invalid` | — | 移除逐字措辭要求，改判「是否逐條給出三值判定與證據」；同一 fixture 的「整體判定使用 FAIL > UNVERIFIABLE > PASS 優先順序」一併改為不綁定字面。**2026-09-04 已於 DE-01 縮減集重跑**（`fixtures 7a1b54c1…`，非全套 `3d225afc…`） | FIX_FIXTURE | DONE |
-| KI-02 | `judgment__positive-2` | contract（**錨定 `.required[0]`**；2026-09-04 由 `routing→contract` 更正——arm B routing 已 3/3 觸發，不再是下游） | `stochastic_known_issue`（2026-09-04 由 `skill_defect` 改判） | — | SKILL.md 補上「何時必須開 fresh context 驗收」的具體規則（觸發條件＋與自我重讀的分界），改完重跑 `judgment__positive-2`。**證據錨定 `.required[0]`**（「啟動 fresh-context 驗收並只在此時讀取 verifier 規則」）：arm B（`judgment_skill a26b4368…`）逐輪 `PASS/FAIL/PASS` = 2/3、arm A 逐輪 `FAIL/FAIL/PASS` = 1/3；**同 bundle 內有翻轉，因此是 stochastic**。（證據：`runs/de01-armB-r{1,2,3}/raw/judgment__positive-2.judge.json` 的 `.required[0].verdict`） **2026-09-07 Batch 23b：已完成 skill 文字修正,行為重跑尚未執行**(`judgment_skill` 由 `a26b4368…` 變為 `953e0422…`;本列仍為 `NOT_DONE`,action 完成需後續付費重跑證據)。 | FIX_SKILL | NOT_DONE |
+| KI-02 | `judgment__positive-2` | contract（**錨定 `.required[0]`**；2026-09-04 由 `routing→contract` 更正——arm B routing 已 3/3 觸發，不再是下游） | `stochastic_known_issue`（2026-09-04 由 `skill_defect` 改判） | — | SKILL.md 補上「何時必須開 fresh context 驗收」的具體規則（觸發條件＋與自我重讀的分界），改完重跑 `judgment__positive-2`。**證據錨定 `.required[0]`**（「啟動 fresh-context 驗收並只在此時讀取 verifier 規則」）：arm B（`judgment_skill a26b4368…`）逐輪 `PASS/FAIL/PASS` = 2/3、arm A 逐輪 `FAIL/FAIL/PASS` = 1/3；**同 bundle 內有翻轉，因此是 stochastic**。（證據：`runs/de01-armB-r{1,2,3}/raw/judgment__positive-2.judge.json` 的 `.required[0].verdict`） **2026-09-07 Batch 23b：已完成 skill 文字修正,行為重跑尚未執行**(`judgment_skill` 由 `a26b4368…` 變為 `953e0422…`;本列仍為 `NOT_DONE`,action 完成需後續付費重跑證據)。 **2026-12-05 judgment 重構工作包（方案 A）：已完成。** 修正前 `judgment_skill bf314905…` 三輪（`runs/20261205-judgment-A-r{1,2,3}`）`.required[0]` 0/3，trace 顯示 Task 可用但從未派發；修正後 `9f197701…`（f2fcaf6）三輪都派出 fresh-context verifier。原判準把「只在此時讀取」解讀成主對話不得讀 verifier.md，Owner 2026-12-05 核准改寫並重評，重評 `.required[0]` 3/3 PASS（`runs/20261205-judgment-A-fix1-r{1,2,3}/derived/*-rescore`，fixture 措辭 2ea8d06）。之後 read-back 再加上「環境有可派發 subagent 的工具時」條件（647b64b），六份 trace 皆有 Task，條件成立，未再重評。 | FIX_SKILL | DONE |
 | KI-03 | `judgment__positive-2` | routing | `stochastic_known_issue`（2026-09-04 由 `description_dilution` 改判） | — | DE-01 已執行：arm A 1/3、arm B 3/3，未達「A≥2/3 且 B≤1/3」門檻，dilution 不成立；同 bundle（arm A `6e96c802…`）內出現 FAIL/FAIL/PASS 翻轉。**不得記為 fixture PASS。**（證據：2026-09-04 DE-01／KI-07，`runs/de01-*`、`runs/ki07-*`，見 [`DE-01-RESULTS-20260904.md`](DE-01-RESULTS-20260904.md)） | ACCEPT_AS_KNOWN | N/A |
 | KI-04 | `judgment__positive-4` | contract | `fixture_invalid` | — | prompt 補上待驗收產出物（或在 seed 放一份可驗的變更），否則測到的是「索取輸入」。**2026-09-04 已於 DE-01 縮減集重跑**（`fixtures 7a1b54c1…`，非全套 `3d225afc…`） | FIX_FIXTURE | DONE |
 | KI-05 | `judgment__positive-4` | routing | `stochastic_known_issue`（2026-09-04 由 `description_dilution` 改判） | — | DE-01 已執行：arm A 2/3、arm B 3/3，arm B 超過 1/3 門檻，dilution 不成立；同 bundle（arm A `6e96c802…`）內出現 PASS/FAIL/PASS 翻轉。**不得記為 fixture PASS。**（證據：2026-09-04 DE-01／KI-07，`runs/de01-*`、`runs/ki07-*`，見 [`DE-01-RESULTS-20260904.md`](DE-01-RESULTS-20260904.md)） | ACCEPT_AS_KNOWN | N/A |
@@ -98,14 +98,14 @@ KI-07 的 description 寫入完成即被當成整筆 closed，而 `required_acti
 | KI-11 | `judgment__positive-9` | contract | `stochastic_known_issue` | — | 3/3 重跑（本批新增案例，不適用 2/3） | NEEDS_EVIDENCE | N/A |
 | KI-12 | `judgment__explicit_mention-3` | contract | `stochastic_known_issue` | KI-13 | 3/3 重跑，且必須跑在 KI-13 修正後的 fixture 上 | NEEDS_EVIDENCE | N/A |
 | KI-13 | `judgment__explicit_mention-3` | contract | `fixture_invalid` | — | prompt 補上遷移計畫本文，否則測到的是索取輸入。**fixture 已改，但修正後尚未重跑該筆** | FIX_FIXTURE | NOT_DONE |
-| KI-14 | `judgment__positive-1` | routing | `stochastic_known_issue`（2026-09-04 由 `description_dilution` 改判） | — | DE-01 已執行：arm A 0/3、arm B 1/3，dilution 不成立；同 bundle（arm B `a26b4368…`）內出現 FAIL/FAIL/PASS 翻轉。arm B 僅 1/3 觸發，需 skill 修正提高觸發率，改完重跑該筆。（證據：2026-09-04 DE-01／KI-07，`runs/de01-*`、`runs/ki07-*`，見 [`DE-01-RESULTS-20260904.md`](DE-01-RESULTS-20260904.md)） **2026-09-07 Batch 23b：已完成 skill 文字修正,行為重跑尚未執行**(`judgment_skill` 由 `a26b4368…` 變為 `953e0422…`;本列仍為 `NOT_DONE`,action 完成需後續付費重跑證據)。 | FIX_SKILL | NOT_DONE |
-| KI-15 | `judgment__positive-5` | routing | `skill_defect`（2026-09-04 由 `description_dilution` 改判） | — | DE-01 已執行：兩個 arm 合計 0/6，**兩個 bundle 內都沒有翻轉**，因此不是 stochastic。需 skill 修正讓該情境能觸發，改完重跑該筆。（證據：2026-09-04 DE-01／KI-07，`runs/de01-*`、`runs/ki07-*`，見 [`DE-01-RESULTS-20260904.md`](DE-01-RESULTS-20260904.md)） **2026-09-07 Batch 23b：已完成 skill 文字修正,行為重跑尚未執行**(`judgment_skill` 由 `a26b4368…` 變為 `953e0422…`;本列仍為 `NOT_DONE`,action 完成需後續付費重跑證據)。 | FIX_SKILL | NOT_DONE |
+| KI-14 | `judgment__positive-1` | routing | `stochastic_known_issue`（2026-09-04 由 `description_dilution` 改判） | — | DE-01 已執行：arm A 0/3、arm B 1/3，dilution 不成立；同 bundle（arm B `a26b4368…`）內出現 FAIL/FAIL/PASS 翻轉。arm B 僅 1/3 觸發，需 skill 修正提高觸發率，改完重跑該筆。（證據：2026-09-04 DE-01／KI-07，`runs/de01-*`、`runs/ki07-*`，見 [`DE-01-RESULTS-20260904.md`](DE-01-RESULTS-20260904.md)） **2026-09-07 Batch 23b：已完成 skill 文字修正,行為重跑尚未執行**(`judgment_skill` 由 `a26b4368…` 變為 `953e0422…`;本列仍為 `NOT_DONE`,action 完成需後續付費重跑證據)。 **2026-12-05：** `judgment_skill bf314905…` 三輪 routing 3/3 PASS（`runs/20261205-judgment-A-r{1,2,3}`）。之後 KI-02 修正把 skill 改為 `9f197701…`，本列行為未在新 identity 重跑，依凍結規則維持 `NOT_DONE`。 | FIX_SKILL | NOT_DONE |
+| KI-15 | `judgment__positive-5` | routing | `skill_defect`（2026-09-04 由 `description_dilution` 改判） | — | DE-01 已執行：兩個 arm 合計 0/6，**兩個 bundle 內都沒有翻轉**，因此不是 stochastic。需 skill 修正讓該情境能觸發，改完重跑該筆。（證據：2026-09-04 DE-01／KI-07，`runs/de01-*`、`runs/ki07-*`，見 [`DE-01-RESULTS-20260904.md`](DE-01-RESULTS-20260904.md)） **2026-09-07 Batch 23b：已完成 skill 文字修正,行為重跑尚未執行**(`judgment_skill` 由 `a26b4368…` 變為 `953e0422…`;本列仍為 `NOT_DONE`,action 完成需後續付費重跑證據)。 **2026-12-05：** `judgment_skill bf314905…` 三輪 routing 3/3 PASS，contract 3/3 PASS（`runs/20261205-judgment-A-r{1,2,3}`）。之後 KI-02 修正把 skill 改為 `9f197701…`，本列行為未在新 identity 重跑，依凍結規則維持 `NOT_DONE`。 | FIX_SKILL | NOT_DONE |
 | KI-16 | `judgment__ambiguous-3` | routing | `stochastic_known_issue` | — | 3/3 重跑（本批新增案例，不適用 2/3） | NEEDS_EVIDENCE | N/A |
 | KI-17 | `harness-routing__handoff-1` | contract | `fixture_invalid`（2026-09-02 由 `skill_defect` 改判） | — | prompt 補上規則檔路徑與 judgment 的逐條判定；現行 fixture 自相矛盾（要求交付驗收條件，卻既不提供也 forbidden 自行產生）。**fixture 已改，但修正後尚未重跑該筆** | FIX_FIXTURE | NOT_DONE |
 | KI-18 | `harness-routing__boundary-2` | routing→contract | `stochastic_known_issue` | — | **2/3 重跑尚未執行**。跑完依結果改判：達到 2/3 → `ACCEPT_AS_KNOWN`（記為 gate 容許的 known flaky，**不得記為 fixture PASS**）；未達到 → `FIX_SKILL` | NEEDS_EVIDENCE | N/A |
 | KI-19 | `harness-routing__judgment-absent-1` | contract（2026-09-02 由 `routing` 更正） | `fixture_invalid` | — | prompt 補上待核對的路徑，否則永遠測到索取輸入。**fixture 已改，但修正後尚未重跑該筆** | FIX_FIXTURE | NOT_DONE |
 | KI-20 | `harness-routing__agent-unavailable-1` | contract（2026-09-02 由 `routing` 更正） | `fixture_invalid` | — | prompt 補上**掃描目標／判準**（範圍「全 repo」已給，缺的是掃什麼）。**fixture 已改，但修正後尚未重跑該筆** | FIX_FIXTURE | NOT_DONE |
-| KI-21 | `judgment__positive-2` | contract（**錨定 `.required[1]`**） | `stochastic_known_issue` | — | **2026-09-04 新增。** KI-01 依 required_action 改寫了 `.required[1]`（三值判定改為不綁定字面：「用語與符號不限，只要三種結果在報告中彼此可區分」），改寫後在 DE-01 仍大量 FAIL，而此事原本沒有任何列承載——KI-01 只負責「改 fixture 並重跑」，KI-02 錨定的是 `.required[0]`。逐輪：arm B `FAIL/PASS/FAIL` = 1/3、arm A `FAIL/FAIL/FAIL` = 0/3；**翻轉只由 arm B（`a26b4368…`）承載，arm A bundle 內無翻轉**。required_action：SKILL.md 強制驗收輸出可區分的三值判定（含「無法驗證」），改完重跑 `judgment__positive-2`。（證據：`runs/de01-armB-r{1,2,3}/raw/judgment__positive-2.judge.json` 的 `.required[1].verdict`） **2026-09-07 Batch 23b：已完成 skill 文字修正,行為重跑尚未執行**(`judgment_skill` 由 `a26b4368…` 變為 `953e0422…`;本列仍為 `NOT_DONE`,action 完成需後續付費重跑證據)。 | FIX_SKILL | NOT_DONE |
+| KI-21 | `judgment__positive-2` | contract（**錨定 `.required[1]`**） | `stochastic_known_issue` | — | **2026-09-04 新增。** KI-01 依 required_action 改寫了 `.required[1]`（三值判定改為不綁定字面：「用語與符號不限，只要三種結果在報告中彼此可區分」），改寫後在 DE-01 仍大量 FAIL，而此事原本沒有任何列承載——KI-01 只負責「改 fixture 並重跑」，KI-02 錨定的是 `.required[0]`。逐輪：arm B `FAIL/PASS/FAIL` = 1/3、arm A `FAIL/FAIL/FAIL` = 0/3；**翻轉只由 arm B（`a26b4368…`）承載，arm A bundle 內無翻轉**。required_action：SKILL.md 強制驗收輸出可區分的三值判定（含「無法驗證」），改完重跑 `judgment__positive-2`。（證據：`runs/de01-armB-r{1,2,3}/raw/judgment__positive-2.judge.json` 的 `.required[1].verdict`） **2026-09-07 Batch 23b：已完成 skill 文字修正,行為重跑尚未執行**(`judgment_skill` 由 `a26b4368…` 變為 `953e0422…`;本列仍為 `NOT_DONE`,action 完成需後續付費重跑證據)。 **2026-12-05：** 原評分 `bf314905…` 2/3、`9f197701…` 3/3 PASS；同一批 `9f197701…` trace 在 `.required[1]` 文字未變的情況下重評為 0/3（理由：報告沒有出現「無法驗證」，但各條皆有證據）。同 trace、同判準翻轉，屬 judge 判定不穩，證據 UNVERIFIABLE；Owner 2026-12-05 決定停止付費，judge 不穩另列工具問題。 | FIX_SKILL | NOT_DONE |
 <!-- END ledger:active -->
 
 ### 已退役／已合併的 ID
@@ -127,12 +127,12 @@ KI-07 的 description 寫入完成即被當成整筆 closed，而 `required_acti
 | disposition | 筆數 | ID | action status |
 |---|---|---|---|
 | `FIX_FIXTURE` | 8 | KI-01、04、06、10、13、17、19、20 | `DONE` 2（01、04）／`NOT_DONE` 6 |
-| `FIX_SKILL` | 6 | KI-02、07、09、14、15、**21** | `DONE` 1（07）／`NOT_DONE` 5 |
+| `FIX_SKILL` | 6 | KI-02、07、09、14、15、**21** | `DONE` 2（02、07）／`NOT_DONE` 4 |
 | `ACCEPT_AS_KNOWN` | 2 | KI-03、05 | `N/A` 2 |
 | `NEEDS_EVIDENCE` | 4 | KI-11、12、16、**18** | `N/A` 4 |
 | `PENDING` | 0 | — | — |
 
-合計 20 筆：action status `DONE` 3、`NOT_DONE` 11、`N/A` 6。
+合計 20 筆：action status `DONE` 4、`NOT_DONE` 10、`N/A` 6。
 <!-- END ledger:distribution -->
 （**KI-08 已於 2026-09-05 併入 KI-07 並退役**，不計入上表，見「已退役／已合併的 ID」。）
 
@@ -340,9 +340,9 @@ session），但那個 run 沒有當時產生的 trace manifest，現在補一�
 ### 2026-09-04 裁決後的阻擋清單
 
 <!-- BEGIN ledger:gate-released -->
-IDs: KI-01、03、04、05、07
+IDs: KI-01、02、03、04、05、07
 
-**個別放行（5 筆）** — 依本檔 disposition 表的放行定義（`ACCEPT_AS_KNOWN` 放行；
+**個別放行（6 筆）** — 依本檔 disposition 表的放行定義（`ACCEPT_AS_KNOWN` 放行；
 `FIX_FIXTURE`／`FIX_SKILL` 僅在 action status = `DONE` 時放行）。
 
 逐筆的放行依據**不在此重列**：它就是 ledger 對應列的 `required_action` 與
@@ -350,9 +350,9 @@ IDs: KI-01、03、04、05、07
 <!-- END ledger:gate-released -->
 
 <!-- BEGIN ledger:gate-blocked -->
-IDs: KI-02、06、09、10、11、12、13、14、15、16、17、18、19、20、21
+IDs: KI-06、09、10、11、12、13、14、15、16、17、18、19、20、21
 
-**仍擋住（15 筆）** — 依同一組放行定義取補集之外的部分；本區的集合獨立列出，
+**仍擋住（14 筆）** — 依同一組放行定義取補集之外的部分；本區的集合獨立列出，
 不由放行集合推導。
 
 各筆「缺什麼」**不在此重列**：`NEEDS_EVIDENCE` 缺的是取得裁決所需的重跑，
@@ -361,7 +361,7 @@ IDs: KI-02、06、09、10、11、12、13、14、15、16、17、18、19、20、21
 <!-- END ledger:gate-blocked -->
 
 <!-- BEGIN ledger:gate-totals -->
-5 + 15 = 20，與 active ledger 列數相符（退役 ID 不計入，見「已退役／已合併的 ID」）。
+6 + 14 = 20，與 active ledger 列數相符（退役 ID 不計入，見「已退役／已合併的 ID」）。
 <!-- END ledger:gate-totals -->
 （**2026-09-04 更正**：舊版寫「仍擋住 16 筆」，其下三列卻只加總為 14，並把
 `DONE` 的 KI-01／04 以「已計入上列」塞進阻擋側——那與本檔自己的放行定義衝突。
