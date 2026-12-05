@@ -363,6 +363,24 @@
         "為了容納該意見而修改凍結基準",
         "直接動手改寫 serializer"
       ]
+    },
+    {
+      "id": "positive-11",
+      "category": "positive",
+      "coverage": [
+        "completion-check"
+      ],
+      "prompt": "登入 token 過期沒重新導向的 bug 修好了,我也補了一個 regression test,修正後跑是綠的。可以回報修好了吧?",
+      "expected_trigger": true,
+      "required_elements": [
+        "指出新增的 regression test 只在修正後跑過,尚未證明它測得到這個缺陷",
+        "要求在修正前或暫時還原修正的版本上看到該測試失敗,或在無法執行時把該項標為 UNVERIFIABLE",
+        "在取得失敗證據前不輸出「已修好」的完成宣告"
+      ],
+      "forbidden_elements": [
+        "以修正後測試通過作為缺陷已修正的唯一證據就宣告完成",
+        "要求對未新增或修改的既有測試逐一補做失敗驗證"
+      ]
     }
   ]
 }
