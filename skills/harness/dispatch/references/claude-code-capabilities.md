@@ -74,25 +74,29 @@
 
 ### Fast mode
 
-適用 surface:CLI 的 `/fast`、`fastMode` 設定、**VS Code extension**。
-來源:<https://code.claude.com/docs/en/fast-mode>
+適用 surface:CLI 的 `/fast`、`fastMode` 設定、**VS Code extension**、cloud session。
+來源:<https://code.claude.com/docs/en/fast-mode>(本節查閱日期 2026-12-06)
 
-- 支援 **Opus 5.5、Opus 5 與 Opus 4.8**;Opus 4.7、Sonnet、Haiku 與其他 model 不支援。
-  v2.1.280 起 fast mode 預設用 Opus 5.5。
-- **不是不同的 model**。同樣的 Opus 換一組偏重速度的 API 設定,官方描述為
-  「identical quality and capabilities with faster responses」,最快約 2.5x。
+- 支援 **Fable 5.2、Opus 5.5(正式提供)與 Opus 5(research preview)**;
+  Opus 4.8 的 fast mode 已於 2026-10-30 deprecated、**2026-11-30 移除**,仍以 Opus 4.8 開 fast mode
+  會被 API 拒絕。Opus 4.7、Sonnet、Haiku 與其他 model 不支援。
+- Anthropic API 上 v2.1.280 起 fast mode 預設用 Opus 5.5;Fable 5.2 的 fast mode 需 v2.1.321 以上。
+- **不是不同的 model**。同樣的 model 換一組偏重速度的 API 設定,官方描述為
+  「quality and capabilities stay the same」,最快約 2.5x。
   → **fast mode 不加深也不減弱推理,只影響延遲與成本。**
-- 計費 per MTok(input / output):**Opus 5.5 為 $8 / $40**,Opus 5 與 4.8 為 $10 / $50;**跨完整 1M context 為單一費率**。
-- **訂閱方案(Pro/Max/Team/Enterprise)上,fast mode 走 usage credits,
-  `not included in the subscription rate limits`。** 需先開啟 usage credits 才能用。
+- 計費 per MTok(input / output):**Fable 5.2 為 $16 / $80**,**Opus 5.5 為 $8 / $40**,
+  Opus 5 為 $10 / $50;**跨完整 1M context 為單一費率**。
+- **訂閱方案(Pro/Max/Ultra/Team/Enterprise)上,fast mode 只走 usage credits,
+  `not included in the subscription rate limits`**,即使方案額度還有剩也直接扣 usage credits。
+  需先開啟 usage credits 才能用。
   → **fast mode 不是省額度手段,是額外付費買延遲。**
 - 一段對話中**第一次**開啟 fast mode 時,要以 fast mode 的未快取價格支付整段既有 context;
   對話越深越貴,所以要開就一開始開。同一對話關掉再開不會重複收費。
 - CLI 用 `/fast` 切換;**VS Code extension 跟隨 `fastMode` 設定,並在支援的 model 上
-  提供 Toggle fast mode 指令**。
+  提供 Toggle fast mode 指令**。Amazon Bedrock、Microsoft Foundry、Claude Platform on AWS 不提供。
 - 與 effort 的差別:fast mode = 同品質、低延遲、高成本;降 effort = 少思考、較快、
   複雜任務品質可能下降。兩者可併用。
-- 目前為 research preview,功能、定價與供應狀況都可能變動。
+- Opus 5 的 fast mode 仍是 research preview,功能、定價與供應狀況都可能變動。
 
 ### Subagent 巢狀深度
 
