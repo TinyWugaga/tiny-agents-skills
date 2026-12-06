@@ -39,52 +39,49 @@ runtime skill 內文不重複安裝方式、canonical name 或 source-of-truth �
 `judgment/` 是一個完整、獨立的 skill 資料夾(`SKILL.md` + `references/`);安裝內容不含 `evals/`。安裝這個資料夾,不要安裝外層 `discipline/`,也不要把
 `judgment/references/verifier.md` 當成獨立 skill 安裝。
 
-### Codex 與 Claude Code
+### Claude Code、Claude Cowork 與 Claude Chat：上傳到 claude.ai
 
-需要 Node.js 與 npm。先確認 CLI 能從 repository 找到兩個 skills:
+這三個平台都用 claude.ai 帳號上傳的版本。claude.ai 已啟用的 skill 會單向同步到同帳號登入的
+Claude Code（[changelog](https://claude.com/changelog/claude-code-syncs-skills-and-plugins)，2026-09-17 發布，2026-12-06 查閱）；
+同步版在 Claude Code 裡是唯讀的。不要再用 `npx skills` 裝給 Claude Code，否則同一個 skill 會載入兩份。
 
-```bash
-npx skills@latest add TinyWugaga/tiny-agents-skills --list
-```
-
-全域安裝到 Codex 與 Claude Code(先前裝過 `token-preflight` 的話,用 `npx skills@latest remove token-preflight --global` 移除):
-
-```bash
-npx skills@latest add TinyWugaga/tiny-agents-skills \
-  --skill judgment \
-  --global \
-  --agent codex \
-  --agent claude-code
-```
-
-互動選項選 `Symlink`,讓兩個 agent 共用 `npx skills` 管理的 canonical copy;不要加
-`--copy`。安裝後驗證:
-
-```bash
-npx skills@latest list --global --agent codex
-npx skills@latest list --global --agent claude-code
-```
-
-repository 的 `main` 更新後,同步已安裝版本:
-
-```bash
-npx skills@latest update judgment --global
-```
-
-不要用 `sudo npm` 或 `sudo npx`;如果 npm
-回報 cache 內有 root-owned files,先修正 npm cache 的擁有者再重試。
-
-### Claude Cowork 與 Claude Chat
-
-`npx skills` 只安裝本機 agent,不能寫入 Claude 帳號的 Skills。打包 judgment:
+打包：
 
 ```bash
 cd skills/discipline
 zip -r /tmp/judgment.zip judgment -x '*/.DS_Store'
 ```
 
-到 `Customize > Skills`,選 `+` > `Create skill` > `Upload a skill`,上傳 ZIP 並啟用;帳號裡若還有 token-preflight,停用或刪除。
-更新時重新打包並上傳新版。`judgment.zip` 已包含 verifier 規則,不需要另一個 ZIP。
+到 `Customize > Skills`，選 `+` > `Create skill` > `Upload a skill`，上傳 ZIP 並啟用；帳號裡若還有 token-preflight，停用或刪除。`judgment.zip` 已包含 verifier 規則，不需要另一個 ZIP。
+`main` 更新後重新打包、上傳新版；Claude Code 要等上傳後才會拿到新版，不會因 merge 自動更新。
+
+先前用 `--agent claude-code` 裝過的話，確認 claude.ai 已有新版後，只刪 Claude Code 端的連結
+`~/.claude/skills/<name>`；`~/.agents/skills/<name>` 是 Codex 讀的 canonical copy，保留。
+
+### Codex：`npx skills`
+
+需要 Node.js 與 npm。只裝給 Codex：
+
+```bash
+npx skills@latest add TinyWugaga/tiny-agents-skills \
+  --skill judgment \
+  --global \
+  --agent codex
+```
+
+安裝位置是 `~/.agents/skills/<name>`，Codex 直接讀這個目錄。驗證：
+
+```bash
+npx skills@latest list --global --agent codex
+```
+
+先前裝過 `token-preflight` 的話，用 `npx skills@latest remove token-preflight --global` 移除。
+
+`main` 更新後，用同一個 `add` 指令重裝。不用 `npx skills update`：它沒有 `--agent` 選項，
+文件也沒說明它會裝回哪些 agent，無法確定不會把 Claude Code 的連結裝回來。
+
+不要用 `sudo npm` 或 `sudo npx`；如果 npm 回報 cache 內有 root-owned files，先修正 npm cache
+的擁有者再重試。
 
 ### ChatGPT
 
