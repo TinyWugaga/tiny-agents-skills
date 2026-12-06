@@ -404,26 +404,30 @@ v1 紀錄一律標 `hash_schema: v1` 保留,不覆寫、不宣告失效。
 
 ## 安裝
 
-需要 Node.js 與 npm。**只裝 `--agent claude-code`**:
+需要 Node.js 與 npm。**只裝 `--agent claude-code`，並加 `--copy`**：
 
 ```bash
 npx skills@latest add TinyWugaga/tiny-agents-skills \
   --skill dispatch setup-ai-dev \
   --global \
-  --agent claude-code
+  --agent claude-code \
+  --copy
 ```
 
-互動選項選 `Symlink`,不要加 `--copy`。安裝後驗證:
+harness 不走 claude.ai 上傳：claude.ai 啟用的 skill 也會出現在 Claude Chat 與 Cowork，那裡沒有對應機制。
+必須加 `--copy`：Symlink 模式會把 canonical copy 放在 `~/.agents/skills/<name>`，而 Codex 直接讀這個目錄，
+等於裝給了 Codex。`--copy` 改為替每個 agent 建立獨立副本，不經過 `~/.agents/skills`。安裝後驗證：
 
 ```bash
 npx skills@latest list --global --agent claude-code
+ls ~/.agents/skills   # 不應出現 dispatch、setup-ai-dev
 ```
 
-`main` 更新後同步:
+先前用 Symlink 裝過 dispatch 的話，`~/.agents/skills/dispatch` 會被 Codex 讀到。先用
+`npx skills@latest remove dispatch --global` 從所有 agent 移除，再用上面的指令重裝。
 
-```bash
-npx skills@latest update dispatch setup-ai-dev --global
-```
+`main` 更新後，用同一個 `add` 指令重裝。不用 `npx skills update`：它沒有 `--agent` 選項，
+文件也沒說明它會裝回哪些 agent。
 
 不要用 `sudo npm` 或 `sudo npx`。
 
