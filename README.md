@@ -1,7 +1,9 @@
 # tiny-agents-skills
 
-自用的 skill 收藏庫。`creative/`、`discipline/`、`productivity/` 採跨平台設計，
+自用的 skill 收藏庫。`discipline/`、`productivity/` 採跨平台設計，
 不代表已在所有平台驗證。`harness/` 的設計目標僅為 Claude Code。
+創作類 skill（原 `creative/`：`redraw-from-references`、`character-consistent-drawing`）已於 2026-12-07 移到
+[creative-studio](https://github.com/TinyWugaga/creative-studio)，本 repo 不再提供。
 
 開發規則以 [AGENTS.md](AGENTS.md) 為準；[CLAUDE.md](CLAUDE.md) 只匯入該檔。
 新規範的測試範圍與情境見 [開發規範測試計畫](tests/agent-instructions.md)。
@@ -17,7 +19,6 @@
 
 | Collection | 設計目標與限制 | 驗證證據入口 |
 |---|---|---|
-| `creative/` | Claude、Codex 等可載入 skill 的 agentic session；所需繪圖能力依各 skill 契約 | 依各 skill 的實測紀錄確認；本 README 未宣稱完成逐平台驗證 |
 | `discipline/` | Claude、Codex 等可載入 skill 的 agentic session | judgment 的部分驗證見 [STATUS.md](skills/harness/evals/STATUS.md)，結果不能推及整個 collection |
 | `productivity/` | Claude、Codex 等可載入 skill 的 agentic session | 依各 skill 的實測紀錄確認；本 README 未宣稱完成逐平台驗證 |
 | `harness/` | 僅 Claude Code | [STATUS.md](skills/harness/evals/STATUS.md) 與 [KNOWN-ISSUES.md](skills/harness/evals/KNOWN-ISSUES.md)；有執行紀錄不代表發布 gate 已通過 |
@@ -32,13 +33,6 @@
 
 ```
 skills/
-  creative/                       跨平台設計目標，驗證狀態見上表
-    redraw-from-references/       依參考圖重繪
-    character-consistent-drawing/ 依設計檔繪製角色一致性繪圖
-      SKILL.md
-      references/character-drawing-rules.md
-      references/character-registry.md
-      evals/fixtures.json
   discipline/                     跨平台設計目標；任務執行紀律(見下)
     README.md
     judgment/
@@ -122,7 +116,7 @@ namespace 前綴。安裝與更新方式由各 collection 的 README 維護。
 
 ## 跨平台設計原則
 
-**適用於 `creative/`、`discipline/`、`productivity/`:** skill 內文不寫平台專屬的呼叫語法與
+**適用於 `discipline/`、`productivity/`:** skill 內文不寫平台專屬的呼叫語法與
 模型名稱,交棒寫成「接著執行 X skill」,能力差異寫成「支援 subagent 時」這類條件。
 平台專屬的部署方式只放各 skill 所屬 collection 的 README。
 
