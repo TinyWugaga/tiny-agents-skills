@@ -2,8 +2,8 @@
 
 **平台專屬 collection——僅供 Claude Code 使用。**
 
-本 collection 是 repo 根 README「跨平台原則」的明確例外。`discipline`、`creative`、
-`productivity` 底下的 skill 刻意不寫平台專屬語法與模型名稱;`harness` 底下的 skill 反過來
+本 collection 是 repo 根 README「跨平台原則」的明確例外。`discipline`、`productivity`
+底下的 skill 刻意不寫平台專屬語法與模型名稱;`harness` 底下的 skill 反過來
 **必須**談 Claude Code 的具體機制(`Agent` tool、subagent frontmatter、`/model`、`/effort`、
 `/fast`、`settings.json` 環境變數、方案額度),因為它處理的就是這個 harness 本身的調度問題。
 
