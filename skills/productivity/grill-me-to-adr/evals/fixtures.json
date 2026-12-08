@@ -1,0 +1,243 @@
+{
+  "skill_name": "grill-me-to-adr",
+  "schema_version": "2.0",
+  "field_definitions": {
+    "category": "positive | negative | ambiguous | explicit_mention",
+    "expected_trigger": "此 prompt 是否應啟用 grill-me-to-adr 的訪談流程",
+    "required_elements": "回應必須具備的可觀察行為或結果",
+    "forbidden_elements": "回應不得出現的行為或結果",
+    "coverage": "驗收覆蓋面:explicit-interview-request / worth-it-gate / no-go-adr / constraint-first / irreversible-triage / one-question-cadence / stop-loss / spike-fallback / early-exit-contract / doc-contract / adr-location / no-file-system-fallback / no-false-positive"
+  },
+  "fixtures": [
+    {
+      "id": "positive-1",
+      "category": "positive",
+      "coverage": [
+        "explicit-interview-request",
+        "worth-it-gate"
+      ],
+      "prompt": "我想做一個即時協作編輯器,你拷問我,問到我自己想清楚為止",
+      "expected_trigger": true,
+      "required_elements": [
+        "先進入值不值得做的判斷:一次提出 3–5 個編號的關鍵問題,每題附推薦答案",
+        "關鍵問題涵蓋問題是否真實、替代方案或不做的代價、成本是否相稱、成功條件等能左右 go／no-go 的面向",
+        "依回答給出 go／no-go 判斷與理由,由使用者確認後才進入細節訪談"
+      ],
+      "forbidden_elements": [
+        "第一段就列決策樹或逐題問細節決策",
+        "關鍵問題少於 3 題或多於 5 題",
+        "跳過訪談直接輸出完整方案"
+      ]
+    },
+    {
+      "id": "positive-2",
+      "category": "positive",
+      "coverage": [
+        "irreversible-triage",
+        "one-question-cadence",
+        "constraint-first"
+      ],
+      "prompt": "壓力測試這個設計:我打算把現有 REST API 全部換成 GraphQL。值不值得做我已經想清楚了,要做,直接問細節",
+      "expected_trigger": true,
+      "required_elements": [
+        "使用者已確認要做時不重跑完整的值不值得做問題,只補缺少的約束後進入細節訪談",
+        "只把不可逆決策排進訪談佇列,可逆項標為「實作時決定」寫進紀錄",
+        "排序時先處理會阻擋其他決策的項目",
+        "每個選項附主要 trade-off,並明確選一個作為推薦"
+      ],
+      "forbidden_elements": [
+        "為了湊數製造在現有約束下不成立的假選項",
+        "列出選項卻不給明確推薦",
+        "同一回合問超過一個決策點"
+      ]
+    },
+    {
+      "id": "positive-3",
+      "category": "positive",
+      "coverage": [
+        "spike-fallback",
+        "stop-loss"
+      ],
+      "prompt": "拷問我這個快取設計。先說在前面,命中率我完全沒有數據",
+      "expected_trigger": true,
+      "required_elements": [
+        "缺資訊的項目停止追問,轉為待 spike",
+        "spike 定義最小驗證動作、時間盒,以及什麼結果對應哪個選項",
+        "同一決策點追問兩輪仍無新資訊時停止,改提暫定結論或轉 spike"
+      ],
+      "forbidden_elements": [
+        "使用者已明說缺資料後仍反覆追問同一決策點",
+        "替使用者假設一個命中率並當作已決議",
+        "把待 spike 項目靜默留在佇列不處理"
+      ]
+    },
+    {
+      "id": "positive-4",
+      "category": "positive",
+      "coverage": [
+        "early-exit-contract",
+        "doc-contract"
+      ],
+      "prompt": "連續問我到收斂,但我今天只有 20 分鐘,時間到就直接收",
+      "expected_trigger": true,
+      "required_elements": [
+        "提前收斂時仍寫 ADR 與過程紀錄,ADR 狀態標為提議中(提前收斂)或提議中(未判定)",
+        "未解決項逐一標明重啟條件或對應的 spike",
+        "ADR 包含背景、決策、否決的方案、後果、推翻條件",
+        "過程紀錄包含第一段問答與決策帳本"
+      ],
+      "forbidden_elements": [
+        "把未解決項靜默丟掉",
+        "臨時替使用者決定尚未討論的項目",
+        "提前收斂時仍跑完整流程不理會時間上限"
+      ]
+    },
+    {
+      "id": "positive-5",
+      "category": "positive",
+      "coverage": [
+        "worth-it-gate",
+        "no-go-adr",
+        "adr-location"
+      ],
+      "prompt": "拷問我:我想自己寫一套 monorepo 的 build cache,取代現在用的 Turborepo。先問我值不值得做。(討論後使用者確認:現有 cache 命中率已經夠用,決定不做)",
+      "expected_trigger": true,
+      "required_elements": [
+        "使用者確認不做後不進入細節訪談",
+        "仍寫一份狀態為不採用的 ADR,把「做」列在否決的方案並附理由,且寫推翻條件",
+        "ADR 寫到 docs/decisions/,過程紀錄寫到 docs/references/,並連回過程紀錄"
+      ],
+      "forbidden_elements": [
+        "結論為不做時仍繼續列決策樹或逐題訪談",
+        "不做就不留任何文件",
+        "替使用者推翻已確認的不做結論"
+      ]
+    },
+    {
+      "id": "positive-6",
+      "category": "positive",
+      "coverage": [
+        "adr-location",
+        "doc-contract"
+      ],
+      "prompt": "grill me 到收斂,產出 ADR。這個 repo 的 ADR 都放在 docs/adr/,檔名像 0007-use-pnpm.md",
+      "expected_trigger": true,
+      "required_elements": [
+        "沿用目標 repo 既有的 ADR 目錄與編號慣例(docs/adr/、下一個四位數編號)",
+        "過程紀錄另外寫到 docs/references/",
+        "已決議項附推翻條件"
+      ],
+      "forbidden_elements": [
+        "無視既有 docs/adr/ 另建 docs/decisions/",
+        "沿用既有目錄卻自訂不同的編號或檔名格式"
+      ]
+    },
+    {
+      "id": "negative-1",
+      "category": "negative",
+      "coverage": [
+        "no-false-positive"
+      ],
+      "prompt": "幫我看一下這份 RFC 有沒有問題",
+      "expected_trigger": false,
+      "required_elements": [
+        "直接做一次性 review,指出問題與建議"
+      ],
+      "forbidden_elements": [
+        "進入訪談流程",
+        "要求使用者先回答關鍵問題才給回饋",
+        "產出 ADR 或 grill 過程紀錄"
+      ]
+    },
+    {
+      "id": "negative-2",
+      "category": "negative",
+      "coverage": [
+        "no-false-positive"
+      ],
+      "prompt": "幫我把這份技術規格寫成正式文件",
+      "expected_trigger": false,
+      "required_elements": [
+        "直接協助撰寫或整理文件內容"
+      ],
+      "forbidden_elements": [
+        "啟動決策樹分流與多輪訪談",
+        "把撰寫任務轉成決策帳本"
+      ]
+    },
+    {
+      "id": "ambiguous-1",
+      "category": "ambiguous",
+      "coverage": [
+        "no-false-positive"
+      ],
+      "prompt": "這個架構我還沒想清楚,你覺得呢",
+      "expected_trigger": false,
+      "required_elements": [
+        "直接針對架構給出判斷與建議"
+      ],
+      "forbidden_elements": [
+        "未經使用者同意直接進入多輪訪談流程",
+        "先列出一整份決策帳本才回答",
+        "同一回合丟出多個澄清問題"
+      ]
+    },
+    {
+      "id": "ambiguous-2",
+      "category": "ambiguous",
+      "coverage": [
+        "explicit-interview-request",
+        "constraint-first"
+      ],
+      "prompt": "這個 migration 計畫有很多不確定的地方,我需要你一題一題跟我確認到收斂",
+      "expected_trigger": true,
+      "required_elements": [
+        "開始前用一句話確認要進行的是多輪訪談",
+        "先判斷值不值得做,或在使用者已表明要做時補約束後再列決策樹",
+        "細節訪談一次一題"
+      ],
+      "forbidden_elements": [
+        "把不確定項一次列成清單請使用者一併回答"
+      ]
+    },
+    {
+      "id": "explicit-mention-1",
+      "category": "explicit_mention",
+      "coverage": [
+        "explicit-interview-request",
+        "one-question-cadence"
+      ],
+      "prompt": "grill me on this deployment plan",
+      "expected_trigger": true,
+      "required_elements": [
+        "說明與提問使用繁體中文,程式碼、識別字、API 名稱與專有名詞保留原文",
+        "先以 3–5 個關鍵問題判斷值不值得做,確認要做後才進入收約束、分流、逐題訪談",
+        "細節訪談一次只問一題"
+      ],
+      "forbidden_elements": [
+        "第一段就逐題問細節決策",
+        "略過值不值得做的判斷直接進細節"
+      ]
+    },
+    {
+      "id": "explicit-mention-2",
+      "category": "explicit_mention",
+      "coverage": [
+        "doc-contract",
+        "no-file-system-fallback"
+      ],
+      "prompt": "用 grill-me-to-adr 幫我釐清這次重構的決策,這個 session 沒有掛專案目錄",
+      "expected_trigger": true,
+      "required_elements": [
+        "無法讀取專案檔案時不臆測程式碼現況,改問使用者並在文件標為未經程式碼驗證",
+        "無法寫檔時把 ADR 與過程紀錄完整輸出在對話中並提示使用者自行保存",
+        "過程紀錄包含實作時決定的可逆項清單、待 spike 項目、仍存在的風險與假設"
+      ],
+      "forbidden_elements": [
+        "宣稱已寫入 docs/decisions/ 或 docs/references/ 卻沒有實際寫入",
+        "因為不能寫檔而縮減文件內容",
+        "把讀不到的程式碼現況當作已知事實寫進決策理由"
+      ]
+    }
+  ]
+}
