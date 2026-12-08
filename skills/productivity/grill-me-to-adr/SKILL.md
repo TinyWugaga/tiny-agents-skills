@@ -1,12 +1,10 @@
 ---
 name: grill-me-to-adr
 description: >
-  Grill the user about an idea, plan, or design: first decide whether it is worth building at all
-  with 3–5 key questions, then (only if it is) interview branch by branch until every irreversible
-  decision is settled, and finally write an ADR to docs/decisions/ plus the grill record to
-  docs/references/. Use when the user explicitly wants to be interviewed or stress-tested:
+  Grill the user about an idea, plan, or design, starting with whether it is worth building at all.
+  Use when the user explicitly wants to be interviewed or stress-tested:
   "grill me"、「拷問我」、「壓力測試這個想法／設計」、「連續問我到收斂」、「這值不值得做，問我」.
-  輸入是一個尚未定案的想法、計畫或設計;產出是一份 ADR(結論可以是不做)與一份過程紀錄。
+  輸入是一個尚未定案的想法、計畫或設計;產出是 docs/decisions/ 下的 ADR(結論可以是不做)與 docs/references/ 下的過程紀錄。
   Do not use for one-pass reviews of a plan, diff, or document unless the user explicitly asks
   to be interviewed, and do not use for drafting or co-writing prose documentation.
 ---
@@ -29,6 +27,9 @@ description: >
 
 ### 第一段:值不值得做
 
+使用者已明說決定要做、只要細節時,不重跑整組關鍵問題:把他給的理由記為第一段結論,
+只補問缺的成功條件,然後進第二段。只說「想做」而沒有說已評估過值不值得,不算這種情況。
+
 1. 請使用者用幾句話描述想法(已描述過就略過)。能從 codebase、文件或既有 ADR 查到的事實先自己查,
    不拿來問使用者。
 2. 一次提出 **3–5 個關鍵問題**,編號列出,每題附你的推薦答案,措辭讓使用者回「是」就等於採納推薦。
@@ -39,7 +40,8 @@ description: >
    - 成功長什麼樣、怎麼知道做對了
    - 會不會和既有決策、既有系統衝突
 3. 依回答給出 **go／no-go 判斷**,附理由與你的推薦。答案不足以判斷時,針對缺口最多再補問一輪;
-   仍不足就把它轉成 spike(見規則),以「待 spike」為暫定結論收尾。
+   仍不足就把它轉成 spike(見規則),照「輸出」寫檔,ADR 狀態寫「提議中(未判定)」,
+   後果段列出 spike 與其結果對應 go 或 no-go。
 4. 由使用者確認結論:
    - **不做**:跳到「輸出」,寫一份狀態為「不採用」的 ADR。
    - **做**:進入第二段。第一段的答案就是第二段的硬約束與成功條件,不重問。
@@ -112,7 +114,7 @@ description: >
 已決議項照原格式寫;未解決項逐一標明「重啟條件」——
 什麼事件或時間點該回來處理它,或它對應哪個 spike。
 不要把未解決項靜默丟掉,也不要臨時替使用者決定。
-第一段還沒得出 go／no-go 就喊停時,ADR 狀態寫「提議中(未判定)」,並列出還缺哪些答案。
+第一段還沒得出 go／no-go 就喊停,或以待 spike 收尾時,ADR 狀態寫「提議中(未判定)」,並列出還缺哪些答案。
 
 ## 輸出
 
