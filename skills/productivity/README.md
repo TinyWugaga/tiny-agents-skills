@@ -4,28 +4,28 @@
 
 | Skill | 職責 | 觸發 |
 |---|---|---|
-| [`grill-me`](grill-me) | 連續訪談,逐一釐清不可逆決策,收斂成 pre-ADR 決策文件 | 使用者明確要求被訪談(「拷問我」「壓力測試這個設計」「連續問我到收斂」「grill me」) |
+| [`grill-me-to-adr`](grill-me-to-adr) | 先用 3–5 個關鍵問題判斷值不值得做,要做再逐一釐清不可逆決策;產出 ADR(`docs/decisions/`)與過程紀錄(`docs/references/`) | 使用者明確要求被訪談(「拷問我」「壓力測試這個想法／設計」「連續問我到收斂」「grill me」) |
 | [`tiny-mode`](tiny-mode) | 補 `CLAUDE.md` 沒寫到的個人工作慣例:驗收、外部 review、前端分段、git 邊界、handoff 格式 | 只能手動觸發(`/tiny-mode`),`disable-model-invocation: true` |
 
-分界:`grill-me` 只處理**使用者明確要求的多輪訪談**,產出是決策集而非散文文件。
+分界:`grill-me-to-adr` 只處理**使用者明確要求的多輪訪談**,產出是 ADR 與過程紀錄而非散文文件。
 一次性 review 一份計畫、diff 或文件不觸發;協助撰寫或潤飾文件內容也不觸發,那是文件協作
 skill(如各平台內建的 doc-coauthoring)的範圍。與 `judgment` 不重疊:`judgment` 判斷任務
-何時算完成、何時該停,`grill-me` 只在開工前釐清決策。
+何時算完成、何時該停,`grill-me-to-adr` 只在開工前判斷值不值得做並釐清決策。
 
 ## Fixture schema
 
-`grill-me/evals/fixtures.json` 使用與 `discipline` 相同的 schema 2.0:無頂層 `canonical_name`、
+`grill-me-to-adr/evals/fixtures.json` 使用與 `discipline` 相同的 schema 2.0:無頂層 `canonical_name`、
 每筆 fixture 無 `platform`,`coverage` 取自該檔 `field_definitions` 定義的固定值。
 
 ## Source of truth
 
-`grill-me/SKILL.md` 是其 runtime 契約的唯一源頭,只在此 repo 維護;其他發佈通路
+`grill-me-to-adr/SKILL.md` 是其 runtime 契約的唯一源頭,只在此 repo 維護;其他發佈通路
 (Claude、Codex、ChatGPT 的 skill 上傳等)一律從這裡同步,不准分叉。
 runtime skill 內文不重複安裝方式、canonical name 或 source-of-truth 維護說明。
 
 ## 安裝與更新
 
-`grill-me/` 本身是一個完整、獨立的 skill 資料夾(`SKILL.md` + `evals/`);`tiny-mode/` 同樣獨立。安裝個別資料夾,
+`grill-me-to-adr/` 本身是一個完整、獨立的 skill 資料夾(`SKILL.md` + `evals/`);`tiny-mode/` 同樣獨立。安裝個別資料夾,
 不要安裝外層 `productivity/`。
 
 ### Claude Code、Claude Cowork 與 Claude Chat：上傳到 claude.ai
@@ -38,7 +38,7 @@ Claude Code（[changelog](https://claude.com/changelog/claude-code-syncs-skills-
 
 ```bash
 cd skills/productivity
-zip -r /tmp/grill-me.zip grill-me -x '*/.DS_Store'
+zip -r /tmp/grill-me-to-adr.zip grill-me-to-adr -x '*/.DS_Store'
 zip -r /tmp/tiny-mode.zip tiny-mode -x '*/.DS_Store'
 ```
 
@@ -54,7 +54,7 @@ zip -r /tmp/tiny-mode.zip tiny-mode -x '*/.DS_Store'
 
 ```bash
 npx skills@latest add TinyWugaga/tiny-agents-skills \
-  --skill grill-me tiny-mode \
+  --skill grill-me-to-adr tiny-mode \
   --global \
   --agent codex
 ```
@@ -68,6 +68,10 @@ npx skills@latest list --global --agent codex
 `main` 更新後，用同一個 `add` 指令重裝。不用 `npx skills update`：它沒有 `--agent` 選項，
 文件也沒說明它會裝回哪些 agent，無法確定不會把 Claude Code 的連結裝回來。
 
+`grill-me-to-adr` 由 `grill-me` 改名而來(2026-12-08)。先前裝過 `grill-me` 的話,用
+`npx skills@latest remove grill-me --global` 移除,再用上面的指令安裝;claude.ai 上舊的 `grill-me` 也要停用,
+否則兩個 skill 會搶同一組觸發詞。
+
 不要用 `sudo npm` 或 `sudo npx`；如果 npm 回報 cache 內有 root-owned files，先修正 npm cache
 的擁有者再重試。
 
@@ -77,5 +81,5 @@ npx skills@latest list --global --agent codex
 使用前述 `--agent codex` 安裝;其他 session 是否能使用 standalone skill,以該產品當下提供的
 Skills UI 為準。
 
-不論在哪個平台,runtime canonical name 都固定是裸名稱 `grill-me`,不會出現 `productivity:*`、
+不論在哪個平台,runtime canonical name 都固定是裸名稱 `grill-me-to-adr`,不會出現 `productivity:*`、
 `productivity/*` 或其他 namespace 前綴形式。
