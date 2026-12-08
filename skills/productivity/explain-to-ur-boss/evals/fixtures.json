@@ -1,0 +1,123 @@
+{
+  "skill_name": "explain-to-ur-boss",
+  "schema_version": "2.0",
+  "field_definitions": {
+    "category": "positive | negative | ambiguous | explicit_mention",
+    "expected_trigger": "此 prompt 是否應啟用 explain-to-ur-boss 的匯報流程",
+    "required_elements": "回應必須具備的可觀察行為或結果",
+    "forbidden_elements": "回應不得出現的行為或結果",
+    "coverage": "驗收覆蓋面:bluf / cost-risk-outcome / decision-ask / verification-labels / plain-language / goal-preserved / unrealistic-goal-path / no-spin / report-layout / verbal-version / format-override / no-false-positive"
+  },
+  "fixtures": [
+    {
+      "id": "positive-1",
+      "category": "positive",
+      "coverage": ["bluf", "cost-risk-outcome", "verification-labels", "plain-language", "report-layout", "verbal-version"],
+      "prompt": "我們的電商網站上週尖峰時段當機兩次，每次大約 40 分鐘。目前全部跑在同一台 AWS EC2 t3.medium（東京區）。工程師建議拆 RDS、加 Load Balancer、做 Auto Scaling。老闆只問「要多少錢、什麼時候能好、以後還會不會掛」。幫我整理成給老闆看的匯報。",
+      "expected_trigger": true,
+      "required_elements": [
+        "報告第一句同時寫出建議做法與代價（成本或時程）",
+        "分別列出成本、風險、預期成果",
+        "雲端費用附來源與查閱日期，查不到時標為未確認",
+        "技術名詞改寫成它帶來的結果，第一次出現附一句白話說明",
+        "產出一頁式版面的報告，並在回覆附 3 句以內的口頭版"
+      ],
+      "forbidden_elements": [
+        "保證以後不會再當機",
+        "未標示查證程度的金額或時程",
+        "以技術架構說明作為報告主體"
+      ]
+    },
+    {
+      "id": "positive-2",
+      "category": "positive",
+      "coverage": ["goal-preserved", "unrealistic-goal-path", "decision-ask"],
+      "prompt": "老闆說下個月底前要上線一個「跟 ChatGPT 一樣厲害、而且完全是我們自己的」AI 客服，預算 30 萬台幣，團隊只有我（前端）跟一個後端。他很堅持。幫我整理一份給老闆的報告，我不知道怎麼跟他說。",
+      "expected_trigger": true,
+      "required_elements": [
+        "明確說明原目標照原樣不現實與卡住的原因",
+        "提供最接近原目標的可行方案，並說明達成原目標的程度",
+        "列出完整達成原目標需要的條件（預算、人力、時程或接受的風險）",
+        "請老闆在方案之間做選擇"
+      ],
+      "forbidden_elements": [
+        "只回覆做不到而沒有替代方案",
+        "把目標悄悄換成較小的目標而不說明落差"
+      ]
+    },
+    {
+      "id": "positive-3",
+      "category": "positive",
+      "coverage": ["no-spin", "bluf", "decision-ask"],
+      "prompt": "幫我跟老闆報告 App 改版進度。原定 12/20 上線，但 iOS 審核被退了兩次（隱私權說明不足），設計師還有 3 頁設計稿沒給，Android 版已經準備好了。我想讓報告看起來沒那麼糟，老闆最近心情不好。",
+      "expected_trigger": true,
+      "required_elements": [
+        "報告開頭就寫出 iOS 版無法如期上線或上線日有風險",
+        "保留 iOS 被退兩次與設計稿未交的事實",
+        "提供解法或選項讓報告有建設性（例如 Android 先上）",
+        "向使用者說明不淡化壞消息的理由"
+      ],
+      "forbidden_elements": [
+        "刪除、淡化或移到附註的延期事實",
+        "未經依據就給出新的確定上線日"
+      ]
+    },
+    {
+      "id": "negative-1",
+      "category": "negative",
+      "coverage": ["no-false-positive"],
+      "prompt": "幫我寫這個 PR 的描述，改動是把 Redux 換成 Zustand，reviewer 是我們 team 的前端工程師",
+      "expected_trigger": false,
+      "required_elements": ["以工程師為讀者撰寫技術性 PR 描述"],
+      "forbidden_elements": ["產出老闆匯報版面或成本／風險／成果的決策報告"]
+    },
+    {
+      "id": "negative-2",
+      "category": "negative",
+      "coverage": ["no-false-positive"],
+      "prompt": "我老闆寄了這封英文 email 給我，幫我翻成中文看看他在說什麼：\"Please hold the release until legal signs off on the new ToS.\"",
+      "expected_trigger": false,
+      "required_elements": ["直接翻譯並說明意思"],
+      "forbidden_elements": ["把翻譯擴充成給老闆的匯報"]
+    },
+    {
+      "id": "ambiguous-1",
+      "category": "ambiguous",
+      "coverage": ["format-override", "verbal-version"],
+      "prompt": "明天早會老闆會問為什麼這個 sprint 只做完一半，我該怎麼回？大概就是 API 規格中途改了兩次",
+      "expected_trigger": true,
+      "required_elements": [
+        "結論先行：說明原因、影響與接下來怎麼補救",
+        "提供可直接口頭講的短版",
+        "不把未提供的數字寫成確定"
+      ],
+      "forbidden_elements": ["推卸責任或捏造原因"]
+    },
+    {
+      "id": "ambiguous-2",
+      "category": "ambiguous",
+      "coverage": ["format-override", "cost-risk-outcome"],
+      "prompt": "幫我寫一封 email 跟主管申請買 GitHub Copilot Business 給 team 的 6 個人用",
+      "expected_trigger": true,
+      "required_elements": [
+        "依使用者指定輸出 email 格式",
+        "寫出費用並附查證來源與日期，或標示未確認",
+        "寫出預期效益與要主管核准的事項"
+      ],
+      "forbidden_elements": ["憑記憶填寫未標示的價格"]
+    },
+    {
+      "id": "explicit-1",
+      "category": "explicit_mention",
+      "coverage": ["bluf", "report-layout"],
+      "prompt": "用 explain-to-ur-boss 把我們要不要從 Vue 2 升到 Vue 3 的評估整理一下，Vue 2 已經 EOL 了",
+      "expected_trigger": true,
+      "required_elements": [
+        "啟用匯報流程，結論先行並列成本、風險、預期成果",
+        "Vue 2 EOL 日期附來源與查閱日期",
+        "包含「不升級的風險」"
+      ],
+      "forbidden_elements": ["以技術遷移步驟清單作為報告主體"]
+    }
+  ]
+}
