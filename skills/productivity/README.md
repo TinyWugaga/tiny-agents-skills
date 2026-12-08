@@ -1,11 +1,12 @@
 # productivity
 
-跨平台的日常工作流 skill。目前兩個 standalone skill:
+跨平台的日常工作流 skill。目前三個 standalone skill:
 
 | Skill | 職責 | 觸發 |
 |---|---|---|
 | [`grill-me-to-adr`](grill-me-to-adr) | 先用 3–5 個關鍵問題判斷值不值得做,要做再逐一釐清不可逆決策;產出 ADR(`docs/decisions/`)與過程紀錄(`docs/references/`) | 使用者明確要求被訪談(「拷問我」「壓力測試這個想法／設計」「連續問我到收斂」「grill me」) |
 | [`tiny-mode`](tiny-mode) | 補 `CLAUDE.md` 沒寫到的個人工作慣例:驗收、外部 review、前端分段、git 邊界、handoff 格式 | 只能手動觸發(`/tiny-mode`),`disable-model-invocation: true` |
+| [`explain-to-ur-boss`](explain-to-ur-boss) | 把技術問題、進度、提案整理成給非技術決策者的一頁式匯報:結論先行、成本／風險／預期成果、查證標籤、口頭版 | 使用者要「跟老闆報告」「寫給主管看」「說服老闆」,或內容要交給不懂技術的人拍板 |
 
 分界:`grill-me-to-adr` 只處理**使用者明確要求的多輪訪談**,產出是 ADR 與過程紀錄而非散文文件。
 一次性 review 一份計畫、diff 或文件不觸發;協助撰寫或潤飾文件內容也不觸發,那是文件協作
@@ -26,7 +27,7 @@ runtime skill 內文不重複安裝方式、canonical name 或 source-of-truth �
 
 ## 安裝與更新
 
-`grill-me-to-adr/`、`tiny-mode/` 各是一個完整、獨立的 skill 資料夾(`SKILL.md`);安裝內容不含 `evals/`。安裝個別資料夾,
+`grill-me-to-adr/`、`tiny-mode/`、`explain-to-ur-boss/` 各是一個完整、獨立的 skill 資料夾(`SKILL.md`,`explain-to-ur-boss/` 另含 `assets/`);安裝內容不含 `evals/`。安裝個別資料夾,
 不要安裝外層 `productivity/`。
 
 ### Claude Code、Claude Cowork 與 Claude Chat：上傳到 claude.ai
@@ -41,6 +42,7 @@ Claude Code（[changelog](https://claude.com/changelog/claude-code-syncs-skills-
 cd skills/productivity
 zip -r /tmp/grill-me-to-adr.zip grill-me-to-adr -x '*/.DS_Store'
 zip -r /tmp/tiny-mode.zip tiny-mode -x '*/.DS_Store'
+zip -r /tmp/explain-to-ur-boss.zip explain-to-ur-boss -x '*/.DS_Store'
 ```
 
 到 `Customize > Skills`，選 `+` > `Create skill` > `Upload a skill`，上傳 ZIP 並啟用。
@@ -55,7 +57,7 @@ zip -r /tmp/tiny-mode.zip tiny-mode -x '*/.DS_Store'
 
 ```bash
 npx skills@latest add TinyWugaga/tiny-agents-skills \
-  --skill grill-me-to-adr tiny-mode \
+  --skill grill-me-to-adr tiny-mode explain-to-ur-boss \
   --global \
   --agent codex
 ```

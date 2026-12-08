@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{報告標題}}</title>
+<!--
+  使用方式：只替換 {{…}} 內容與重複區塊，保留結構、class 與樣式。
+  沒有內容的區塊（section）整塊刪除，並刪除 .panel nav 裡 href 指向它的連結。
+  查證標籤三選一：<span class="tag ok">已查證</span> <span class="tag est">估計</span> <span class="tag asm">假設</span>
+    - 關鍵數字卡：標籤放在 .num（大字）下方、.note 上方。
+    - 清單項目、表格儲存格、Q&A 簡答：標籤放在內容最前面。
+  推薦方案只放推薦的那一個；其他方案與預期任務放「比較其他方案」。
+  比較表：每個方案一個「預期任務」按鈕，popovertarget 對應一個 .drawer 面板（id 不可重複）。
+  列印時目錄、頂列、右側欄隱藏，任務面板改成展開在方案表下方。
+-->
+<style>
+  :root {
+    --panel: #8b8e95; --panel-ink: #ffffff; --panel-mute: #e4e5e8; --pill: #a6a8ae;
+    --bg: #f0f0f2; --card: #ffffff; --line: #e2e3e6;
+    --ink: #33363c; --ink-2: #6f727a; --ink-3: #a3a5ab; --dark: #3f4249;
+    --soft: #f6f6f8; --dot: #c9cacf; --ok: #34c759;
+    --radius: 4px; --top: 56px;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: calc(var(--top) + 20px); }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font-family: "SF Pro Text", -apple-system, "Segoe UI", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+    font-size: 14px; line-height: 1.65;
+  }
+  a { color: inherit; text-decoration: none; }
+  button { font: inherit; color: inherit; cursor: pointer; }
+
+  .app { display: grid; grid-template-columns: 220px minmax(0, 1fr); min-height: 100vh; }
+  .panel { background: var(--panel); color: var(--panel-ink); position: sticky; top: 0; height: 100vh; padding: 0 16px 24px; overflow-y: auto; }
+  .panel-title { height: var(--top); display: flex; align-items: center; font-size: 19px; font-weight: 300; letter-spacing: .02em; }
+  .panel-label { font-size: 12px; color: var(--panel-mute); margin: 6px 0 8px; }
+  .panel nav a { display: flex; align-items: center; gap: 10px; font-size: 12.5px; padding: 6px 10px; border-radius: var(--radius); color: var(--panel-mute); }
+  .panel nav a::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: currentColor; }
+  .panel nav a:hover, .panel nav a.on { background: var(--pill); color: #fff; }
+
+  .workspace { min-width: 0; display: flex; flex-direction: column; }
+  .topbar { height: var(--top); background: var(--card); border-bottom: 1px solid var(--line); display: flex; align-items: center; gap: 18px; padding: 0 24px; position: sticky; top: 0; z-index: 2; }
+  .topbar .crumb { flex: 1; min-width: 0; font-size: 12px; color: var(--ink-3); letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .topbar .meta-mini { font-size: 12px; color: var(--ink-3); white-space: nowrap; }
+  .avatar { width: 26px; height: 26px; border-radius: 50%; background: var(--dot); flex: none; }
+  .body { display: grid; grid-template-columns: minmax(0, 1fr) 248px; flex: 1; }
+  .page { padding: 28px 32px 40vh; width: 100%; max-width: 1040px; }
+  .side { border-left: 1px solid var(--line); background: var(--card); padding: 24px 20px; }
+  .side-inner { position: sticky; top: calc(var(--top) + 24px); }
+  .side h3 { font-size: 11.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; margin: 0 0 12px; }
+  .side ul { list-style: none; margin: 0 0 28px; padding: 0; }
+  .side li { font-size: 12.5px; color: var(--ink-2); padding: 7px 0; border-bottom: 1px solid var(--line); display: flex; gap: 10px; align-items: baseline; }
+  .side .who { display: flex; align-items: center; gap: 10px; margin-bottom: 28px; }
+  .side .who .avatar { width: 34px; height: 34px; position: relative; }
+  .side .who .avatar::after { content: ""; position: absolute; right: -1px; bottom: 1px; width: 9px; height: 9px; border-radius: 50%; background: var(--ok); border: 2px solid #fff; }
+  .side .who b { display: block; font-size: 13px; }
+  .side .who span { font-size: 12px; color: var(--ink-3); }
+  .side .verdict { font-size: 13px; font-weight: 600; background: var(--soft); border: 1px solid var(--line); border-radius: var(--radius); padding: 10px 12px; margin: 0 0 28px; }
+
+  header .meta { display: none; }
+  header h1 { font-size: 22px; line-height: 1.35; margin: 0 0 14px; font-weight: 600; }
+  .bluf { padding: 18px 20px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); }
+  .bluf-text { margin: 0; font-size: 15.5px; line-height: 1.7; }
+  .bluf .due { margin: 12px 0 0; padding-top: 10px; border-top: 1px solid var(--line); font-size: 12.5px; color: var(--ink-2); }
+  .feasibility { display: none; }
+  section { margin-top: 26px; }
+  h2 { font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; margin: 0 0 10px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 20px; }
+
+  .decision { background: var(--soft); border-color: #cfd0d4; }
+  .section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin: 0 0 10px; }
+  .section-head h2 { margin: 0; }
+  .decision .ask { font-size: 15px; font-weight: 600; margin: 0 0 10px; }
+  .other-btn { flex: none; display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; color: var(--ink-2); white-space: nowrap; }
+  .other-btn:hover, .other-btn:focus-visible { color: var(--ink); }
+  .other-btn::after { content: "→"; }
+  .pick { display: flex; gap: 10px; align-items: baseline; padding-top: 10px; border-top: 1px solid var(--line); font-size: 13.5px; }
+  .pick .rec-badge { margin: 0; flex: none; }
+
+  .kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  a.kpi { display: block; transition: border-color .15s, box-shadow .15s; }
+  a.kpi:hover, a.kpi:focus-visible { border-color: #b9bbc0; box-shadow: 0 2px 8px rgba(51,54,60,.08); outline: none; }
+  .kpi .label { display: flex; justify-content: space-between; font-size: 11.5px; color: var(--ink-3); letter-spacing: .06em; text-transform: uppercase; }
+  .kpi .label::after { content: "→"; letter-spacing: 0; }
+  .kpi .num { font-size: 17px; font-weight: 700; line-height: 1.35; margin: 8px 0 6px; font-variant-numeric: tabular-nums; }
+  .kpi > .tag { margin: 0 0 6px; }
+  .kpi .note { font-size: 12.5px; color: var(--ink-2); }
+
+  ul.clean { margin: 0; padding-left: 1.1em; }
+  ul.clean li + li { margin-top: 6px; }
+  .scroll { overflow-x: auto; scrollbar-width: thin; scrollbar-color: rgba(51,54,60,.18) transparent; }
+  .scroll::-webkit-scrollbar { height: 6px; background: transparent; }
+  .scroll::-webkit-scrollbar-thumb { background: rgba(51,54,60,.18); border-radius: 3px; }
+  .scroll::-webkit-scrollbar-track { background: transparent; }
+  table { width: 100%; min-width: 600px; border-collapse: collapse; font-size: 13px; }
+  th, td { text-align: left; padding: 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { white-space: nowrap; font-size: 11px; color: var(--ink-3); font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
+  td:first-child { white-space: nowrap; }
+  tr:last-child td { border-bottom: 0; }
+  .rec { background: var(--soft); }
+  .rec-badge { font-size: 10.5px; font-weight: 700; color: #fff; background: var(--dark); padding: 2px 8px; border-radius: 2px; margin-left: 6px; letter-spacing: .04em; }
+  .lvl { font-weight: 600; white-space: nowrap; }
+  .lvl::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; }
+  .lvl.hi::before { background: var(--dark); }
+  .lvl.mid { color: var(--ink-2); } .lvl.mid::before { background: #9a9ca2; }
+  .lvl.lo { color: var(--ink-3); } .lvl.lo::before { background: var(--line); border: 1px solid #c6c7cb; }
+  .tag { display: inline-flex; align-items: center; gap: 4px; font-size: 10.5px; font-weight: 600; padding: 1px 7px; border-radius: 999px; margin-right: 6px; vertical-align: 1px; white-space: nowrap; border: 1px solid var(--line); background: var(--card); color: var(--ink-2); }
+  .tag::before { content: ""; width: 6px; height: 6px; border-radius: 50%; }
+  .tag.ok::before { background: var(--ok); }
+  .tag.est::before { background: #9a9ca2; }
+  .tag.asm::before { border: 1px dashed #9a9ca2; width: 5px; height: 5px; }
+  .note-line { margin: 12px 0 0; font-size: 12.5px; color: var(--ink-2); }
+
+  .task-btn { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; padding: 5px 10px; border: 1px solid #cfd0d4; border-radius: var(--radius); background: var(--card); white-space: nowrap; }
+  .task-btn:hover { border-color: var(--dark); }
+  .task-btn::after { content: "→"; }
+  .drawer { margin: 0 0 0 auto; inset: 0 0 0 auto; width: min(440px, 100vw); height: 100vh; max-height: none; padding: 0; border: 0; border-left: 1px solid var(--line); background: var(--card); color: var(--ink); box-shadow: -12px 0 32px rgba(51,54,60,.12); overflow-y: auto; }
+  .drawer::backdrop { background: rgba(51,54,60,.18); }
+  .drawer-head { position: sticky; top: 0; height: var(--top); display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 20px; background: var(--card); border-bottom: 1px solid var(--line); }
+  .drawer-head b { font-size: 13.5px; }
+  .drawer-head button { border: 0; background: none; font-size: 12px; color: var(--ink-2); padding: 6px; }
+  .tasks { list-style: none; margin: 0; padding: 8px 20px 24px; }
+  .tasks li { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .tasks li:last-child { border-bottom: 0; }
+  .tasks .when { font-weight: 600; font-variant-numeric: tabular-nums; font-size: 13px; }
+  .tasks .what { font-size: 13.5px; }
+  .tasks .who { display: block; font-size: 12px; color: var(--ink-3); margin-top: 2px; }
+
+  .qa dt { font-weight: 600; }
+  .qa dd { margin: 2px 0 12px; color: var(--ink-2); }
+  .qa dd:last-child { margin-bottom: 0; }
+  .sources { font-size: 12.5px; color: var(--ink-2); }
+  footer { margin-top: 28px; font-size: 12px; color: var(--ink-3); }
+
+  @media screen and (max-width: 1100px) {
+    .body { grid-template-columns: minmax(0, 1fr); }
+    .side { border-left: 0; border-top: 1px solid var(--line); }
+    .side-inner { position: static; }
+  }
+  @media screen and (max-width: 820px) {
+    .app { grid-template-columns: minmax(0, 1fr); }
+    .panel { display: none; }
+    .page { padding: 20px 16px 40px; }
+    .kpis { grid-template-columns: minmax(0, 1fr); }
+    .topbar .meta-mini { display: none; }
+  }
+  @media print {
+    @page { size: A4; margin: 14mm; }
+    body { background: #fff; font-size: 12px; }
+    .app, .body { display: block; }
+    .panel, .topbar, .side, .task-btn, .other-btn, .drawer-head button, tr.task-row { display: none; }
+    .page { padding: 0; max-width: none; }
+    header .meta { display: flex; gap: 14px; font-size: 11px; color: var(--ink-3); margin-bottom: 4px; }
+    .feasibility { display: inline-block; margin-top: 10px; font-size: 11px; font-weight: 600; border: 1px solid var(--line); padding: 2px 8px; border-radius: 999px; }
+    section { break-inside: avoid; margin-top: 16px; }
+    .scroll { overflow: visible; }
+    table { min-width: 0; }
+    .drawer { display: block; position: static; width: auto; height: auto; margin: 12px 0 0; border: 1px solid var(--line); border-radius: var(--radius); box-shadow: none; overflow: visible; }
+    .drawer-head { position: static; height: auto; padding: 8px 12px; }
+    .tasks { padding: 0 12px 8px; }
+    .appendix { break-before: page; }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="panel">
+    <div class="panel-title">Brief</div>
+    <p class="panel-label">內容</p>
+    <nav>
+      <a href="#top" class="on">結論</a>
+      <a href="#decide">推薦方案</a>
+      <a href="#kpi">關鍵數字</a>
+      <a href="#outcome">預期成果</a>
+      <a href="#cost">成本</a>
+      <a href="#risk">風險</a>
+      <a href="#options">比較其他方案</a>
+      <a href="#qa">您可能會問</a>
+      <a href="#sources">資料來源</a>
+    </nav>
+  </aside>
+  <div class="workspace">
+    <div class="topbar">
+      <span class="crumb">{{報告標題}}</span>
+      <span class="meta-mini">{{日期}}</span>
+      <span class="avatar"></span>
+    </div>
+    <div class="body">
+      <main class="page">
+
+  <header id="top">
+    <div class="meta"><span>{{對象，例如：給 王總}}</span><span>{{日期}}</span><span>{{撰寫者}}</span></div>
+    <h1>{{報告標題：用老闆的目標命名，例如「讓週年慶網站不當機」}}</h1>
+    <div class="bluf">
+      <p class="bluf-text">{{一句話結論：建議〔做什麼〕，花〔多少〕，〔多久〕內〔得到什麼成果〕。}}</p>
+      <p class="due">{{請於〔日期〕前回覆，因為〔理由〕；其他注意事項}}</p>
+    </div>
+    <span class="feasibility">{{做得到｜做得到，但有代價｜照原樣不現實，有替代方案}}</span>
+  </header>
+
+  <section id="decide">
+    <div class="section-head"><h2>推薦方案</h2><a class="other-btn" href="#options">其他方案</a></div>
+    <div class="card decision">
+      <p class="ask">{{要老闆批准的事}}</p>
+      <div class="pick"><span class="rec-badge">推薦</span><span>{{推薦方案一句話：做什麼、花多少、多久}}</span></div>
+    </div>
+  </section>
+
+  <section id="kpi">
+    <h2>三個關鍵數字</h2>
+    <div class="kpis">
+      <a class="card kpi" href="#cost"><div class="label">成本</div><div class="num">{{NT$…}}</div><span class="tag est">估計</span><div class="note">{{一句說明}}</div></a>
+      <a class="card kpi" href="#options"><div class="label">時程</div><div class="num">{{…週}}</div><span class="tag est">估計</span><div class="note">{{一句說明}}</div></a>
+      <a class="card kpi" href="#outcome"><div class="label">預期成果</div><div class="num">{{…}}</div><span class="tag ok">已查證</span><div class="note">{{一句說明}}</div></a>
+    </div>
+  </section>
+
+  <section id="outcome">
+    <h2>預期成果</h2>
+    <div class="card">
+      <ul class="clean">
+        <li><span class="tag est">估計</span>{{對照老闆目標的可衡量結果，與達成度}}</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="cost">
+    <h2>成本</h2>
+    <div class="card">
+      <div class="scroll">
+        <table>
+          <thead><tr><th>項目</th><th>一次性</th><th>每月持續</th><th>說明</th></tr></thead>
+          <tbody>
+            <tr><td>{{金錢／人力／時間}}</td><td>{{…}}</td><td>{{…}}</td><td><span class="tag est">估計</span>{{依據}}</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note-line">機會成本：{{做這件事會延後什麼}}</p>
+    </div>
+  </section>
+
+  <section id="risk">
+    <h2>風險</h2>
+    <div class="card">
+      <div class="scroll">
+        <table>
+          <thead><tr><th>會發生什麼</th><th>可能性</th><th>影響</th><th>對策</th></tr></thead>
+          <tbody>
+            <tr><td style="white-space:normal">{{業務語言描述}}</td><td class="lvl mid">中</td><td class="lvl hi">高</td><td>{{對策}}</td></tr>
+            <tr><td style="white-space:normal">不做的風險：{{維持現狀會怎樣}}</td><td class="lvl hi">高</td><td class="lvl hi">高</td><td>—</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="options">
+    <h2>比較其他方案</h2>
+    <div class="card">
+      <div class="scroll">
+        <table>
+          <thead><tr><th></th><th class="rec">{{方案 A}}<span class="rec-badge">推薦</span></th><th>{{方案 B：完整達成原目標}}</th><th>{{維持現狀}}</th></tr></thead>
+          <tbody>
+            <tr><td>達成目標</td><td class="rec">{{…}}</td><td>{{…}}</td><td>{{…}}</td></tr>
+            <tr><td>成本</td><td class="rec">{{…}}</td><td>{{…}}</td><td>{{…}}</td></tr>
+            <tr><td>時程</td><td class="rec">{{…}}</td><td>{{…}}</td><td>{{…}}</td></tr>
+            <tr><td>主要風險</td><td class="rec">{{…}}</td><td>{{…}}</td><td>{{…}}</td></tr>
+            <tr class="task-row"><td>預期任務</td>
+              <td class="rec"><button class="task-btn" popovertarget="tasks-a">{{N}} 項任務</button></td>
+              <td><button class="task-btn" popovertarget="tasks-b">{{N}} 項任務</button></td>
+              <td>—</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note-line">推薦理由：{{一句話}}</p>
+
+      <div id="tasks-a" class="drawer" popover>
+        <div class="drawer-head"><b>{{方案 A}}：預期任務</b><button popovertarget="tasks-a" popovertargetaction="hide">關閉</button></div>
+        <ol class="tasks">
+          <li><span class="when">{{第 1 週}}</span><span class="what">{{任務}}<span class="who">{{負責人／產出}}</span></span></li>
+          <li><span class="when">批准後</span><span class="what">{{第一件事}}<span class="who">{{負責人}}</span></span></li>
+        </ol>
+      </div>
+      <div id="tasks-b" class="drawer" popover>
+        <div class="drawer-head"><b>{{方案 B}}：預期任務</b><button popovertarget="tasks-b" popovertargetaction="hide">關閉</button></div>
+        <ol class="tasks">
+          <li><span class="when">{{第 1 週}}</span><span class="what">{{任務}}<span class="who">{{負責人／產出}}</span></span></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section id="qa">
+    <h2>您可能會問</h2>
+    <div class="card">
+      <dl class="qa">
+        <dt>{{問題}}</dt><dd><span class="tag est">估計</span>{{簡答}}</dd>
+      </dl>
+    </div>
+  </section>
+
+  <section id="sources" class="appendix">
+    <h2>資料來源與假設</h2>
+    <div class="card">
+      <ul class="clean sources">
+        <li><span class="tag ok">已查證</span>{{事實}}：{{來源}}（{{查閱日期}}）</li>
+        <li><span class="tag est">估計</span>{{數字}}：{{依據與範圍}}</li>
+        <li><span class="tag asm">假設</span>{{前提}}：{{誰能確認、怎麼確認}}</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer>{{選填：聯絡人或相關文件}}</footer>
+      </main>
+      <aside class="side"><div class="side-inner">
+        <div class="who"><span class="avatar"></span><div><b>{{對象，例如：給 王總}}</b><span>{{撰寫者}}</span></div></div>
+        <h3>判斷</h3>
+        <p class="verdict">{{做得到｜做得到，但有代價｜照原樣不現實，有替代方案}}</p>
+        <h3>查證標籤</h3>
+        <ul>
+          <li><span class="tag ok">已查證</span>有一手來源或實際資料</li>
+          <li><span class="tag est">估計</span>依據與範圍見附註</li>
+          <li><span class="tag asm">假設</span>待確認的前提</li>
+        </ul>
+      </div></aside>
+    </div>
+  </div>
+</div>
+<script>
+  const links = [...document.querySelectorAll('.panel nav a')];
+  const idOf = a => a.getAttribute('href').slice(1);
+  const targets = links.map(a => document.getElementById(idOf(a))).filter(Boolean);
+  const offset = () => document.querySelector('.topbar').offsetHeight + 20;
+  let lock = 0;
+  const mark = id => links.forEach(a => a.classList.toggle('on', idOf(a) === id));
+  const spy = () => {
+    if (Date.now() < lock) return;
+    const atEnd = Math.ceil(scrollY + innerHeight) >= document.documentElement.scrollHeight - 2;
+    let cur = targets[0];
+    for (const t of targets) if (t.getBoundingClientRect().top <= offset() + 24) cur = t;
+    mark(scrollY < 8 ? targets[0].id : atEnd && cur === targets.at(-2) ? targets.at(-1).id : cur.id);
+  };
+  document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
+    const id = idOf(a), el = document.getElementById(id);
+    if (!el) return;
+    e.preventDefault();
+    lock = Date.now() + 800; mark(id);
+    scrollTo({ top: id === 'top' ? 0 : el.getBoundingClientRect().top + scrollY - offset() });
+  }));
+  addEventListener('scroll', spy, { passive: true }); spy();
+</script>
+</body>
+</html>
