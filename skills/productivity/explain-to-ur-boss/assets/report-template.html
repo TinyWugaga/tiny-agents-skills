@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{報告標題}}</title>
+<!--
+  使用方式：只替換 {{…}} 內容與重複區塊，保留結構與樣式。
+  沒有內容的區塊（section）整塊刪除。查證標籤三選一：
+    <span class="tag ok">已查證</span> <span class="tag est">估計</span> <span class="tag asm">假設</span>
+  強調色只改 --accent 一處。
+-->
+<style>
+  :root {
+    --accent: #3b5bdb;
+    --accent-soft: #eef2ff;
+    --ink: #111827;
+    --ink-2: #4b5563;
+    --ink-3: #9ca3af;
+    --line: #e5e7eb;
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --ok: #0f766e;  --ok-bg: #ecfdf5;
+    --est: #b45309; --est-bg: #fffbeb;
+    --asm: #6b7280; --asm-bg: #f3f4f6;
+    --hi: #b91c1c;  --mid: #c2410c; --lo: #15803d;
+    --radius: 14px;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font-family: "SF Pro Text", -apple-system, "Segoe UI", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+    font-size: 15px; line-height: 1.65; letter-spacing: .01em;
+  }
+  .page { max-width: 880px; margin: 0 auto; padding: 48px 28px 64px; }
+  header .meta { font-size: 13px; color: var(--ink-3); display: flex; gap: 16px; flex-wrap: wrap; }
+  header h1 { font-size: 28px; line-height: 1.3; margin: 8px 0 16px; font-weight: 700; letter-spacing: -.01em; }
+  .bluf {
+    font-size: 18px; line-height: 1.6; font-weight: 500;
+    margin: 0; padding: 18px 22px;
+    background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+  }
+  .feasibility { display: inline-block; margin-top: 12px; font-size: 13px; font-weight: 600; padding: 3px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); }
+  section { margin-top: 28px; }
+  h2 { font-size: 13px; font-weight: 700; color: var(--ink-2); text-transform: uppercase; letter-spacing: .08em; margin: 0 0 12px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 22px; }
+  .decision { border: 1.5px solid var(--accent); background: var(--accent-soft); }
+  .decision .ask { font-size: 16px; font-weight: 600; margin: 0 0 8px; }
+  .decision .due { font-size: 13px; color: var(--ink-2); }
+  .kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .kpi .label { font-size: 13px; color: var(--ink-2); }
+  .kpi .num { font-size: 26px; font-weight: 700; line-height: 1.25; margin: 4px 0; font-variant-numeric: tabular-nums; }
+  .kpi .note { font-size: 13px; color: var(--ink-2); }
+  ul.clean { margin: 0; padding-left: 1.1em; }
+  ul.clean li + li { margin-top: 6px; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { white-space: nowrap; font-size: 12px; color: var(--ink-2); font-weight: 600; letter-spacing: .04em; }
+  tr:last-child td { border-bottom: 0; }
+  .rec { background: var(--accent-soft); }
+  .rec-badge { font-size: 11px; font-weight: 700; color: #fff; background: var(--accent); padding: 2px 8px; border-radius: 999px; margin-left: 6px; }
+  .lvl { font-weight: 600; white-space: nowrap; }
+  .lvl.hi { color: var(--hi); } .lvl.mid { color: var(--mid); } .lvl.lo { color: var(--lo); }
+  .tag { display: inline-block; font-size: 11px; font-weight: 600; padding: 1px 7px; border-radius: 6px; margin-left: 4px; vertical-align: 1px; white-space: nowrap; }
+  .tag.ok { color: var(--ok); background: var(--ok-bg); }
+  .tag.est { color: var(--est); background: var(--est-bg); }
+  .tag.asm { color: var(--asm); background: var(--asm-bg); }
+  .timeline { list-style: none; margin: 0; padding: 0; }
+  .timeline li { display: grid; grid-template-columns: 96px 1fr; gap: 12px; padding: 8px 0; border-bottom: 1px dashed var(--line); }
+  .timeline li:last-child { border-bottom: 0; }
+  .timeline .when { color: var(--accent); font-weight: 600; font-variant-numeric: tabular-nums; }
+  .qa dt { font-weight: 600; }
+  .qa dd { margin: 2px 0 12px; color: var(--ink-2); }
+  .qa dd:last-child { margin-bottom: 0; }
+  .sources { font-size: 13px; color: var(--ink-2); }
+  .sources li + li { margin-top: 4px; }
+  footer { margin-top: 32px; font-size: 12px; color: var(--ink-3); }
+  @media (max-width: 640px) {
+    .page { padding: 28px 16px 40px; }
+    header h1 { font-size: 23px; }
+    .kpis { grid-template-columns: 1fr; }
+    .timeline li { grid-template-columns: 1fr; gap: 0; }
+  }
+  @media print {
+    @page { size: A4; margin: 14mm; }
+    body { background: #fff; font-size: 12.5px; }
+    .page { padding: 0; max-width: none; }
+    .card, .bluf { box-shadow: none; }
+    section { break-inside: avoid; margin-top: 18px; }
+    .appendix { break-before: page; }
+  }
+</style>
+</head>
+<body>
+<main class="page">
+
+  <header>
+    <div class="meta"><span>{{對象，例如：給 王總}}</span><span>{{日期}}</span><span>{{撰寫者}}</span></div>
+    <h1>{{報告標題：用老闆的目標命名，例如「讓週年慶網站不當機」}}</h1>
+    <p class="bluf">{{一句話結論：建議〔做什麼〕，花〔多少〕，〔多久〕內〔得到什麼成果〕。}}</p>
+    <span class="feasibility">{{做得到｜做得到，但有代價｜照原樣不現實，有替代方案}}</span>
+  </header>
+
+  <section>
+    <h2>需要您決定</h2>
+    <div class="card decision">
+      <p class="ask">{{具體要批准或選擇的事}}</p>
+      <div class="due">{{選項：A／B｜請於〔日期〕前回覆，因為〔理由〕}}</div>
+    </div>
+  </section>
+
+  <section>
+    <h2>三個關鍵數字</h2>
+    <div class="kpis">
+      <div class="card kpi"><div class="label">成本</div><div class="num">{{NT$…}}</div><div class="note">{{一句說明}} <span class="tag est">估計</span></div></div>
+      <div class="card kpi"><div class="label">時程</div><div class="num">{{…週}}</div><div class="note">{{一句說明}} <span class="tag est">估計</span></div></div>
+      <div class="card kpi"><div class="label">預期成果</div><div class="num">{{…}}</div><div class="note">{{一句說明}} <span class="tag ok">已查證</span></div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>預期成果</h2>
+    <div class="card">
+      <ul class="clean">
+        <li>{{對照老闆目標的可衡量結果，與達成度}}</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <h2>成本</h2>
+    <div class="card">
+      <table>
+        <thead><tr><th>項目</th><th>一次性</th><th>每月持續</th><th>說明</th></tr></thead>
+        <tbody>
+          <tr><td>{{金錢／人力／時間}}</td><td>{{…}}</td><td>{{…}}</td><td>{{依據}} <span class="tag est">估計</span></td></tr>
+        </tbody>
+      </table>
+      <p class="sources" style="margin:12px 0 0">機會成本：{{做這件事會延後什麼}}</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>風險</h2>
+    <div class="card">
+      <table>
+        <thead><tr><th>會發生什麼</th><th>可能性</th><th>影響</th><th>對策</th></tr></thead>
+        <tbody>
+          <tr><td>{{業務語言描述}}</td><td class="lvl mid">中</td><td class="lvl hi">高</td><td>{{對策}}</td></tr>
+          <tr><td>不做的風險：{{維持現狀會怎樣}}</td><td class="lvl hi">高</td><td class="lvl hi">高</td><td>—</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>方案比較</h2>
+    <div class="card">
+      <table>
+        <thead><tr><th></th><th class="rec">{{方案 A}}<span class="rec-badge">推薦</span></th><th>{{方案 B：完整達成原目標}}</th><th>{{維持現狀}}</th></tr></thead>
+        <tbody>
+          <tr><td>達成目標</td><td class="rec">{{…}}</td><td>{{…}}</td><td>{{…}}</td></tr>
+          <tr><td>成本</td><td class="rec">{{…}}</td><td>{{…}}</td><td>{{…}}</td></tr>
+          <tr><td>時程</td><td class="rec">{{…}}</td><td>{{…}}</td><td>{{…}}</td></tr>
+          <tr><td>主要風險</td><td class="rec">{{…}}</td><td>{{…}}</td><td>{{…}}</td></tr>
+        </tbody>
+      </table>
+      <p class="sources" style="margin:12px 0 0">推薦理由：{{一句話}}</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>時程與下一步</h2>
+    <div class="card">
+      <ol class="timeline">
+        <li><span class="when">{{第 1 週}}</span><span>{{里程碑}}</span></li>
+        <li><span class="when">批准後</span><span>{{第一件事}}</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section>
+    <h2>您可能會問</h2>
+    <div class="card">
+      <dl class="qa">
+        <dt>{{問題}}</dt><dd>{{簡答}}</dd>
+      </dl>
+    </div>
+  </section>
+
+  <section class="appendix">
+    <h2>資料來源與假設</h2>
+    <div class="card">
+      <ul class="clean sources">
+        <li><span class="tag ok">已查證</span> {{事實}}：{{來源}}（{{查閱日期}}）</li>
+        <li><span class="tag est">估計</span> {{數字}}：{{依據與範圍}}</li>
+        <li><span class="tag asm">假設</span> {{前提}}：{{誰能確認、怎麼確認}}</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer>{{選填：聯絡人或相關文件}}</footer>
+</main>
+</body>
+</html>
