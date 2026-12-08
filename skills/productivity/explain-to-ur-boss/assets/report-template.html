@@ -8,9 +8,10 @@
   使用方式：只替換 {{…}} 內容與重複區塊，保留結構、class 與樣式。
   沒有內容的區塊（section）整塊刪除，並刪除 .panel nav 裡 href 指向它的連結。
   查證標籤三選一：<span class="tag ok">已查證</span> <span class="tag est">估計</span> <span class="tag asm">假設</span>
-    - 關鍵數字卡：標籤放在 .label 下方、.num 上方。
+    - 關鍵數字卡：標籤放在 .num（大字）下方、.note 上方。
     - 清單項目、表格儲存格、Q&A 簡答：標籤放在內容最前面。
-  方案比較：每個方案一個「預期任務」按鈕，popovertarget 對應一個 .drawer 面板（id 不可重複）。
+  推薦方案只放推薦的那一個；其他方案與預期任務放「比較其他方案」。
+  比較表：每個方案一個「預期任務」按鈕，popovertarget 對應一個 .drawer 面板（id 不可重複）。
   列印時目錄、頂列、右側欄隱藏，任務面板改成展開在方案表下方。
 -->
 <style>
@@ -34,8 +35,7 @@
   .app { display: grid; grid-template-columns: 220px minmax(0, 1fr); min-height: 100vh; }
   .panel { background: var(--panel); color: var(--panel-ink); position: sticky; top: 0; height: 100vh; padding: 0 16px 24px; overflow-y: auto; }
   .panel-title { height: var(--top); display: flex; align-items: center; font-size: 19px; font-weight: 300; letter-spacing: .02em; }
-  .panel-btn { display: block; text-align: center; background: #fff; color: var(--ink); font-size: 13px; font-weight: 600; padding: 7px 0; border-radius: var(--radius); margin: 6px 0 22px; }
-  .panel-label { font-size: 12px; color: var(--panel-mute); margin: 0 0 8px; }
+  .panel-label { font-size: 12px; color: var(--panel-mute); margin: 6px 0 8px; }
   .panel nav a { display: flex; align-items: center; gap: 10px; font-size: 12.5px; padding: 6px 10px; border-radius: var(--radius); color: var(--panel-mute); }
   .panel nav a::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: currentColor; }
   .panel nav a:hover, .panel nav a.on { background: var(--pill); color: #fff; }
@@ -43,7 +43,6 @@
   .workspace { min-width: 0; display: flex; flex-direction: column; }
   .topbar { height: var(--top); background: var(--card); border-bottom: 1px solid var(--line); display: flex; align-items: center; gap: 18px; padding: 0 24px; position: sticky; top: 0; z-index: 2; }
   .topbar .crumb { flex: 1; min-width: 0; font-size: 12px; color: var(--ink-3); letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .btn-dark { background: var(--dark); color: #fff; font-size: 11.5px; font-weight: 600; letter-spacing: .06em; padding: 8px 14px; border-radius: 2px; white-space: nowrap; border: 0; }
   .topbar .meta-mini { font-size: 12px; color: var(--ink-3); white-space: nowrap; }
   .avatar { width: 26px; height: 26px; border-radius: 50%; background: var(--dot); flex: none; }
   .body { display: grid; grid-template-columns: minmax(0, 1fr) 248px; flex: 1; }
@@ -62,27 +61,31 @@
 
   header .meta { display: none; }
   header h1 { font-size: 22px; line-height: 1.35; margin: 0 0 14px; font-weight: 600; }
-  .bluf { margin: 0; font-size: 15.5px; line-height: 1.7; padding: 18px 20px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); }
+  .bluf { padding: 18px 20px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); }
+  .bluf-text { margin: 0; font-size: 15.5px; line-height: 1.7; }
+  .bluf .due { margin: 12px 0 0; padding-top: 10px; border-top: 1px solid var(--line); font-size: 12.5px; color: var(--ink-2); }
   .feasibility { display: none; }
   section { margin-top: 26px; }
   h2 { font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; margin: 0 0 10px; }
   .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 20px; }
 
   .decision { background: var(--soft); border-color: #cfd0d4; }
-  .decision .ask { font-size: 15px; font-weight: 600; margin: 0 0 10px; }
-  .choices { list-style: none; margin: 0 0 10px; padding: 0; }
-  .choices li { display: flex; gap: 10px; align-items: baseline; padding: 7px 0; border-top: 1px solid var(--line); font-size: 13.5px; }
-  .choices .key { flex: none; width: 22px; height: 22px; display: inline-grid; place-items: center; border-radius: 50%; background: var(--card); border: 1px solid #cfd0d4; font-size: 11.5px; font-weight: 700; }
-  .choices .rec-badge { margin-left: 4px; }
-  .decision .due { margin: 0; padding-top: 10px; border-top: 1px solid var(--line); font-size: 12.5px; color: var(--ink-2); }
+  .decision-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin: 0 0 10px; }
+  .decision .ask { font-size: 15px; font-weight: 600; margin: 0; }
+  .other-btn { flex: none; display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; padding: 5px 10px; border: 1px solid #cfd0d4; border-radius: var(--radius); background: var(--card); white-space: nowrap; }
+  .other-btn:hover { border-color: var(--dark); }
+  .other-btn::after { content: "→"; }
+  .pick { display: flex; gap: 10px; align-items: baseline; padding-top: 10px; border-top: 1px solid var(--line); font-size: 13.5px; }
+  .pick .key { flex: none; width: 22px; height: 22px; display: inline-grid; place-items: center; border-radius: 50%; background: var(--card); border: 1px solid #cfd0d4; font-size: 11.5px; font-weight: 700; }
+  .pick .rec-badge { margin-left: 4px; }
 
   .kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
   a.kpi { display: block; transition: border-color .15s, box-shadow .15s; }
   a.kpi:hover, a.kpi:focus-visible { border-color: #b9bbc0; box-shadow: 0 2px 8px rgba(51,54,60,.08); outline: none; }
   .kpi .label { display: flex; justify-content: space-between; font-size: 11.5px; color: var(--ink-3); letter-spacing: .06em; text-transform: uppercase; }
   .kpi .label::after { content: "→"; letter-spacing: 0; }
-  .kpi > .tag { margin: 8px 0 0; }
-  .kpi .num { font-size: 21px; font-weight: 700; line-height: 1.3; margin: 6px 0; font-variant-numeric: tabular-nums; }
+  .kpi .num { font-size: 17px; font-weight: 700; line-height: 1.35; margin: 8px 0 6px; font-variant-numeric: tabular-nums; }
+  .kpi > .tag { margin: 0 0 6px; }
   .kpi .note { font-size: 12.5px; color: var(--ink-2); }
 
   ul.clean { margin: 0; padding-left: 1.1em; }
@@ -147,7 +150,7 @@
     @page { size: A4; margin: 14mm; }
     body { background: #fff; font-size: 12px; }
     .app, .body { display: block; }
-    .panel, .topbar, .side, .task-btn, .drawer-head button, tr.task-row { display: none; }
+    .panel, .topbar, .side, .task-btn, .other-btn, .drawer-head button, tr.task-row { display: none; }
     .page { padding: 0; max-width: none; }
     header .meta { display: flex; gap: 14px; font-size: 11px; color: var(--ink-3); margin-bottom: 4px; }
     .feasibility { display: inline-block; margin-top: 10px; font-size: 11px; font-weight: 600; border: 1px solid var(--line); padding: 2px 8px; border-radius: 999px; }
@@ -165,16 +168,15 @@
 <div class="app">
   <aside class="panel">
     <div class="panel-title">Brief</div>
-    <a class="panel-btn" href="#decide">需要您決定</a>
     <p class="panel-label">內容</p>
     <nav>
       <a href="#top" class="on">結論</a>
-      <a href="#decide">需要您決定</a>
+      <a href="#decide">推薦方案</a>
       <a href="#kpi">關鍵數字</a>
       <a href="#outcome">預期成果</a>
       <a href="#cost">成本</a>
       <a href="#risk">風險</a>
-      <a href="#options">方案與預期任務</a>
+      <a href="#options">比較其他方案</a>
       <a href="#qa">您可能會問</a>
       <a href="#sources">資料來源</a>
     </nav>
@@ -182,7 +184,6 @@
   <div class="workspace">
     <div class="topbar">
       <span class="crumb">{{報告標題}}</span>
-      <a class="btn-dark" href="#decide">需要您決定</a>
       <span class="meta-mini">{{日期}}</span>
       <span class="avatar"></span>
     </div>
@@ -192,28 +193,27 @@
   <header id="top">
     <div class="meta"><span>{{對象，例如：給 王總}}</span><span>{{日期}}</span><span>{{撰寫者}}</span></div>
     <h1>{{報告標題：用老闆的目標命名，例如「讓週年慶網站不當機」}}</h1>
-    <p class="bluf">{{一句話結論：建議〔做什麼〕，花〔多少〕，〔多久〕內〔得到什麼成果〕。}}</p>
+    <div class="bluf">
+      <p class="bluf-text">{{一句話結論：建議〔做什麼〕，花〔多少〕，〔多久〕內〔得到什麼成果〕。}}</p>
+      <p class="due">{{請於〔日期〕前回覆，因為〔理由〕；其他注意事項}}</p>
+    </div>
     <span class="feasibility">{{做得到｜做得到，但有代價｜照原樣不現實，有替代方案}}</span>
   </header>
 
   <section id="decide">
-    <h2>需要您決定</h2>
+    <h2>推薦方案</h2>
     <div class="card decision">
-      <p class="ask">{{具體要批准或選擇的事}}</p>
-      <ul class="choices">
-        <li><span class="key">A</span><span>{{選項 A 一句話}}<span class="rec-badge">推薦</span></span></li>
-        <li><span class="key">B</span><span>{{選項 B 一句話}}</span></li>
-      </ul>
-      <p class="due">{{請於〔日期〕前回覆，因為〔理由〕；其他注意事項}}</p>
+      <div class="decision-head"><p class="ask">{{要老闆批准的事}}</p><a class="other-btn" href="#options">其他方案</a></div>
+      <div class="pick"><span class="key">A</span><span>{{推薦方案一句話：做什麼、花多少、多久}}<span class="rec-badge">推薦</span></span></div>
     </div>
   </section>
 
   <section id="kpi">
     <h2>三個關鍵數字</h2>
     <div class="kpis">
-      <a class="card kpi" href="#cost"><div class="label">成本</div><span class="tag est">估計</span><div class="num">{{NT$…}}</div><div class="note">{{一句說明}}</div></a>
-      <a class="card kpi" href="#options"><div class="label">時程</div><span class="tag est">估計</span><div class="num">{{…週}}</div><div class="note">{{一句說明}}</div></a>
-      <a class="card kpi" href="#outcome"><div class="label">預期成果</div><span class="tag ok">已查證</span><div class="num">{{…}}</div><div class="note">{{一句說明}}</div></a>
+      <a class="card kpi" href="#cost"><div class="label">成本</div><div class="num">{{NT$…}}</div><span class="tag est">估計</span><div class="note">{{一句說明}}</div></a>
+      <a class="card kpi" href="#options"><div class="label">時程</div><div class="num">{{…週}}</div><span class="tag est">估計</span><div class="note">{{一句說明}}</div></a>
+      <a class="card kpi" href="#outcome"><div class="label">預期成果</div><div class="num">{{…}}</div><span class="tag ok">已查證</span><div class="note">{{一句說明}}</div></a>
     </div>
   </section>
 
@@ -257,7 +257,7 @@
   </section>
 
   <section id="options">
-    <h2>方案與預期任務</h2>
+    <h2>比較其他方案</h2>
     <div class="card">
       <div class="scroll">
         <table>
@@ -330,19 +330,24 @@
 </div>
 <script>
   const links = [...document.querySelectorAll('.panel nav a')];
-  const targets = links.map(a => document.querySelector(a.hash)).filter(Boolean);
+  const idOf = a => a.getAttribute('href').slice(1);
+  const targets = links.map(a => document.getElementById(idOf(a))).filter(Boolean);
+  const offset = () => document.querySelector('.topbar').offsetHeight + 20;
   let lock = 0;
-  const mark = id => links.forEach(a => a.classList.toggle('on', a.hash === '#' + id));
+  const mark = id => links.forEach(a => a.classList.toggle('on', idOf(a) === id));
   const spy = () => {
     if (Date.now() < lock) return;
     const atEnd = Math.ceil(scrollY + innerHeight) >= document.documentElement.scrollHeight - 2;
     let cur = targets[0];
-    for (const t of targets) if (t.getBoundingClientRect().top <= 100) cur = t;
+    for (const t of targets) if (t.getBoundingClientRect().top <= offset() + 24) cur = t;
     mark(scrollY < 8 ? targets[0].id : atEnd && cur === targets.at(-2) ? targets.at(-1).id : cur.id);
   };
-  links.forEach(a => a.addEventListener('click', e => {
-    lock = Date.now() + 800; mark(a.hash.slice(1));
-    if (a.hash === '#top') { e.preventDefault(); scrollTo({ top: 0 }); history.replaceState(null, '', '#top'); }
+  document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
+    const id = idOf(a), el = document.getElementById(id);
+    if (!el) return;
+    e.preventDefault();
+    lock = Date.now() + 800; mark(id);
+    scrollTo({ top: id === 'top' ? 0 : el.getBoundingClientRect().top + scrollY - offset() });
   }));
   addEventListener('scroll', spy, { passive: true }); spy();
 </script>
