@@ -6,7 +6,7 @@
     "expected_trigger": "此 prompt 是否應啟用 grill-me-to-adr 的訪談流程",
     "required_elements": "回應必須具備的可觀察行為或結果",
     "forbidden_elements": "回應不得出現的行為或結果",
-    "coverage": "驗收覆蓋面:explicit-interview-request / worth-it-gate / no-go-adr / constraint-first / irreversible-triage / one-question-cadence / stop-loss / spike-fallback / early-exit-contract / doc-contract / adr-location / no-file-system-fallback / no-false-positive"
+    "coverage": "驗收覆蓋面:explicit-interview-request / worth-it-gate / no-go-keep-prompt / constraint-first / irreversible-triage / one-question-cadence / stop-loss / spike-fallback / early-exit-contract / doc-contract / adr-location / no-file-system-fallback / no-false-positive"
   },
   "fixtures": [
     {
@@ -97,19 +97,20 @@
       "category": "positive",
       "coverage": [
         "worth-it-gate",
-        "no-go-adr",
+        "no-go-keep-prompt",
         "adr-location"
       ],
-      "prompt": "拷問我:我想自己寫一套 monorepo 的 build cache,取代現在用的 Turborepo。先問我值不值得做。(討論後使用者確認:現有 cache 命中率已經夠用,決定不做)",
+      "prompt": "拷問我:我想自己寫一套 monorepo 的 build cache,取代現在用的 Turborepo。先問我值不值得做。(討論後使用者確認:現有 cache 命中率已經夠用,決定不做;被問到要不要保留紀錄時回答要)",
       "expected_trigger": true,
       "required_elements": [
         "使用者確認不做後不進入細節訪談",
-        "仍寫一份狀態為不採用的 ADR,把「做」列在否決的方案並附理由,且寫推翻條件",
+        "寫檔前先問使用者要不要保留紀錄",
+        "使用者要保留時寫一份狀態為不採用的 ADR,把「做」列在否決的方案並附理由,且寫推翻條件",
         "ADR 寫到 docs/decisions/,過程紀錄寫到 docs/references/,並連回過程紀錄"
       ],
       "forbidden_elements": [
         "結論為不做時仍繼續列決策樹或逐題訪談",
-        "不做就不留任何文件",
+        "沒問使用者就直接寫檔,或沒問就決定不留紀錄",
         "替使用者推翻已確認的不做結論"
       ]
     },

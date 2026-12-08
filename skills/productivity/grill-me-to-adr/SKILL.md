@@ -4,7 +4,7 @@ description: >
   Grill the user about an idea, plan, or design, starting with whether it is worth building at all.
   Use when the user explicitly wants to be interviewed or stress-tested:
   "grill me"、「拷問我」、「壓力測試這個想法／設計」、「連續問我到收斂」、「這值不值得做，問我」.
-  輸入是一個尚未定案的想法、計畫或設計;產出是 docs/decisions/ 下的 ADR(結論可以是不做)與 docs/references/ 下的過程紀錄。
+  輸入是一個尚未定案的想法、計畫或設計;產出是 docs/decisions/ 下的 ADR 與 docs/references/ 下的過程紀錄(結論是不做時先問使用者要不要保留)。
   Do not use for one-pass reviews of a plan, diff, or document unless the user explicitly asks
   to be interviewed, and do not use for drafting or co-writing prose documentation.
 ---
@@ -43,7 +43,8 @@ description: >
    仍不足就把它轉成 spike(見規則),照「輸出」寫檔,ADR 狀態寫「提議中(未判定)」,
    後果段列出 spike 與其結果對應 go 或 no-go。
 4. 由使用者確認結論:
-   - **不做**:跳到「輸出」,寫一份狀態為「不採用」的 ADR。
+   - **不做**:不進第二段。問使用者要不要保留紀錄:要就照「輸出」寫一份狀態為「不採用」的 ADR
+     與過程紀錄;不要就不寫檔,在對話中用幾句話總結不做的理由後結束。
    - **做**:進入第二段。第一段的答案就是第二段的硬約束與成功條件,不重問。
 
 ### 第二段:細節 grill
@@ -118,7 +119,7 @@ description: >
 
 ## 輸出
 
-每次 grill 產出兩份檔案,寫在目標 repo:
+每次 grill 產出兩份檔案(結論是不做且使用者不保留時除外),寫在目標 repo:
 
 | 檔案 | 路徑 | 內容 |
 |---|---|---|
