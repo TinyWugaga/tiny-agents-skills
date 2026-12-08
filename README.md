@@ -64,7 +64,7 @@ skills/
       references/plan-and-quota.md             額度與消耗事實,同樣分兩欄
   productivity/                   跨平台設計目標
     README.md
-    grill-me/                     持續追問直到收斂,產出 pre-ADR 決策文件
+    grill-me-to-adr/              先判斷值不值得做,再追問到收斂,產出 ADR 與過程紀錄
       SKILL.md
 scripts/
   bundle-hash.sh                  identity hash(hash schema v6);dispatch 的
@@ -106,10 +106,10 @@ namespace 前綴。安裝與更新方式由各 collection 的 README 維護；�
 
 | Skill                                      | 職責                                                | 觸發                                                             |
 | ------------------------------------------ | --------------------------------------------------- | ---------------------------------------------------------------- |
-| [`grill-me`](skills/productivity/grill-me) | 連續訪談,逐一釐清不可逆決策,收斂成 pre-ADR 決策文件 | 使用者明確要求被訪談(「拷問我」「壓力測試這個設計」「grill me」) |
+| [`grill-me-to-adr`](skills/productivity/grill-me-to-adr) | 先用 3–5 個關鍵問題判斷值不值得做,要做再逐一釐清不可逆決策,產出 ADR 與過程紀錄 | 使用者明確要求被訪談(「拷問我」「壓力測試這個想法／設計」「grill me」) |
 
 只處理明確要求的多輪訪談;一次性 review 與文件撰寫都不觸發。與 `judgment` 的分界是時序:
-`grill-me` 在開工前釐清決策,`judgment` 在執行中判斷完成與停損。安裝與更新見
+`grill-me-to-adr` 在開工前判斷值不值得做並釐清決策,`judgment` 在執行中判斷完成與停損。安裝與更新見
 [`skills/productivity/README.md`](skills/productivity/README.md)。
 
 ## 跨平台設計原則
