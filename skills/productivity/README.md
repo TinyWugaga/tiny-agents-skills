@@ -28,7 +28,7 @@ runtime skill 內文不重複安裝方式、canonical name 或 source-of-truth �
 
 ## 安裝與更新
 
-`grill-me-to-adr/`、`tiny-mode/`、`explain-to-ur-boss/` 各是一個完整、獨立的 skill 資料夾(`SKILL.md`,`explain-to-ur-boss/` 另含 `assets/`);安裝內容不含 `evals/`。安裝個別資料夾,
+`grill-me-to-adr/`、`tiny-mode/`、`explain-to-ur-boss/`、`anti-perfectionism/` 各是一個完整、獨立的 skill 資料夾(`SKILL.md`,`explain-to-ur-boss/`、`anti-perfectionism/` 另含 `assets/`);安裝內容不含 `evals/`。安裝個別資料夾,
 不要安裝外層 `productivity/`。
 
 ### Claude Code、Claude Cowork 與 Claude Chat：上傳到 claude.ai
@@ -44,6 +44,7 @@ cd skills/productivity
 zip -r /tmp/grill-me-to-adr.zip grill-me-to-adr -x '*/.DS_Store'
 zip -r /tmp/tiny-mode.zip tiny-mode -x '*/.DS_Store'
 zip -r /tmp/explain-to-ur-boss.zip explain-to-ur-boss -x '*/.DS_Store'
+zip -r /tmp/anti-perfectionism.zip anti-perfectionism -x '*/.DS_Store'
 ```
 
 到 `Customize > Skills`，選 `+` > `Create skill` > `Upload a skill`，上傳 ZIP 並啟用。
@@ -58,7 +59,7 @@ zip -r /tmp/explain-to-ur-boss.zip explain-to-ur-boss -x '*/.DS_Store'
 
 ```bash
 npx skills@latest add TinyWugaga/tiny-agents-skills \
-  --skill grill-me-to-adr tiny-mode explain-to-ur-boss \
+  --skill grill-me-to-adr tiny-mode explain-to-ur-boss anti-perfectionism \
   --global \
   --agent codex
 ```
