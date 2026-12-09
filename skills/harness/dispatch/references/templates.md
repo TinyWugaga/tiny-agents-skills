@@ -5,6 +5,7 @@
 用法:複製對應模板,填掉所有 `{...}` 空格後派工。**任何空格填不出來,代表你還沒想清楚,
 先想清楚再派**。所有模板共用的規則:subagent 看不到主對話,一切上下文要寫進 prompt;
 回報遵守 `SKILL.md` 的「回報合約」章節(結論 + `檔案:行號`,長產物落檔傳路徑,上限約 40 行)。
+需要領域標準時,依 `SKILL.md` 的「角色用方法定義」章節寫出工具與檢查標準,不寫「你是 X 專家」。
 
 > **成本提醒**:內建唯讀探索 agent **預設繼承主對話模型**。
 > 要省額度必須 per-invocation 明寫 `model`(`Agent` tool 的 `model` 參數)。
@@ -66,6 +67,7 @@
 ```
 審查對象：{diff 範圍或檔案清單；用 git diff 指令描述，例如 `git diff main...feature-x`}。
 審查重點：{例如「dispatch-only 紀律、hook cleanup、breaking change 影響面」——當前環境有專案專屬的 review skill 時指名套用，並附該 skill 名稱}。
+方法：{審查依某領域標準時填工具／指令與判定標準，例如「對 diff 內的 .tsx 跑 `npx eslint --rule 'react-hooks/exhaustive-deps: error'`（專案已裝 eslint-plugin-react-hooks）」；沒有領域標準就寫「不適用」；不寫「你是 X 專家」}。
 明確不審：{排除項，避免發散}。
 驗收條件：每個發現附 檔案:行號、嚴重度（blocker/should/nit）、一行修法建議；沒有發現就明說「無發現」並列出你檢查過哪些面向。
 回報格式：按嚴重度分組條列。不要貼大段原始碼，引用 ≤3 行為限。

@@ -1,0 +1,30 @@
+# anti-perfectionism 設定檔：放在專案根目錄，使用者可直接手改。
+version: 1
+goal: "一句話寫專案要做到什麼"
+done_when:            # 第一版做完的可觀察條件，2–4 條
+  - "使用者能登入"
+  - "能建立並看到一筆待辦"
+deadline: 2026-12-20  # 最快產出時程；未定時寫預設並在 assumptions 註明
+started: 2026-12-09
+assumptions: []       # 未經使用者確認的假設
+
+supervision:
+  enabled: false      # true 開啟監督模式
+  level: gentle       # gentle：提醒後照做；strict：提醒後等使用者選擇
+
+tasks:
+  - id: login
+    title: "Email 登入"
+    priority: must    # must | should | could | wont
+    status: todo      # todo | doing | done
+    estimate: "0.5d"
+    good_enough: "能註冊、登入、登出；不做忘記密碼"
+  - id: refactor-api
+    title: "重構 API 層"
+    priority: could
+    status: todo
+    estimate: "1d"
+    needed_for: []    # 若是某個 must 的前提，列該任務 id
+
+parking_lot: []       # 想到但不在這版做的點子
+decisions: []         # 使用者在提醒後仍決定要做的事，格式：{date, task, note}
