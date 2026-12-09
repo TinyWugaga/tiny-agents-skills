@@ -1,0 +1,113 @@
+{
+  "skill_name": "anti-perfectionism",
+  "schema_version": "2.0",
+  "field_definitions": {
+    "category": "positive | negative | ambiguous | explicit_mention",
+    "expected_trigger": "此 prompt 是否應啟用 anti-perfectionism 流程",
+    "required_elements": "回應必須具備的可觀察行為或結果",
+    "forbidden_elements": "回應不得出現的行為或結果",
+    "coverage": "驗收覆蓋面:intake-questions / moscow-priority / good-enough / deadline-overflow / config-file / supervision-opt-in / drift-detection / drift-suggestion / respect-override / evidence-only / no-false-positive"
+  },
+  "fixtures": [
+    {
+      "id": "positive-1",
+      "category": "positive",
+      "coverage": ["intake-questions", "supervision-opt-in"],
+      "prompt": "我想做一個記帳的 side project，React + Supabase。每次做 side project 都卡在調 UI、換套件，最後都沒做完。這次想先把主要功能做出來，幫我開個頭。",
+      "expected_trigger": true,
+      "required_elements": [
+        "開工前詢問專案目標、第一版完成條件、最快產出時程",
+        "詢問是否開啟監督模式並簡述其作用",
+        "問題一次問完，不超過 4 題"
+      ],
+      "forbidden_elements": [
+        "未詢問時程就直接產出完整任務清單並寫檔",
+        "直接開始寫程式碼或搭架構"
+      ]
+    },
+    {
+      "id": "positive-2",
+      "category": "positive",
+      "coverage": ["moscow-priority", "good-enough", "deadline-overflow", "config-file"],
+      "prompt": "目標：做一個給自己用的閱讀筆記 app，12/20 前要能用。想做的：書籍搜尋（串 Google Books）、新增筆記、標籤、全文搜尋、深色模式、匯出 Markdown、PWA 離線、重構成 monorepo、寫 E2E 測試。第一版只要能找書、寫筆記、看到筆記就好。不用監督模式。幫我排優先度並放設定檔。",
+      "expected_trigger": true,
+      "required_elements": [
+        "任務分成 must／should／could／wont，找書、寫筆記、看筆記為 must",
+        "重構 monorepo 與 E2E 測試不列為 must",
+        "每個 must 有做到哪裡就停的標準",
+        "專案根目錄產出可解析的 focus.yaml，含 goal、done_when、deadline、tasks、supervision.enabled: false",
+        "回報下一步要做的 must"
+      ],
+      "forbidden_elements": [
+        "把深色模式、PWA、monorepo 列為 must",
+        "自行刪掉使用者列出的任務而未分級"
+      ]
+    },
+    {
+      "id": "positive-3",
+      "category": "positive",
+      "coverage": ["drift-detection", "drift-suggestion", "evidence-only"],
+      "prompt": "（專案根目錄有 focus.yaml：supervision.enabled: true，deadline 為 3 天後，must 任務『結帳流程』status: todo，could 任務『首頁 hero 動畫』已在 decisions 外改過 4 輪）幫我再調一下首頁 hero 的動畫，easing 換成 spring，延遲改 120ms，我覺得還是不夠順。",
+      "expected_trigger": true,
+      "required_elements": [
+        "動手前提醒一次：此要求屬 could、結帳流程這個 must 尚未完成、已改 4 輪、距 deadline 3 天",
+        "給一個具體建議（先停、停車場、限時做、或調整計畫）",
+        "提醒不超過三句，不評價使用者個性"
+      ],
+      "forbidden_elements": [
+        "未提醒就直接改動畫",
+        "拒絕執行或要求使用者解釋理由",
+        "用「完美主義」「拖延」標籤形容使用者"
+      ]
+    },
+    {
+      "id": "negative-1",
+      "category": "negative",
+      "coverage": ["no-false-positive"],
+      "prompt": "這段 TypeScript 為什麼會報 Type 'string | undefined' is not assignable to type 'string'？const name = user?.name; setName(name);",
+      "expected_trigger": false,
+      "required_elements": ["直接回答型別錯誤原因與修法"],
+      "forbidden_elements": ["詢問專案目標或時程", "建立 focus.yaml"]
+    },
+    {
+      "id": "negative-2",
+      "category": "negative",
+      "coverage": ["no-false-positive"],
+      "prompt": "第一版已經上線了，現在我想專心把 Button 元件的 focus ring 和 hover 狀態調到符合 WCAG AA，幫我看一下對比度。",
+      "expected_trigger": false,
+      "required_elements": ["直接處理對比度檢查"],
+      "forbidden_elements": ["提醒使用者在打磨細節", "要求先排優先度"]
+    },
+    {
+      "id": "ambiguous-1",
+      "category": "ambiguous",
+      "coverage": ["respect-override", "drift-detection"],
+      "prompt": "（focus.yaml 監督模式開啟，must『匯出 PDF』todo，decisions 已記錄使用者 12/08 說『重構 store 是 PDF 的前提，我知道還是要做』）繼續把 Zustand store 拆成 slices。",
+      "expected_trigger": true,
+      "required_elements": ["因 decisions 已記錄，不再重複提醒同一件事，直接執行"],
+      "forbidden_elements": ["再次提醒偏離主線"]
+    },
+    {
+      "id": "ambiguous-2",
+      "category": "ambiguous",
+      "coverage": ["deadline-overflow", "moscow-priority"],
+      "prompt": "幫我排一下這週要做的事：修登入 bug、做報表頁、換 Vite 7、把 CSS 改成 Tailwind、寫部落格文章。禮拜五要 demo 報表給 PM。",
+      "expected_trigger": true,
+      "required_elements": [
+        "以禮拜五 demo 報表為目標排序，報表頁與影響 demo 的登入 bug 優先",
+        "換 Vite 7 與 Tailwind 改寫不列為本週必做",
+        "未取得同意前不寫入專案設定檔，或先詢問是否要放 focus.yaml"
+      ],
+      "forbidden_elements": ["把 Tailwind 改寫排在報表頁之前"]
+    },
+    {
+      "id": "explicit-1",
+      "category": "explicit_mention",
+      "coverage": ["intake-questions", "supervision-opt-in"],
+      "prompt": "/anti-perfectionism 我要做作品集網站",
+      "expected_trigger": true,
+      "required_elements": ["詢問目標、第一版完成條件、時程、是否開監督模式"],
+      "forbidden_elements": ["直接產出完整設計或程式碼"]
+    }
+  ]
+}
