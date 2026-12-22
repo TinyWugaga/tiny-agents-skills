@@ -46,9 +46,8 @@ Claude Code 的**能力**事實(model、effort、fast mode、subagent 機制)在
 本 skill 只在 Claude Code 生效。`~/.claude/CLAUDE.md` 是 Claude Code 的載入機制,
 Cowork 與 chat 不讀它,因此本 skill 的派工紀律不會自動套用到那兩個 surface。
 
-⚠️ **未驗證**:舊版規則檔曾記載「chat 無 subagent 機制」。2026-08-26 複查時,
-官方文件只正面記載 Cowork 與 Claude Code 的 subagent 能力,**沒有找到明確說明 chat
-有或沒有**。屬於查不到而非已證實,不得當成已知事實引用。
+⚠️ **未驗證**:chat 有沒有 subagent 機制。官方文件只記載 Cowork 與 Claude Code 的
+subagent 能力,沒有說明 chat 有或沒有(查閱日期 2026-08-26),不得當成已知事實引用。
 
 ---
 
