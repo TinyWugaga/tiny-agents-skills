@@ -9,7 +9,7 @@ disable-model-invocation: true
 
 # tiny mode
 
-補 `~/.claude/CLAUDE.md` 沒寫到的慣例。兩邊衝突時以 CLAUDE.md 和專案的 AGENTS.md 為準。
+補 `~/.claude/CLAUDE.md` 沒寫到的慣例。兩邊衝突時以 CLAUDE.md 和專案的 AGENTS.md 為準；唯一例外是 handoff 格式，以本檔「Handoff」的六段為準。
 
 ## 驗收
 
@@ -56,7 +56,7 @@ disable-model-invocation: true
 
 使用者常在 session 結束時要「下一個 session 的 handoff 摘要」。照這個順序寫：
 
-1. 專案路徑、主檔、執行環境（Node 版本、背景執行指令）。
+1. 目標、專案路徑、主檔、執行環境（Node 版本、背景執行指令）。
 2. 先讀：要讀的文件和段落。
 3. 目前狀態：已通過和未通過的項目，未通過的附數字和量測檔路徑。
 4. 已定案：方向調整和理由。

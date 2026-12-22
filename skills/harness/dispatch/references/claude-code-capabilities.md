@@ -21,7 +21,7 @@
 
 ---
 
-## 官方支援（來源:code.claude.com，查閱日期 2026-10-17；Model 別名、Effort 級別、Agent tool 參數 2026-12-03 重查）
+## 官方支援（來源:code.claude.com，查閱日期 2026-10-17；Agent tool 參數 2026-12-03 重查、Model 別名與 Effort 級別 2026-12-23 重查）
 
 ### Model 別名
 
@@ -40,7 +40,8 @@
 | `sonnet[1m]` / `opus[1m]` | 1M token context window |
 | `opusplan` | plan mode 用 `opus`,執行時切 `sonnet` |
 
-`opus` / `sonnet` / `haiku` 在 Anthropic API 上解析為 Opus 5.5 / Sonnet 5.5 / Haiku 5.5;其他 provider 解析到較舊版本。
+`opus` / `sonnet` / `haiku` 在 Anthropic API 上解析為 Opus 5.6 / Sonnet 5.6 / Haiku 5.5(查閱日期 2026-12-23);
+Opus 5.6 與 Sonnet 5.6 需 Claude Code v2.1.354 以上。其他 provider 的解析結果可能不同(例如 `haiku` 多為 Haiku 4.5),執行前查官方文件。
 
 ### Effort 級別
 
@@ -50,12 +51,12 @@
 | Model | 可用級別 |
 |---|---|
 | Fable 系列 | `low` `medium` `high` `xhigh` `max` |
-| Opus 5.5、Sonnet 5.5、Haiku 5.5、Opus 5、Sonnet 5、Opus 4.8、Opus 4.7 | `low` `medium` `high` `xhigh` `max` |
+| Opus 5.6、Sonnet 5.6、Opus 5.5、Sonnet 5.5、Haiku 5.5、Opus 5、Sonnet 5、Opus 4.8、Opus 4.7 | `low` `medium` `high` `xhigh` `max` |
 | Opus 4.6、Sonnet 4.6 | `low` `medium` `high` `max` |
 
 - 未列出的 model 不支援 effort。設了不支援的級別會**降到該 model 支援的最高級別**
   (例:`xhigh` 在 Opus 4.6 上以 `high` 執行)。
-- **預設 effort 是 `high`**,例外:**Fable 5.2、Opus 5.5、Sonnet 5.5、Haiku 5.5 預設 `medium`**,Opus 4.7 預設 `xhigh`;
+- **預設 effort 是 `high`**,例外:**Fable 5.2、Opus 5.6、Sonnet 5.6、Opus 5.5、Sonnet 5.5、Haiku 5.5 預設 `medium`**,Opus 4.7 預設 `xhigh`;
   組織若對預設 model 設了 effort,以組織設定為準。
 - `low` / `medium` / `high` / `xhigh` 在互動式 session 設定後**跨 session 保留**;
   **`max` 只在當前 session 有效**,除非用 `CLAUDE_CODE_EFFORT_LEVEL` 設定。
@@ -75,11 +76,13 @@
 ### Fast mode
 
 適用 surface:CLI 的 `/fast`、`fastMode` 設定、**VS Code extension**、cloud session。
-來源:<https://code.claude.com/docs/en/fast-mode>(本節查閱日期 2026-12-06)
+來源:<https://code.claude.com/docs/en/fast-mode>(本節查閱日期 2026-12-23)
 
 - 支援 **Fable 5.2、Opus 5.5(正式提供)與 Opus 5(research preview)**;
   Opus 4.8 的 fast mode 已於 2026-10-30 deprecated、**2026-11-30 移除**,仍以 Opus 4.8 開 fast mode
   會被 API 拒絕。Opus 4.7、Sonnet、Haiku 與其他 model 不支援。
+- **Opus 5.6 在 Anthropic API(含訂閱方案)上尚未普遍提供 fast mode**:開啟後 Claude Code 會在可行時改用
+  Opus 5.5;手動選 Opus 5.6 則以標準速度執行,即使 `/fast` 顯示 ON。
 - Anthropic API 上 v2.1.280 起 fast mode 預設用 Opus 5.5;Fable 5.2 的 fast mode 需 v2.1.321 以上。
 - **不是不同的 model**。同樣的 model 換一組偏重速度的 API 設定,官方描述為
   「quality and capabilities stay the same」,最快約 2.5x。
@@ -118,7 +121,7 @@
 | `Plan` | 繼承主對話 | 唯讀(Write/Edit 被拒) | **跳過** |
 | `general-purpose` | 繼承主對話 | **subagent 可用的全部工具** | 載入 |
 
-- **v2.1.198 起 `Explore` 不再固定跑 Haiku**,改為繼承主對話模型。
+- `Explore` 預設繼承主對話模型。
   → 要讓掃描跑在低成本 model,必須**明寫 `model`**(per-invocation 用 `Agent` tool 的
   `model` 參數,或自建同名 subagent 定義並設 `model: haiku`)。不寫就是用主對話的價格跑掃描。
 - Claude API 以外的 provider(Bedrock、Google Cloud Agent Platform、Microsoft Foundry、
@@ -142,7 +145,7 @@
 
 | 項目 | 值 | 觀測日期 | 方法 |
 |---|---|---|---|
-| Claude Code 版本 | `2.1.302` | 2026-10-17 | `claude --version` |
+| Claude Code 版本 | `2.1.355` | 2026-12-23 | `claude --version` |
 | `/model` 實際選單 | **未驗證** | — | 需互動式 session |
 | `/effort` 實際選單 | **未驗證** | — | 需互動式 session |
 | `/fast` 可用性與 usage credits 狀態 | **未驗證** | — | 需互動式 session,`/fast` 或 `/status` |
