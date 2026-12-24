@@ -12,7 +12,7 @@
 
 | Skill | 職責 | 觸發 |
 |---|---|---|
-| [`dispatch`](dispatch) | 要不要派 subagent、派給誰、怎麼寫派工單、失敗了怎麼調整能力 | 即將派工、選 model／effort、寫派工 prompt |
+| [`dispatch`](dispatch) | 要不要派 subagent 或另開 session、派給誰、怎麼寫派工單、失敗了怎麼調整能力 | 即將派工、分 session 開發多個功能、選 model／effort、寫派工 prompt |
 | [`setup-ai-dev`](setup-ai-dev) | 依工作情境設定 model 與 effort,寫成 `~/.claude/rules/ai-dev-models.md` 供 dispatch 與主對話讀取 | 只能手動觸發(`/setup-ai-dev`),`disable-model-invocation: true` |
 
 ## 與 discipline 的分界
@@ -23,6 +23,7 @@
 | 情境 | 先觸發 | 後續 |
 |---|---|---|
 | 準備派 subagent／平行派工 | `dispatch` | 執行派工 |
+| 一次做多個功能，考慮分 session 開發 | `dispatch` | 開 session；收回後依 `judgment` 的判準驗收 |
 | 直接問 model／effort 配對 | `dispatch` | 依 ai-dev-models 給值;沒有配置時給取向並建議 `/setup-ai-dev` |
 | 重設模型配置或 budget | 使用者輸入 `/setup-ai-dev` | 寫入 ai-dev-models,dispatch 下次讀取 |
 | 驗收、準備宣告完成 | `judgment` | 需要 fresh context 時才交給 `dispatch` |
