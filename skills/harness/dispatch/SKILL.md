@@ -1,15 +1,17 @@
 ---
 name: dispatch
 description: >
-  在 Claude Code 決定要不要把工作交給 subagent、以及怎麼配 model 與 reasoning effort 時使用。
+  在 Claude Code 決定要不要把工作交給 subagent 或另開 session、以及怎麼配 model 與 reasoning effort 時使用。
   用於即將派 subagent 或用 Agent tool、考慮平行派工、詢問「這要用 haiku 還是 sonnet」
-  「effort 開多少」「要不要開 fast mode」「派 agent 會不會很貴」「這任務要不要拆出去跑」、
+  「effort 開多少」「要不要開 fast mode」「派 agent 會不會很貴」「這任務要不要拆出去跑」
+  「每個功能都開新的 session 做」、一次要做多個功能而考慮分 session 開發、
   撰寫派工 prompt,
   或需要依失敗軌跡調整模型能力與重試策略。
   不用於主對話自己就能完成、不涉及派工或能力調整的一般實作;
-  也不用於判斷任務算不算完成或驗收產出物——那走 judgment。
+  也不用於判斷任務算不算完成或驗收產出物——那走 judgment;
+  也不用於把目前對話整理成 handoff 摘要、換到新對話繼續。
   預期輸入:當前任務描述與範圍、可用的 agent 與 tool、先前的失敗軌跡。
-  預期產出:派或不派的判定與理由、model 與 effort 的配對決策、
+  預期產出:派工、另開 session 或自己做的判定與理由、model 與 effort 的配對決策、
   以及可直接使用的派工 prompt。
 ---
 
@@ -19,7 +21,7 @@ description: >
 失敗了怎麼調整能力」;完成判斷與驗收判準一律不在這裡。
 
 平台能力的具體數值(model 別名、effort 級別、fast mode 計費、巢狀深度、內建 agent 的模型與
-工具範圍)都會過期,一律查 [`references/claude-code-capabilities.md`](references/claude-code-capabilities.md),
+工具範圍、開 session 的指令與 worktree 行為)都會過期,一律查 [`references/claude-code-capabilities.md`](references/claude-code-capabilities.md),
 不憑記憶引用。
 
 **要動手寫派工 prompt 時,先讀 [`references/templates.md`](references/templates.md)**:依任務類型選對
@@ -38,6 +40,7 @@ description: >
 | 大範圍純機械掃描,只要清單、不需理解(>10 檔或全 repo 搜尋) | 唯讀 agent,並**明寫低成本 model** | 省額度,結論可機械核對 |
 
 其餘情況(讀大 diff、讀多檔、查網頁、批次改檔)自己做,用 plan mode 與分段讀取控制範圍。
+開發功能要不要另開 session 是另一個判斷,見「分 session 開發功能」。
 
 **判準:派工 prompt 寫起來比自己讀還費事,就自己做。**
 
@@ -55,6 +58,37 @@ description: >
 **巢狀深度是本機政策,不是平台事實**:平台預設允許 subagent 再派 subagent(深度見 capabilities
 參照)。本機以環境變數限制為一層,所以**需要多階段時由主對話依序派工、在主對話整合**,
 不要指望工人自己找幫手。改這個限制屬於需使用者核准的變更。
+
+## 分 session 開發功能
+
+subagent 做完只留摘要給主對話,適合掃描與驗證;獨立 session 有自己的完整對話,使用者可以
+直接接手,適合開發一整個功能。符合任一條件時,每個功能開一個新 session 做:
+
+- 一次要做兩個以上可獨立驗收的功能
+- 單一功能大到會佔滿主對話
+- 使用者明確要求
+
+小改動,或交接寫起來比實作還費事時,在主對話直接做。使用者說「每個功能都開新 session」
+也先套用這條,講明哪些直接做與理由;使用者聽完仍要求開,就照做。
+
+主對話依序執行:
+
+1. **寫交接**:用「派工三件套」與模板 2 的 session 補充欄位。新 session 看不到主對話。
+   交接同時寫明它不再往下另開 session,以及可不可以 push、開 PR——背景 session 可能自行 push,
+   使用者沒授權就寫「只 commit 到自己的分支」。
+2. **確認基底**:新 worktree 不一定從目前分支分出。功能要接在未合併的 commit 上時,
+   先建好基底正確的 worktree,再從裡面開 session。
+3. **開 session**:預設依序,前一個驗收完再開下一個。要並行時,功能必須彼此獨立、
+   各用自己的 worktree,並遵守「成本與並行」的上限。
+4. **等結果**:session 卡在權限或提問時轉告使用者,不代為核准。
+5. **收回驗收**:在該 session 的 worktree 親自看 diff、重跑交接裡的測試指令,
+   不以對方的回報當證據。判準與是否另需 fresh-context 驗證由 `judgment` 決定。
+6. **退回或彙整**:沒過就把失敗證據送回同一個 session 修,輪數依「升降級路徑」計算;
+   全部驗收後,向使用者彙整每個功能的結果、分支與未完成項。合併與刪除 session 前先確認
+   使用者已授權,且要保留的改動都已 commit。
+
+開 session、查狀態、傳訊與 worktree 基底的具體指令查 capabilities 參照的「獨立 session」。
+目前環境不能開 session 時,把填好的交接交給使用者自己開,不改派 subagent 冒充。
 
 ## 派工三件套(缺一不發)
 
@@ -123,8 +157,8 @@ subagent 的回報只准包含:
 - **額度是跨 surface 的共用池**:Claude 網頁／桌面／行動版與 Claude Code 共用同一組上限
   (五小時滾動視窗 + 週上限)。省不省額度要看整個池,不是只看當前 session——
   在這裡大量派工,會直接壓縮同一天在 chat 那邊的可用量。額度吃緊時先確認當前用量再決定。
-- **並行 subagent 會倍增消耗**。預設**依序派工**,並行僅限彼此獨立且都必要的任務,
-  一次最多 2 個。派工前先自問是否落在「何時派工」的三情境內。
+- **並行 subagent 或 session 會倍增消耗**。預設**依序派工**,並行僅限彼此獨立且都必要的任務,
+  subagent 與 session 合計一次最多 2 個。派 subagent 前先自問是否落在「何時派工」的三情境內。
 - **本 skill 的紀律不會自動套到別的 surface**。Cowork 也吃同一個池,但它官方支援並鼓勵
   平行 sub-agent,方向與這裡的「預設自己做、預設依序」相反;Claude Code 與 Cowork 的
   消耗速率又都明顯高於一般 chat。在 Cowork 跑大任務時額度要另外盯。
@@ -139,7 +173,7 @@ subagent 的回報只准包含:
 **先用使用者的配置** `~/.claude/rules/ai-dev-models.md`(由 `/setup-ai-dev` 產出)。
 它是常駐規則,通常已在 context;不在 context 時讀該檔。依下表找到情境的 key,
 取檔內的 alias 與 effort:派 subagent 時分別填入 `Agent` tool 的 `model` 與 `effort` 參數,
-主對話用 `/model`、`/effort`。
+主對話用 `/model`、`/effort`。另開的功能 session 視同主對話,用 `daily`;難題用 `hard`。
 
 | 任務 | ai-dev-models key | 沒有配置時的取向 |
 |---|---|---|

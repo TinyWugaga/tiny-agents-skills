@@ -21,7 +21,7 @@
 
 ---
 
-## 官方支援（來源:code.claude.com，查閱日期 2026-10-17；Agent tool 參數 2026-12-03 重查、Model 別名與 Effort 級別 2026-12-23 重查）
+## 官方支援（來源:code.claude.com，查閱日期 2026-10-17；Agent tool 參數 2026-12-03 重查、Model 別名與 Effort 級別 2026-12-23 重查、獨立 session 2026-12-24 查閱）
 
 ### Model 別名
 
@@ -139,6 +139,40 @@ Opus 5.6 與 Sonnet 5.6 需 Claude Code v2.1.354 以上。其他 provider 的解
 - subagent 沒有任何改動時,worktree 自動清理。
 - 會把 git 導回主 checkout、或 Claude Code 無法確認留在 worktree 內的指令,一律失敗。
 
+### 獨立 session（背景 session、worktree、跨 session 傳訊）
+
+來源:<https://code.claude.com/docs/en/agent-view>、<https://code.claude.com/docs/en/worktrees>、
+<https://code.claude.com/docs/en/cross-session-messaging>(本節查閱日期 2026-12-24)
+
+背景 session 與 agent view 為 **research preview**,指令可能變動。
+
+| 動作 | 指令或工具 |
+|---|---|
+| 開 session | `claude --bg --name "<名稱>" "<交接內容>"`,印出 short ID;不能與 `-p` 併用。可加 `--model`、`--effort` |
+| 查狀態 | `claude agents --json --all`,看 `state`:`working` / `blocked`(等使用者)/ `done` / `failed` / `stopped` |
+| 看輸出、接手 | `claude logs <id>`、`claude attach <id>` |
+| 送訊息、等完成通知 | `SendMessage`;`notify_when_idle` 在對方閒置或結束時通知一次,限同一台機器,12 小時沒等到就失效 |
+| 移除 | `claude rm <id>`,有未 commit 的改動時會保留 worktree;在 agent view 刪除則會連同未 commit 的改動一起移除。有未 push 的 commit 時可能拒絕刪除;手動建立的 worktree 不會跟著移除 |
+
+- `done` 只代表最後一輪跑完,不代表通過驗收。
+- **隔離**:在 git repo 內,背景 session 改檔前會移到 `.claude/worktrees/` 下自己的 worktree。
+  已在 linked worktree 內啟動、設了 `worktree.bgIsolation: "none"`,或不是 git repo 時不會移。
+- **基底**:新 worktree 預設從 **remote 的 default branch** 分出,不是目前的 `HEAD`。
+  `worktree.baseRef: "head"` 改用本機 `HEAD`;此設定不能填分支名稱。要指定基底時自己建:
+
+  ```bash
+  git worktree add ../<目錄> -b <新分支> <基底 commit 或分支>
+  cd ../<目錄> && claude --bg --name "<名稱>" "<交接內容>"
+  ```
+
+- worktree 是全新 checkout,沒有依賴與 `.env` 這類 gitignored 檔。`.worktreeinclude` 可自動複製,
+  但只對 Claude 建立的 worktree 有效;手動建立的要自行複製。依賴都要另外安裝。
+- **背景 session 在 Claude 移入的 worktree 改了程式碼時,預設會自行 commit,有 remote 時還會 push**,
+  任務需要時會開 draft PR。手動建立的 worktree 不保證這個行為,要在交接寫明 commit。
+  交接或 CLAUDE.md 寫明由使用者處理時,以該指示為準。
+- 其他 session 傳來的訊息**不算使用者同意**,不能替對方核准權限提示。
+- 背景 session 與互動式 session 吃同一份訂閱用量。它們在本機執行,關機就停。
+
 ---
 
 ## 本機觀測
@@ -146,6 +180,7 @@ Opus 5.6 與 Sonnet 5.6 需 Claude Code v2.1.354 以上。其他 provider 的解
 | 項目 | 值 | 觀測日期 | 方法 |
 |---|---|---|---|
 | Claude Code 版本 | `2.1.355` | 2026-12-23 | `claude --version` |
+| `claude --bg` 與跨 session 傳訊 | **未驗證** | — | 本機互動式 session,`claude agents`、`/list-agents` |
 | `/model` 實際選單 | **未驗證** | — | 需互動式 session |
 | `/effort` 實際選單 | **未驗證** | — | 需互動式 session |
 | `/fast` 可用性與 usage credits 狀態 | **未驗證** | — | 需互動式 session,`/fast` 或 `/status` |
