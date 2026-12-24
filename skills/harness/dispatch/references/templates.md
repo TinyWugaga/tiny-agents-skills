@@ -41,6 +41,16 @@
 回報格式：改動檔案清單（路徑:行號範圍）、測試指令與結果、未盡事項。不要貼完整 diff。
 ```
 
+**交給獨立 session 時**，在上面的模板後補這四欄（何時走這條路見 `SKILL.md` 的「分 session 開發功能」）。
+model 與 effort 依 `SKILL.md` 的「選 model 與 effort」對功能 session 的規定，不用本模板標題的中階配置：
+
+```
+工作位置：{分支名稱與基底，例如「分支 feat/export-csv，從 develop 的 abc1234 分出」}。
+Git 權限：{例如「只 commit 到自己的分支，不 push、不開 PR」；使用者已授權 push 或開 PR 才寫進來}。
+範圍：只做這一個功能，不再另開 session；發現範圍外的問題寫進未盡事項。
+結束時回報：分支、worktree 路徑、最後一個 commit hash，以及上面「回報格式」的內容。
+```
+
 ## 3. 重構（→ 中階 model；模式明確的批次套用降到低成本 model）
 
 ```
